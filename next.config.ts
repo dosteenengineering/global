@@ -41,6 +41,10 @@ const nextConfig: NextConfig = {
   images: {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     dangerouslyAllowSVG: true,
+    // Open images in the browser ("Open image in new tab") instead of downloading them.
+    contentDispositionType: "inline",
+    // Required with inline + SVG: blocks any script inside an SVG opened directly.
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [
       {
         protocol: "https",

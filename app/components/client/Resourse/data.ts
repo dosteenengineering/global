@@ -4,18 +4,21 @@ export interface Resource {
   metaDescription: string;
 
   bannerSection: {
+    isHidden?: boolean;
     image: string;
     imageAlt: string;
     title: string;
   };
 
   secondSection: {
+    isHidden?: boolean;
     title: string;
     description: string;
     items: SecondSectionItem[];
   };
 
   thirdSection: {
+    isHidden?: boolean;
     title: string;
     buttonText: string;
     buttonLink: string;
@@ -29,6 +32,7 @@ export interface Resource {
   };
 
   fourthSection: {
+    isHidden?: boolean;
     title: string;
     items: {
       title: string;
@@ -39,12 +43,14 @@ export interface Resource {
   };
 
   fifthSection: {
+    isHidden?: boolean;
     title: string;
     description: string;
     buttonText: string;
   };
 
   lastSection: {
+    isHidden?: boolean;
     title: string;
     description: string;
     items: {

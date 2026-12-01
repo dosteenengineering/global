@@ -7,13 +7,16 @@ const ResourceSchema = new Schema(
       type:seoSchema
     },
 
+    // isHidden on a section leaves it off the /resource page (Admin → Resources → Main Page); missing = visible
     bannerSection: {
+      isHidden: { type: Boolean, default: false },
       image: { type: String, default: "" },
       imageAlt: { type: String, default: "" },
       title: { type: String, default: "" },
     },
 
     secondSection: {
+      isHidden: { type: Boolean, default: false },
       title: { type: String, default: "" },
       description: { type: String, default: "" },
       items: [
@@ -81,6 +84,7 @@ const ResourceSchema = new Schema(
     },
 
     thirdSection: {
+      isHidden: { type: Boolean, default: false },
       title: { type: String, default: "" },
       buttonText: { type: String, default: "" },
       buttonLink: { type: String, default: "" },
@@ -97,6 +101,7 @@ const ResourceSchema = new Schema(
     },
 
     fourthSection: {
+      isHidden: { type: Boolean, default: false },
       title: { type: String, default: "" },
       items: [
         {
@@ -110,12 +115,14 @@ const ResourceSchema = new Schema(
     },
 
     fifthSection: {
+      isHidden: { type: Boolean, default: false },
       title: { type: String, default: "" },
       description: { type: String, default: "" },
       buttonText: { type: String, default: "" },
     },
 
     lastSection: {
+      isHidden: { type: Boolean, default: false },
       title: { type: String, default: "" },
       description: { type: String, default: "" },
       items: [

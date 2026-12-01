@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import AdminItemContainer from '@/app/components/common/AdminItemContainer'
+import SpecPackWhatsapp from './SpecPackWhatsapp'
 
 interface FormValues {
     headerScript: string;
@@ -223,6 +224,8 @@ const Settings = () => {
 
                 }
             </AdminItemContainer>
+
+            <SpecPackWhatsapp />
 
 
             {/* <AdminItemContainer>
