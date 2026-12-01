@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 type ResourceEntry = {
     _id: string;
     name: string;
+    companyName?: string;
     email: string;
     contactNumber: string;
     fileUrl: string;
@@ -186,6 +187,7 @@ const ResourceSubmissionsPage = () => {
                                     />
                                 </th>
                                 <th className="px-4 py-3 font-semibold">Name</th>
+                                <th className="px-4 py-3 font-semibold">Company</th>
                                 <th className="px-4 py-3 font-semibold">Email</th>
                                 <th className="px-4 py-3 font-semibold">Contact Number</th>
                                 <th className="px-4 py-3 font-semibold">File</th>
@@ -214,6 +216,7 @@ const ResourceSubmissionsPage = () => {
                                         />
                                     </td>
                                     <td className="px-4 py-3 whitespace-nowrap">{entry.name}</td>
+                                    <td className="px-4 py-3">{entry.companyName || "—"}</td>
                                     <td className="px-4 py-3">{entry.email}</td>
                                     <td className="px-4 py-3">{entry.contactNumber}</td>
                                     <td className="px-4 py-3">
@@ -343,6 +346,7 @@ const ResourceSubmissionsPage = () => {
                                 </p>
                                 <div className="grid grid-cols-2 gap-3">
                                     <Field label="Name" value={viewEntry.name} />
+                                    <Field label="Company" value={viewEntry.companyName} />
                                     <Field label="Email" value={viewEntry.email} />
                                     <Field label="Contact Number" value={viewEntry.contactNumber} />
                                 </div>

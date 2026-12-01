@@ -2,6 +2,7 @@ import mongoose, { Schema, Document, Model } from "mongoose";
 
 export interface IDownloadLead extends Document {
   name: string;
+  companyName?: string;
   email: string;
   contactNumber: string;
   fileUrl: string;
@@ -18,6 +19,8 @@ export interface IDownloadLead extends Document {
 const DownloadLeadSchema = new Schema<IDownloadLead>(
   {
     name: { type: String, required: true, trim: true },
+    // Asked for in the download form; empty on requests made before it was added.
+    companyName: { type: String, trim: true, default: "" },
     email: { type: String, required: true, trim: true, lowercase: true },
     contactNumber: { type: String, required: true, trim: true },
     fileUrl: { type: String, required: true },

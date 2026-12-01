@@ -44,9 +44,9 @@ export async function POST(req: NextRequest) {
     await connectDB();
 
     const body = await req.json();
-    const { name, email, contactNumber, fileUrl, fileName } = body;
+    const { name, companyName, email, contactNumber, fileUrl, fileName } = body;
 
-    if (!name || !email || !contactNumber || !fileUrl || !fileName) {
+    if (!name || !String(companyName ?? "").trim() || !email || !contactNumber || !fileUrl || !fileName) {
       return NextResponse.json(
         { success: false, message: "All fields are required." },
         { status: 400 },
@@ -55,6 +55,7 @@ export async function POST(req: NextRequest) {
 
     await DownloadLead.create({
       name,
+      companyName: String(companyName).trim(),
       email,
       contactNumber,
       fileUrl,
