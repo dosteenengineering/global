@@ -185,4 +185,5 @@ const Index = ({ data }: { data: Resource }) => {
   );
 };
 
+
 export default Index;
