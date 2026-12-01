@@ -1,4 +1,5 @@
 import InnerPageBanner2 from "../../common/InnerPageBanner2";
+import BannerNoise from "../../common/noise/BannerNoise";
 import { DynamicResourceHubData, Resource } from "./data";
 import GuidesArticles from "./sections/GuidsArticles";
 import NewsLetter from "./sections/NewsLetter";
@@ -10,6 +11,7 @@ import {
   typeToLabel,
   inferFileType,
   inferBimType,
+  fileFormat,
 } from "@/lib/resourceEssentials";
 
 const Index = ({ data }: { data: Resource }) => {
@@ -84,7 +86,8 @@ const Index = ({ data }: { data: Resource }) => {
               col.title,
               col.subItems.map((sub, i) => ({
                 id: i + 1,
-                type: inferBimType(col.title),
+                // Thumbnail label: the uploaded file's format (IFC, RVT, PDF); the column title only if the file has none.
+                type: fileFormat(sub.file) || inferBimType(col.title),
                 title: sub.title,
                 download: sub.file || "#",
               })),
@@ -148,18 +151,36 @@ const Index = ({ data }: { data: Resource }) => {
     }),
   };
 
+  // Sections switched to "Hidden from website" in Admin → Resources → Main Page are left out.
   return (
     <>
-      <InnerPageBanner2 {...data.bannerSection} />
-      <ResourseTab data={resourcesKnowledgeHubData as DynamicResourceHubData} />
-      <GuidesArticles data={industryGuidesData} />
-      <SpecTools data={specificationToolsData} />
-      <NewsLetter data={data.fifthSection} />
-      <CtaSection
-        {...data.lastSection}
-        descriptionWidth="max-w-[70ch]"
-        titleWidth="max-w-[20ch]"
-      />
+      {data.bannerSection?.isHidden ? (
+        // Banner hidden: keep the dark strip that banner-less pages use (see InnerPageBanner),
+        // so the white site header stays readable over it.
+        <div className="relative w-full h-[154px] lg:h-[250px] 3xl:h-[286px]" aria-hidden="true">
+          <BannerNoise />
+        </div>
+      ) : (
+        <InnerPageBanner2 {...data.bannerSection} />
+      )}
+      {!data.secondSection?.isHidden && (
+        <ResourseTab data={resourcesKnowledgeHubData as DynamicResourceHubData} />
+      )}
+      {!data.thirdSection?.isHidden && <GuidesArticles data={industryGuidesData} />}
+      {/* Without the blue Industry Guides section between them, the white Knowledge Hub and
+          Spec Tools sections would run together: separate them with a line. */}
+      {data.thirdSection?.isHidden && !data.secondSection?.isHidden && !data.fourthSection?.isHidden && (
+        <hr className="w-full border-[#c2c2c2]" />
+      )}
+      {!data.fourthSection?.isHidden && <SpecTools data={specificationToolsData} />}
+      {!data.fifthSection?.isHidden && <NewsLetter data={data.fifthSection} />}
+      {!data.lastSection?.isHidden && (
+        <CtaSection
+          {...data.lastSection}
+          descriptionWidth="max-w-[70ch]"
+          titleWidth="max-w-[20ch]"
+        />
+      )}
     </>
   );
 };

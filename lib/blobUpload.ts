@@ -40,6 +40,9 @@ const SITE_FILE_TYPES: Record<string, { folder: Folder; contentType: string }> =
   dwg: { folder: "documents", contentType: "application/octet-stream" },
   dxf: { folder: "documents", contentType: "application/octet-stream" },
   rvt: { folder: "documents", contentType: "application/octet-stream" },
+  rfa: { folder: "documents", contentType: "application/octet-stream" },
+  // Plain text is safe to serve from our domain: browsers display it and never run it (nosniff).
+  txt: { folder: "documents", contentType: "text/plain; charset=utf-8" },
   ifc: { folder: "documents", contentType: "application/octet-stream" },
 };
 
@@ -127,31 +130,45 @@ export async function uploadSiteFile(file: File): Promise<string> {
   }
 }
 
-// --- Videos: uploaded from the browser straight to Blob ---
-// A request to a Vercel function is capped at 4.5 MB, too small for video. The admin's browser asks
-// /api/admin/upload-video for a free name, then for a one-time upload token that only allows that
-// name, a video type and the size limit below; the file then goes directly to Blob.
+// --- Videos and documents: uploaded from the browser straight to Blob ---
+// A request to a Vercel function is capped at 4.5 MB (10 MB through proxy.ts locally), too small for
+// video and for large documents such as BIM models. The admin's browser asks /api/admin/upload-video
+// or /api/admin/upload-document for a free name, then for a one-time upload token that only allows
+// that name, the folder's file types and the size limit below; the file then goes directly to Blob.
 
-const MAX_VIDEO_BYTES = 500 * 1024 * 1024;
-const VIDEO_CONTENT_TYPES = [...new Set(Object.values(SITE_FILE_TYPES).filter((t) => t.folder === "videos").map((t) => t.contentType))];
+type DirectFolder = "videos" | "documents";
+const MAX_DIRECT_BYTES: Record<DirectFolder, number> = {
+  videos: 500 * 1024 * 1024,
+  documents: 500 * 1024 * 1024,
+};
 
-/** Token rules for a browser video upload. Rejects any pathname that freeSitePath would not give. */
-export async function videoUploadTokenOptions(pathname: string) {
-  const match = /^videos\/([a-z0-9]+(?:-[a-z0-9]+)*)\.([a-z0-9]+)$/.exec(pathname);
-  if (!match || SITE_FILE_TYPES[match[2]]?.folder !== "videos") {
-    throw new UploadRejectedError("Only video files can be uploaded here.");
+const contentTypesOf = (folder: DirectFolder) => {
+  const types = new Set(Object.values(SITE_FILE_TYPES).filter((t) => t.folder === folder).map((t) => t.contentType));
+  // Blob may compare text types with or without the charset; allow both forms (never "text/*").
+  if (types.has("text/plain; charset=utf-8")) types.add("text/plain");
+  return [...types];
+};
+
+/** Token rules for a browser upload into `folder`. Rejects any pathname that freeSitePath would not give. */
+async function directUploadTokenOptions(pathname: string, folder: DirectFolder, kind: string) {
+  const match = new RegExp(`^${folder}/([a-z0-9]+(?:-[a-z0-9]+)*)\\.([a-z0-9]+)$`).exec(pathname);
+  if (!match || SITE_FILE_TYPES[match[2]]?.folder !== folder) {
+    throw new UploadRejectedError(`Only ${kind} files can be uploaded here.`);
   }
   if (await blobExists(pathname)) {
-    throw new UploadRejectedError("A video with this name was just uploaded. Please try again.");
+    throw new UploadRejectedError("A file with this name was just uploaded. Please try again.");
   }
   return {
-    allowedContentTypes: VIDEO_CONTENT_TYPES,
-    maximumSizeInBytes: MAX_VIDEO_BYTES,
+    allowedContentTypes: contentTypesOf(folder),
+    maximumSizeInBytes: MAX_DIRECT_BYTES[folder],
     addRandomSuffix: false,
     allowOverwrite: false,
     cacheControlMaxAge: ONE_YEAR,
   };
 }
+
+export const videoUploadTokenOptions = (pathname: string) => directUploadTokenOptions(pathname, "videos", "video");
+export const documentUploadTokenOptions = (pathname: string) => directUploadTokenOptions(pathname, "documents", "document");
 
 /**
  * Uploads a private file (e.g. a partner applicant's trade licence or bank details). It is kept off

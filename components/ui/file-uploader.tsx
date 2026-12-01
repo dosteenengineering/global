@@ -1,27 +1,30 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
-import { useDropzone } from "react-dropzone";
+import { useDropzone, type FileRejection } from "react-dropzone";
 import { File, X, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { toast } from "sonner";
+import { upload } from "@vercel/blob/client";
 
-async function uploadFile(file: File, fileType: string): Promise<string> {
-  const formData = new FormData();
-  formData.append("file", file);
-  formData.append("fileType", fileType);
-
-  const response = await fetch("/api/admin/upload", {
-    method: "POST",
-    body: formData,
-  });
-
-  const data = await response.json();
+// Documents go from the browser straight to Blob, like videos: a request to our server is capped at
+// 4.5 MB on Vercel (10 MB locally). The server picks the file name and issues a one-time token for it
+// (app/api/admin/upload-document).
+async function uploadFile(file: File): Promise<string> {
+  const response = await fetch(`/api/admin/upload-document?name=${encodeURIComponent(file.name)}`);
+  const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
     throw new Error(data?.error || "Upload failed");
   }
+
+  await upload(data.pathname, file, {
+    access: "public",
+    handleUploadUrl: "/api/admin/upload-document",
+    contentType: data.contentType,
+    multipart: file.size > 20 * 1024 * 1024, // large files go up in parts, each retried on failure
+  });
 
   return data.url as string;
 }
@@ -82,7 +85,9 @@ export function FileUploader({
           setFileExists(false);
         }
       } catch {
-        setFileExists(false);
+        // The check itself failed (e.g. admin running on localhost, where www.dosteen.com files are
+        // cross-site and the browser blocks the request): keep showing the file rather than hide it.
+        setFileExists(true);
       }
     };
 
@@ -98,7 +103,7 @@ export function FileUploader({
         setIsUploading(true);
         setError(null);
 
-        const uploadResult = await uploadFile(file, "file");
+        const uploadResult = await uploadFile(file);
         setFileName(file.name);
         console.log(file.size)
         onChange(uploadResult, file.name, formatBytes(file.size));
@@ -111,8 +116,19 @@ export function FileUploader({
     [onChange]
   );
 
+  // Files outside `accept` never reach onDrop; say so instead of doing nothing.
+  const onDropRejected = useCallback(
+    (rejections: FileRejection[]) => {
+      const name = rejections[0]?.file.name ?? "This file";
+      const allowed = Object.values(accept).flat().join(", ");
+      setError(`${name} can't be uploaded here. Allowed file types: ${allowed}.`);
+    },
+    [accept]
+  );
+
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
+    onDropRejected,
     accept,
     maxFiles: 1,
     multiple: false,
@@ -143,7 +159,8 @@ export function FileUploader({
         <div className="flex items-center justify-between p-4 border rounded-lg border-black/20">
           <div className="flex items-center space-x-2 break-word">
             <File className="h-5 w-5 text-blue-500" />
-            <span className="text-sm">{fileName.split(".")[0]}</span>
+            {/* Full name with extension (model.ifc vs model.rfa), without any link parameters */}
+            <span className="text-sm break-all">{fileName.split("?")[0]}</span>
           </div>
           <Button type="button" variant="ghost" size="icon" onClick={removeFile}>
             <X className="h-4 w-4" />

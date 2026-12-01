@@ -13,17 +13,22 @@ import AdminItemContainer from '@/app/components/common/AdminItemContainer';
 import { useRefetchSecondSection } from '@/app/contexts/refetchSecondSection';
 import SeoFields from '@/app/components/common/SeoFields';
 import { SeoFormValues } from '@/app/types/seo';
+import SectionHeading from './SectionHeading';
+
+type ResourceSectionKey = "bannerSection" | "secondSection" | "thirdSection" | "fourthSection" | "fifthSection" | "lastSection";
 
 export interface ResourceFormProps {
     seo: SeoFormValues;
 
     bannerSection: {
+        isHidden?: boolean;
         image: string;
         imageAlt: string;
         title: string;
     };
 
     secondSection: {
+        isHidden?: boolean;
         title: string;
         description: string;
         items: {
@@ -34,6 +39,7 @@ export interface ResourceFormProps {
     };
 
     thirdSection: {
+        isHidden?: boolean;
         title: string;
         buttonText: string;
         buttonLink: string;
@@ -47,6 +53,7 @@ export interface ResourceFormProps {
     };
 
     fourthSection: {
+        isHidden?: boolean;
         title: string;
         items: {
             title: string;
@@ -57,12 +64,14 @@ export interface ResourceFormProps {
     };
 
     fifthSection: {
+        isHidden?: boolean;
         title: string;
         description: string;
         buttonText: string;
     };
 
     lastSection: {
+        isHidden?: boolean;
         title: string;
         description: string;
         items: {
@@ -75,7 +84,13 @@ export interface ResourceFormProps {
 const ResourcePage = () => {
 
 
-    const { register, handleSubmit, setValue, control, formState: { errors } } = useForm<ResourceFormProps>();
+    const { register, handleSubmit, setValue, watch, control, formState: { errors } } = useForm<ResourceFormProps>();
+
+    // Section title + show/hide toggle; the choice is saved with Submit.
+    const heading = (title: string, section: ResourceSectionKey) => {
+        const hidden = !!watch(`${section}.isHidden`);
+        return <SectionHeading title={title} hidden={hidden} onToggle={() => setValue(`${section}.isHidden`, !hidden, { shouldDirty: true })} />;
+    };
 
     const {refetchSecondSection,setRefetchSecondSection} = useRefetchSecondSection();
 
@@ -156,7 +171,7 @@ const ResourcePage = () => {
             <form className='flex flex-col gap-5' onSubmit={handleSubmit(handleAddResource)}>
 
                 <AdminItemContainer>
-                    <Label main>Banner Section</Label>
+                    {heading("Banner Section", "bannerSection")}
                     <div className='p-5 rounded-md flex flex-col gap-2'>
                         <div className='flex flex-col gap-2'>
                             <div className='grid grid-cols-1 gap-2'>
@@ -195,7 +210,7 @@ const ResourcePage = () => {
 
 
                 <AdminItemContainer>
-                    <Label main>Second Section</Label>
+                    {heading("Second Section", "secondSection")}
 
                     <div className='p-5 rounded-md flex flex-col gap-5'>
                         <div className='flex flex-col gap-2'>
@@ -261,7 +276,7 @@ const ResourcePage = () => {
 
 
                 <AdminItemContainer>
-                    <Label main>Third Section</Label>
+                    {heading("Third Section", "thirdSection")}
 
                     <div className='p-5 rounded-md flex flex-col gap-5'>
                         <div className='flex flex-col gap-2'>
@@ -355,7 +370,7 @@ const ResourcePage = () => {
 
 
                 <AdminItemContainer>
-                    <Label main>Fourth Section</Label>
+                    {heading("Fourth Section", "fourthSection")}
 
                     <div className='p-5 rounded-md flex flex-col gap-5'>
                         <div className='flex flex-col gap-2'>
@@ -417,7 +432,7 @@ const ResourcePage = () => {
 
 
                 <AdminItemContainer>
-                    <Label main>Fifth Section</Label>
+                    {heading("Fifth Section", "fifthSection")}
 
                     <div className='p-5 rounded-md flex flex-col gap-5'>
                         <div className='flex flex-col gap-2'>
@@ -447,7 +462,7 @@ const ResourcePage = () => {
                 </AdminItemContainer>
 
                 <AdminItemContainer>
-                    <Label main>Last Section</Label>
+                    {heading("Last Section", "lastSection")}
 
                     <div className='p-5 rounded-md flex flex-col gap-5'>
                         <div className='flex flex-col gap-2'>

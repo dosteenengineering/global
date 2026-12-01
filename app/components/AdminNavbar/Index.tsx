@@ -162,6 +162,10 @@ const AdminNavbar = () => {
           name: "Resource Submissions",
           href: "/dq3c3ta2ngDo/forms/resource",
         },
+        {
+          name: "Spec Pack Submissions",
+          href: "/dq3c3ta2ngDo/forms/spec-pack",
+        },
       ],
     },
     { name: "Settings", href: "/dq3c3ta2ngDo/settings", icon: Settings },
