@@ -20,7 +20,7 @@ const TextandDescription = ({
       />
       <motion.div variants={moveUp(delay)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
         <div
-          className="text-19 leading-[1.52] font-light text-paragraph tracking-[0.02em]"
+          className="text-19 leading-[1.52] font-light text-paragraph tracking-[0.02em] [&_a]:text-primary"
           dangerouslySetInnerHTML={{ __html: description }}
         />
       </motion.div>

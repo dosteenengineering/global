@@ -381,7 +381,7 @@ const ProjectForm = ({ editMode }: { editMode?: boolean }) => {
                             <Controller
                                 name="firstSection.sector"
                                 control={control}
-                                rules={{ required: "Sector is required" }}
+                                // rules={{ required: "Sector is required" }}
                                 render={({ field }) => (
                                     <Select
                                         onValueChange={field.onChange}
