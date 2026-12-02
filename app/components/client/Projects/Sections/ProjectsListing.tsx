@@ -141,7 +141,7 @@ export default function ProjectsListing({ data }: { data: Project[] }) {
   const filteredProjects = useMemo(() => {
     return data.filter((project) => {
       const categoryMatches =
-        activeCategory === ALL_FILTER || project.firstSection.sector.name === activeCategory;
+        activeCategory === ALL_FILTER || project.firstSection.sector?.name === activeCategory;
       const locationMatches =
         activeLocation === ALL_FILTER || project.firstSection.location.name === activeLocation;
       const statusMatches =

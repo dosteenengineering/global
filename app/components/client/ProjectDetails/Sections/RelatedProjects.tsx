@@ -17,7 +17,11 @@ export default function RelatedProjects({ data, currentProject, }:{data:AllProje
   // console.log(data)
   const title = "Related Case Studies";
   // const projects = data.projects;
-  const projects = data.projects.filter((project) => project._id !== currentProject._id && project.firstSection.sector._id === currentProject.firstSection.sector._id);
+  // Sector is optional: a project without one has no related projects.
+  const sectorId = currentProject.firstSection.sector?._id;
+  const projects = sectorId
+    ? data.projects.filter((project) => project._id !== currentProject._id && project.firstSection.sector?._id === sectorId)
+    : [];
   const swiperRef = useRef<SwiperType | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [dotCount, setDotCount] = useState(0);

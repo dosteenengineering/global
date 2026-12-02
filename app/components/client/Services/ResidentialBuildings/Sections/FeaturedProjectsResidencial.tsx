@@ -116,7 +116,7 @@ function InactiveSlot({
           <Image src="/assets/icons/location-pin-gray.svg" alt="location" width={20} height={20} className="object-contain pointer-events-none w-[11px] h-[14px] -mt-1" />
           {displayed.next.firstSection.location.name}
         </span>
-        <span className="text-description text-paragraph font-light">{displayed.next.firstSection.sector.name}</span>
+        <span className="text-description text-paragraph font-light">{displayed.next.firstSection.sector?.name}</span>
       </div>
       <div className="w-full h-[2px] bg-[#c2c2c2]" />
       </Link>
@@ -247,7 +247,7 @@ export default function FeaturedProjectsResidencial({ data }: {data:Project[]}) 
                 Location: {mobileActiveProject?.firstSection.location.name}
               </span>
               <span className="text-paragraph font-light text-[13px] md:text-[16px]">
-                {mobileActiveProject?.firstSection.sector.name}
+                {mobileActiveProject?.firstSection.sector?.name}
               </span>
             </div>
             </Link>
@@ -274,7 +274,7 @@ export default function FeaturedProjectsResidencial({ data }: {data:Project[]}) 
                       <Image src="/assets/icons/location-pin.svg" alt="location" width={11} height={14} className="object-contain pointer-events-none w-[11px] h-[14px]" />
                       {projects[0].firstSection.location.name}
                     </span>
-                    <span className="text-white text-paragraph font-light">{projects[0].firstSection.sector.name}</span>
+                    <span className="text-white text-paragraph font-light">{projects[0].firstSection.sector?.name}</span>
                   </div>
                 </div>
               </div>
@@ -318,7 +318,7 @@ export default function FeaturedProjectsResidencial({ data }: {data:Project[]}) 
                             <Image src="/assets/icons/location-pin.svg" alt="location" width={11} height={14} className="object-contain pointer-events-none w-[11px] h-[14px]" />
                             {project.firstSection.location.name}
                           </span>
-                          <span className="text-white text-paragraph font-light">{project.firstSection.sector.name}</span>
+                          <span className="text-white text-paragraph font-light">{project.firstSection.sector?.name}</span>
                         </div>
                       </div>
                       </Link>
