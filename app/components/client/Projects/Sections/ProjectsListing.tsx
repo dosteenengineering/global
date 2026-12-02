@@ -115,7 +115,11 @@ export default function ProjectsListing({ data }: { data: Project[] }) {
   const categories = useMemo(
     () => [
       ALL_FILTER,
-      ...getUniqueOptions(data.map((project) => project.firstSection.sector.name)),
+      ...getUniqueOptions(
+        data
+          .map((project) => project.firstSection?.sector?.name)
+          .filter((name): name is string => Boolean(name))
+      ),
     ],
     [],
   );
