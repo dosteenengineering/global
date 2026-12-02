@@ -165,7 +165,12 @@ export default function ProjectCard({
                 </span>
               </div>
               <div className="max-w-[70%]">
-                <p className="text-description line-clamp-1 " title={project.firstSection.sector.name}>{project.firstSection.sector.name}</p>
+                <p
+                  className="text-description line-clamp-1"
+                  title={project.firstSection?.sector?.name ?? ""}
+                >
+                  {project.firstSection?.sector?.name ?? ""}
+                </p>
               </div>
             </div>
           </div>

@@ -37,7 +37,7 @@ export default function Main({
   const [challengeOffsetTop, setChallengeOffsetTop] = useState(0);
 
   const specifications = [
-    { label: "Sector", value: data.firstSection.sector.name },
+    { label: "Sector", value: data.firstSection?.sector?.name ?? "" },
     { label: "Location", value: data.firstSection.location.name },
     { label: "Status", value: statusData.find((item)=>item.value.toString() == data.firstSection.status)?.name || "" },
     { label: "Client", value: data.firstSection.client },
