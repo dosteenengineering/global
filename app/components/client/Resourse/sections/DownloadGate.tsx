@@ -12,6 +12,7 @@ import SecondaryNoise from "@/app/components/common/noise/SecondaryNoise";
 
 type DownloadGateFormValues = {
   name: string;
+  companyName: string;
   email: string;
   contactNumber: string;
 };
@@ -172,9 +173,30 @@ const DownloadGate = ({ fileUrl, fileName, onClose }: DownloadGateProps) => {
                     {errors.name?.message ?? ""}
                   </p>
                 </motion.div>
-                {/* Email */}
+                {/* Company Name */}
                 <motion.div
                   variants={moveUp(0.26)}
+                  initial="hidden"
+                  animate="show"
+                  className="pb-2 3xl:pb-5"
+                >
+                  <input
+                    type="text"
+                    placeholder="Company Name*"
+                    autoComplete="organization"
+                    {...register("companyName", {
+                      required: "Company name is required",
+                      validate: (v) => v.trim().length > 0 || "Company name is required",
+                    })}
+                    className={inputClass}
+                  />
+                  <p className="text-red-500 text-[12px] mt-1 min-h-[18px]">
+                    {errors.companyName?.message ?? ""}
+                  </p>
+                </motion.div>
+                {/* Email */}
+                <motion.div
+                  variants={moveUp(0.34)}
                   initial="hidden"
                   animate="show"
                   className="pb-2 3xl:pb-5"
@@ -197,7 +219,7 @@ const DownloadGate = ({ fileUrl, fileName, onClose }: DownloadGateProps) => {
                 </motion.div>
                 {/* Contact Number */}
                 <motion.div
-                  variants={moveUp(0.34)}
+                  variants={moveUp(0.42)}
                   initial="hidden"
                   animate="show"
                   className="pb-5"
@@ -226,7 +248,7 @@ const DownloadGate = ({ fileUrl, fileName, onClose }: DownloadGateProps) => {
                 )}
                 {/* Submit */}
                 <motion.div
-                  variants={moveUp(0.42)}
+                  variants={moveUp(0.5)}
                   initial="hidden"
                   animate="show"
                   className="pt-2 w-fit"

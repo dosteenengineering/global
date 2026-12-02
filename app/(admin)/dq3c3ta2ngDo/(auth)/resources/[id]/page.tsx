@@ -12,6 +12,7 @@ import {
 import AdminItemContainer from "@/app/components/common/AdminItemContainer"
 import { RiDeleteBinLine } from "react-icons/ri"
 import { FileUploader } from "@/components/ui/file-uploader"
+import { ColumnCard, FileRow } from "./ColumnEditor"
 import { VideoUploader } from "@/components/ui/video-uploader"
 import { useEffect } from "react"
 import { useParams } from "next/navigation"
@@ -20,12 +21,21 @@ import { Check } from "lucide-react"
 
 const SECTION_TYPES = [
     { value: "technicalDocuments", label: "Technical Documents", image: "/assets/images/admin/type-1.jpg" },
-    { value: "bimCadFiles", label: "BIM & CAD Files", image: "/assets/images/admin/type-2.jpg" },
+    { value: "bimCadFiles", label: "BIM Files", image: "/assets/images/admin/type-2.jpg" },
     { value: "videosDemos", label: "Videos & Demos", image: "/assets/images/admin/type-3.jpg" },
     { value: "brochures", label: "Brochures & Catalogues", image: "/assets/images/admin/type-4.jpg" },
     { value: "certifications", label: "Certifications & Compliance", image: "/assets/images/admin/type-5.jpg" },
     { value: "installationMaintenance", label: "Installation & Maintenance", image: "/assets/images/admin/type-6.jpg" },
 ]
+
+// File types for the BIM Files section (also allowed by the upload route, lib/blobUpload.ts).
+// Browsers report no type for IFC/RVT/RFA files, so those are matched by extension.
+const BIM_FILE_TYPES = {
+    "application/x-step": [".ifc"],
+    "application/vnd.autodesk.revit": [".rvt", ".rfa"],
+    "application/pdf": [".pdf"],
+    "text/plain": [".txt"],
+}
 
 
 interface PageProps {
@@ -134,7 +144,7 @@ const SecondSectionItemPage = () => {
     const { fields: certificationFields, append: certificationAppend, remove: certificationRemove, replace: certificationReplace } = useFieldArray({ control, name: "certifications.items" });
     const { fields: installFields, append: installAppend, remove: installRemove, replace: installReplace } = useFieldArray({ control, name: "installationMaintenance.items" });
 
-    // Generic helpers for the "column + subItems" pattern (Technical Documents / BIM & CAD Files)
+    // Generic helpers for the "column + subItems" pattern (Technical Documents / BIM Files)
     const handleAddSubItem = (
         section: "technicalDocuments" | "bimCadFiles",
         index: number,
@@ -382,201 +392,141 @@ const SecondSectionItemPage = () => {
                         </div>
 
                         <div>
-                            <Label className="font-bold">Items</Label>
-                            <div className="border p-2 rounded-md flex flex-col gap-5">
-                                {techDocFields.map((field, index) => (
-                                    <div key={field.id}>
-                                        <div className="grid grid-cols-2 gap-2 relative border p-2 rounded-md">
-                                            <div className="absolute top-2 right-2">
-                                                <RiDeleteBinLine
-                                                    onClick={() => techDocRemove(index)}
-                                                    className="cursor-pointer text-red-600"
+                            <Label className="font-bold">Columns</Label>
+                            <p className="text-sm text-gray-500 mt-1 mb-3">
+                                Each column is a filter button on the website. Add that column&apos;s files inside it.
+                            </p>
+                            <div className="flex flex-col gap-4">
+                                {techDocFields.map((field, index) => {
+                                    const files = watch(`technicalDocuments.items.${index}.subItems`) ?? [];
+                                    return (
+                                        <ColumnCard
+                                            key={field.id}
+                                            number={index + 1}
+                                            title={watch(`technicalDocuments.items.${index}.title`)}
+                                            fileCount={files.length}
+                                            error={errors?.technicalDocuments?.items?.[index]?.title?.message}
+                                            onRemove={() => {
+                                                if (!files.length || confirm("Remove this column and its files?")) techDocRemove(index);
+                                            }}
+                                            onAddFile={() =>
+                                                handleAddSubItem("technicalDocuments", index, {
+                                                    title: "",
+                                                    subTitle: "",
+                                                    tags: "",
+                                                    file: "",
+                                                })
+                                            }
+                                            titleField={
+                                                <Input
+                                                    type="text"
+                                                    placeholder="Column title, e.g. Garage Doors"
+                                                    aria-label={`Column ${index + 1} title`}
+                                                    {...register(`technicalDocuments.items.${index}.title`, {
+                                                        required: "Title is required",
+                                                    })}
                                                 />
-                                            </div>
-
-                                            <div className="flex flex-col gap-2">
-                                                <div>
-                                                    <Label>Title</Label>
-                                                    <Input
-                                                        type="text"
-                                                        placeholder="Title"
-                                                        {...register(`technicalDocuments.items.${index}.title`, {
-                                                            required: "Title is required",
-                                                        })}
-                                                    />
-                                                    {errors?.technicalDocuments?.items?.[index]?.title && (
-                                                        <p className="text-red-500">
-                                                            {
-                                                                errors.technicalDocuments.items[index]?.title
-                                                                    ?.message
-                                                            }
-                                                        </p>
-                                                    )}
-                                                </div>
-
-                                                <div>
-                                                    <Button
-                                                        type="button"
-                                                        className="w-full cursor-pointer text-white bg-green-400 text-[16px]"
-                                                        onClick={() =>
-                                                            handleAddSubItem("technicalDocuments", index, {
-                                                                title: "",
-                                                                subTitle: "",
-                                                                tags: "",
-                                                                file: "",
-                                                            })
-                                                        }
-                                                    >
-                                                        Add Item
-                                                    </Button>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div className="grid grid-cols-1 gap-2 mt-5">
-                                            {watch(`technicalDocuments.items.${index}.subItems`)?.map(
-                                                (file, fileIndex) => (
-                                                    <div
-                                                        key={fileIndex}
-                                                        className="grid grid-cols-2 gap-2 relative border p-2 rounded-md"
-                                                    >
-                                                        <div className="absolute top-2 right-2">
-                                                            <RiDeleteBinLine
-                                                                onClick={() =>
-                                                                    handleRemoveSubItem("technicalDocuments", index, fileIndex)
-                                                                }
-                                                                className="cursor-pointer text-red-600"
+                                            }
+                                        >
+                                            {files.map((_, fileIndex) => (
+                                                <FileRow
+                                                    key={fileIndex}
+                                                    number={fileIndex + 1}
+                                                    onRemove={() => handleRemoveSubItem("technicalDocuments", index, fileIndex)}
+                                                >
+                                                    <div className="flex flex-col gap-3">
+                                                        <div className="flex flex-col gap-2">
+                                                            <Label className="font-bold">Title</Label>
+                                                            <Input
+                                                                type="text"
+                                                                placeholder="Title"
+                                                                {...register(`technicalDocuments.items.${index}.subItems.${fileIndex}.title`, {
+                                                                    required: "Title is required",
+                                                                })}
                                                             />
+                                                            {errors?.technicalDocuments?.items?.[index]?.subItems?.[fileIndex]?.title && (
+                                                                <p className="text-red-500">
+                                                                    {errors.technicalDocuments.items[index]?.subItems?.[fileIndex]?.title?.message}
+                                                                </p>
+                                                            )}
                                                         </div>
-
                                                         <div className="flex flex-col gap-2">
-                                                            <div className="flex flex-col gap-2">
-                                                                <div className="flex flex-col gap-2">
-                                                                    <Label className="font-bold">Title</Label>
-                                                                    <Input
-                                                                        type="text"
-                                                                        placeholder="Title"
-                                                                        {...register(
-                                                                            `technicalDocuments.items.${index}.subItems.${fileIndex}.title`,
-                                                                            {
-                                                                                required: "Title is required",
-                                                                            }
-                                                                        )}
-                                                                    />
-                                                                    {errors?.technicalDocuments?.items?.[index]
-                                                                        ?.subItems?.[fileIndex]?.title && (
-                                                                            <p className="text-red-500">
-                                                                                {
-                                                                                    errors.technicalDocuments.items[index]
-                                                                                        ?.subItems?.[fileIndex]?.title?.message
-                                                                                }
-                                                                            </p>
-                                                                        )}
-                                                                </div>
-
-                                                                <div className="flex flex-col gap-2">
-                                                                    <Label className="font-bold">Sub Title</Label>
-                                                                    <Input
-                                                                        type="text"
-                                                                        placeholder="Sub Title"
-                                                                        {...register(
-                                                                            `technicalDocuments.items.${index}.subItems.${fileIndex}.subTitle`,
-                                                                            {
-                                                                                required: "Sub Title is required",
-                                                                            }
-                                                                        )}
-                                                                    />
-                                                                    {errors?.technicalDocuments?.items?.[index]
-                                                                        ?.subItems?.[fileIndex]?.subTitle && (
-                                                                            <p className="text-red-500">
-                                                                                {
-                                                                                    errors.technicalDocuments.items[index]
-                                                                                        ?.subItems?.[fileIndex]?.subTitle?.message
-                                                                                }
-                                                                            </p>
-                                                                        )}
-                                                                </div>
-
-                                                                <div className="flex flex-col gap-2">
-                                                                    <Label className="font-bold">Tags</Label>
-                                                                    <Input
-                                                                        type="text"
-                                                                        placeholder="Tags"
-                                                                        {...register(
-                                                                            `technicalDocuments.items.${index}.subItems.${fileIndex}.tags`,
-                                                                            {
-                                                                                required: "Tags is required",
-                                                                            }
-                                                                        )}
-                                                                    />
-                                                                    {errors?.technicalDocuments?.items?.[index]
-                                                                        ?.subItems?.[fileIndex]?.tags && (
-                                                                            <p className="text-red-500">
-                                                                                {
-                                                                                    errors.technicalDocuments.items[index]
-                                                                                        ?.subItems?.[fileIndex]?.tags?.message
-                                                                                }
-                                                                            </p>
-                                                                        )}
-                                                                </div>
-                                                            </div>
+                                                            <Label className="font-bold">Sub Title</Label>
+                                                            <Input
+                                                                type="text"
+                                                                placeholder="Sub Title"
+                                                                {...register(`technicalDocuments.items.${index}.subItems.${fileIndex}.subTitle`, {
+                                                                    required: "Sub Title is required",
+                                                                })}
+                                                            />
+                                                            {errors?.technicalDocuments?.items?.[index]?.subItems?.[fileIndex]?.subTitle && (
+                                                                <p className="text-red-500">
+                                                                    {errors.technicalDocuments.items[index]?.subItems?.[fileIndex]?.subTitle?.message}
+                                                                </p>
+                                                            )}
                                                         </div>
-
                                                         <div className="flex flex-col gap-2">
-                                                            <div className="flex flex-col gap-2">
-                                                                <Label className="font-bold">File</Label>
-                                                                <Controller
-                                                                    name={`technicalDocuments.items.${index}.subItems.${fileIndex}.file`}
-                                                                    control={control}
-                                                                    rules={{ required: "File is required" }}
-                                                                    render={({ field }) => (
-                                                                        <FileUploader
-                                                                            value={field.value}
-                                                                            onChange={(url: string) => {
-                                                                                field.onChange(url);
-                                                                            }}
-                                                                        />
-                                                                    )}
-                                                                />
-                                                                {errors?.technicalDocuments?.items?.[index]
-                                                                    ?.subItems?.[fileIndex]?.file && (
-                                                                        <p className="text-red-500">
-                                                                            {
-                                                                                errors.technicalDocuments.items[index]
-                                                                                    ?.subItems?.[fileIndex]?.file?.message
-                                                                            }
-                                                                        </p>
-                                                                    )}
-                                                            </div>
+                                                            <Label className="font-bold">Tags</Label>
+                                                            <Input
+                                                                type="text"
+                                                                placeholder="Tags"
+                                                                {...register(`technicalDocuments.items.${index}.subItems.${fileIndex}.tags`, {
+                                                                    required: "Tags is required",
+                                                                })}
+                                                            />
+                                                            {errors?.technicalDocuments?.items?.[index]?.subItems?.[fileIndex]?.tags && (
+                                                                <p className="text-red-500">
+                                                                    {errors.technicalDocuments.items[index]?.subItems?.[fileIndex]?.tags?.message}
+                                                                </p>
+                                                            )}
                                                         </div>
                                                     </div>
-                                                )
-                                            )}
-                                        </div>
-                                    </div>
-                                ))}
+                                                    <div className="flex flex-col gap-2">
+                                                        <Label className="font-bold">File</Label>
+                                                        <Controller
+                                                            name={`technicalDocuments.items.${index}.subItems.${fileIndex}.file`}
+                                                            control={control}
+                                                            rules={{ required: "File is required" }}
+                                                            render={({ field }) => (
+                                                                <FileUploader
+                                                                    value={field.value}
+                                                                    onChange={(url: string) => {
+                                                                        field.onChange(url);
+                                                                    }}
+                                                                />
+                                                            )}
+                                                        />
+                                                        {errors?.technicalDocuments?.items?.[index]?.subItems?.[fileIndex]?.file && (
+                                                            <p className="text-red-500">
+                                                                {errors.technicalDocuments.items[index]?.subItems?.[fileIndex]?.file?.message}
+                                                            </p>
+                                                        )}
+                                                    </div>
+                                                </FileRow>
+                                            ))}
+                                        </ColumnCard>
+                                    );
+                                })}
 
-                                <div>
-                                    <Button
-                                        type="button"
-                                        className="w-full cursor-pointer text-white text-[16px]"
-                                        onClick={() =>
-                                            techDocAppend({
-                                                title: "",
-                                                subItems: [],
-                                            })
-                                        }
-                                    >
-                                        Add Column
-                                    </Button>
-                                </div>
+                                <Button
+                                    type="button"
+                                    className="w-full cursor-pointer text-white text-[16px]"
+                                    onClick={() =>
+                                        techDocAppend({
+                                            title: "",
+                                            subItems: [],
+                                        })
+                                    }
+                                >
+                                    Add Column
+                                </Button>
                             </div>
                         </div>
                     </div>
                 </AdminItemContainer>
             )}
 
-            {/* BIM & CAD Files */}
+            {/* BIM Files */}
             {selectedType === "bimCadFiles" && (
                 <AdminItemContainer>
                     <div className="p-5 rounded-md flex flex-col gap-2">
@@ -642,170 +592,98 @@ const SecondSectionItemPage = () => {
                         </div>
 
                         <div>
-                            <Label className="font-bold">Items</Label>
-                            <div className="border p-2 rounded-md flex flex-col gap-5">
-                                {bimFields.map((field, index) => (
-                                    <div key={field.id}>
-                                        <div className="grid grid-cols-2 gap-2 relative border p-2 rounded-md">
-                                            <div className="absolute top-2 right-2">
-                                                <RiDeleteBinLine
-                                                    onClick={() => bimRemove(index)}
-                                                    className="cursor-pointer text-red-600"
+                            <Label className="font-bold">Columns</Label>
+                            <p className="text-sm text-gray-500 mt-1 mb-3">
+                                Each column is a filter button on the website. Add that column&apos;s files inside it.
+                            </p>
+                            <div className="flex flex-col gap-4">
+                                {bimFields.map((field, index) => {
+                                    const files = watch(`bimCadFiles.items.${index}.subItems`) ?? [];
+                                    return (
+                                        <ColumnCard
+                                            key={field.id}
+                                            number={index + 1}
+                                            title={watch(`bimCadFiles.items.${index}.title`)}
+                                            fileCount={files.length}
+                                            error={errors?.bimCadFiles?.items?.[index]?.title?.message}
+                                            onRemove={() => {
+                                                if (!files.length || confirm("Remove this column and its files?")) bimRemove(index);
+                                            }}
+                                            onAddFile={() =>
+                                                handleAddSubItem("bimCadFiles", index, { title: "", subTitle: "", file: "" })
+                                            }
+                                            titleField={
+                                                <Input
+                                                    type="text"
+                                                    placeholder="Column title, e.g. Bi-Fold Door"
+                                                    aria-label={`Column ${index + 1} title`}
+                                                    {...register(`bimCadFiles.items.${index}.title`, {
+                                                        required: "Title is required",
+                                                    })}
                                                 />
-                                            </div>
-
-                                            <div className="flex flex-col gap-2">
-                                                <div>
-                                                    <Label>Title</Label>
-                                                    <Input
-                                                        type="text"
-                                                        placeholder="Title"
-                                                        {...register(`bimCadFiles.items.${index}.title`, {
-                                                            required: "Title is required",
-                                                        })}
-                                                    />
-                                                    {errors?.bimCadFiles?.items?.[index]?.title && (
-                                                        <p className="text-red-500">
-                                                            {
-                                                                errors.bimCadFiles.items[index]?.title
-                                                                    ?.message
-                                                            }
-                                                        </p>
-                                                    )}
-                                                </div>
-
-                                                <div>
-                                                    <Button
-                                                        type="button"
-                                                        className="w-full cursor-pointer text-white bg-green-400 text-[16px]"
-                                                        onClick={() =>
-                                                            handleAddSubItem("bimCadFiles", index, {
-                                                                title: "",
-                                                                subTitle: "",
-                                                                file: "",
-                                                            })
-                                                        }
-                                                    >
-                                                        Add Item
-                                                    </Button>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div className="grid grid-cols-1 gap-2 mt-5">
-                                            {watch(`bimCadFiles.items.${index}.subItems`)?.map(
-                                                (file, fileIndex) => (
-                                                    <div
-                                                        key={fileIndex}
-                                                        className="grid grid-cols-2 gap-2 relative border p-2 rounded-md"
-                                                    >
-                                                        <div className="absolute top-2 right-2">
-                                                            <RiDeleteBinLine
-                                                                onClick={() =>
-                                                                    handleRemoveSubItem("bimCadFiles", index, fileIndex)
-                                                                }
-                                                                className="cursor-pointer text-red-600"
-                                                            />
-                                                        </div>
-
-                                                        <div className="flex flex-col gap-2">
-                                                            <div className="flex flex-col gap-2">
-                                                                <div className="flex flex-col gap-2">
-                                                                    <Label className="font-bold">Title</Label>
-                                                                    <Input
-                                                                        type="text"
-                                                                        placeholder="Title"
-                                                                        {...register(
-                                                                            `bimCadFiles.items.${index}.subItems.${fileIndex}.title`,
-                                                                            {
-                                                                                required: "Title is required",
-                                                                            }
-                                                                        )}
-                                                                    />
-                                                                    {errors?.bimCadFiles?.items?.[index]
-                                                                        ?.subItems?.[fileIndex]?.title && (
-                                                                            <p className="text-red-500">
-                                                                                {
-                                                                                    errors.bimCadFiles.items[index]
-                                                                                        ?.subItems?.[fileIndex]?.title?.message
-                                                                                }
-                                                                            </p>
-                                                                        )}
-                                                                </div>
-
-                                                                {/* <div className="flex flex-col gap-2">
-                                                                    <Label className="font-bold">Sub Title</Label>
-                                                                    <Input
-                                                                        type="text"
-                                                                        placeholder="Sub Title"
-                                                                        {...register(
-                                                                            `bimCadFiles.items.${index}.subItems.${fileIndex}.subTitle`,
-                                                                            {
-                                                                                required: "Sub Title is required",
-                                                                            }
-                                                                        )}
-                                                                    />
-                                                                    {errors?.bimCadFiles?.items?.[index]
-                                                                        ?.subItems?.[fileIndex]?.subTitle && (
-                                                                            <p className="text-red-500">
-                                                                                {
-                                                                                    errors.bimCadFiles.items[index]
-                                                                                        ?.subItems?.[fileIndex]?.subTitle?.message
-                                                                                }
-                                                                            </p>
-                                                                        )}
-                                                                </div> */}
-                                                            </div>
-                                                        </div>
-
-                                                        <div className="flex flex-col gap-2">
-                                                            <div className="flex flex-col gap-2">
-                                                                <Label className="font-bold">File</Label>
-                                                                <Controller
-                                                                    name={`bimCadFiles.items.${index}.subItems.${fileIndex}.file`}
-                                                                    control={control}
-                                                                    rules={{ required: "File is required" }}
-                                                                    render={({ field }) => (
-                                                                        <FileUploader
-                                                                            value={field.value}
-                                                                            onChange={(url: string) => {
-                                                                                field.onChange(url);
-                                                                            }}
-                                                                        />
-                                                                    )}
-                                                                />
-                                                                {errors?.bimCadFiles?.items?.[index]
-                                                                    ?.subItems?.[fileIndex]?.file && (
-                                                                        <p className="text-red-500">
-                                                                            {
-                                                                                errors.bimCadFiles.items[index]
-                                                                                    ?.subItems?.[fileIndex]?.file?.message
-                                                                            }
-                                                                        </p>
-                                                                    )}
-                                                            </div>
-                                                        </div>
+                                            }
+                                        >
+                                            {files.map((_, fileIndex) => (
+                                                <FileRow
+                                                    key={fileIndex}
+                                                    number={fileIndex + 1}
+                                                    onRemove={() => handleRemoveSubItem("bimCadFiles", index, fileIndex)}
+                                                >
+                                                    <div className="flex flex-col gap-2">
+                                                        <Label className="font-bold">Title</Label>
+                                                        <Input
+                                                            type="text"
+                                                            placeholder="Title"
+                                                            {...register(`bimCadFiles.items.${index}.subItems.${fileIndex}.title`, {
+                                                                required: "Title is required",
+                                                            })}
+                                                        />
+                                                        {errors?.bimCadFiles?.items?.[index]?.subItems?.[fileIndex]?.title && (
+                                                            <p className="text-red-500">
+                                                                {errors.bimCadFiles.items[index]?.subItems?.[fileIndex]?.title?.message}
+                                                            </p>
+                                                        )}
                                                     </div>
-                                                )
-                                            )}
-                                        </div>
-                                    </div>
-                                ))}
+                                                    <div className="flex flex-col gap-2">
+                                                        <Label className="font-bold">File</Label>
+                                                        <Controller
+                                                            name={`bimCadFiles.items.${index}.subItems.${fileIndex}.file`}
+                                                            control={control}
+                                                            rules={{ required: "File is required" }}
+                                                            render={({ field }) => (
+                                                                <FileUploader
+                                                                    accept={BIM_FILE_TYPES}
+                                                                    value={field.value}
+                                                                    onChange={(url: string) => {
+                                                                        field.onChange(url);
+                                                                    }}
+                                                                />
+                                                            )}
+                                                        />
+                                                        {errors?.bimCadFiles?.items?.[index]?.subItems?.[fileIndex]?.file && (
+                                                            <p className="text-red-500">
+                                                                {errors.bimCadFiles.items[index]?.subItems?.[fileIndex]?.file?.message}
+                                                            </p>
+                                                        )}
+                                                    </div>
+                                                </FileRow>
+                                            ))}
+                                        </ColumnCard>
+                                    );
+                                })}
 
-                                <div>
-                                    <Button
-                                        type="button"
-                                        className="w-full cursor-pointer text-white text-[16px]"
-                                        onClick={() =>
-                                            bimAppend({
-                                                title: "",
-                                                subItems: [],
-                                            })
-                                        }
-                                    >
-                                        Add Column
-                                    </Button>
-                                </div>
+                                <Button
+                                    type="button"
+                                    className="w-full cursor-pointer text-white text-[16px]"
+                                    onClick={() =>
+                                        bimAppend({
+                                            title: "",
+                                            subItems: [],
+                                        })
+                                    }
+                                >
+                                    Add Column
+                                </Button>
                             </div>
                         </div>
                     </div>

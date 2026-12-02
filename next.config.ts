@@ -10,12 +10,23 @@ const blobBaseUrl = (() => {
 
 const nextConfig: NextConfig = {
   // Images in Blob are served under our own domain: www.dosteen.com/images/<alt-text>.webp
+  // (PDFs likewise: /documents/<title>.pdf; videos are redirected instead, see redirects())
   async rewrites() {
     if (!blobBaseUrl) return [];
-    return [{ source: "/images/:file", destination: `${blobBaseUrl}/images/:file` }];
+    return [
+      { source: "/images/:file", destination: `${blobBaseUrl}/images/:file` },
+      { source: "/documents/:file", destination: `${blobBaseUrl}/documents/:file` },
+    ];
   },
   async headers() {
     return [
+      {
+        source: "/documents/:file",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, s-maxage=31536000, immutable" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      },
       {
         source: "/images/:file",
         headers: [
@@ -30,6 +41,10 @@ const nextConfig: NextConfig = {
   images: {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     dangerouslyAllowSVG: true,
+    // Open images in the browser ("Open image in new tab") instead of downloading them.
+    contentDispositionType: "inline",
+    // Required with inline + SVG: blocks any script inside an SVG opened directly.
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [
       {
         protocol: "https",
@@ -45,6 +60,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // --- Videos: www.dosteen.com/videos/<title>.mp4 -> Blob ---
+      // Redirected, not proxied: browsers load video in byte ranges, and the CDN would cache the
+      // first range response and serve that slice to every later request, breaking playback.
+      ...(blobBaseUrl ? [{ source: "/videos/:file", destination: `${blobBaseUrl}/videos/:file`, permanent: false }] : []),
+
       // --- General page redirects ---
       {
         source: "/commercial",
