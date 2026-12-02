@@ -34,7 +34,8 @@ export interface ProjectItemProps {
 
   firstSection: {
     title: string;
-    sector: { name: string; _id: string };
+    // Optional in admin; null when the linked sector was deleted.
+    sector?: { name: string; _id: string } | null;
     location: { name: string };
     status: string;
     client: string;

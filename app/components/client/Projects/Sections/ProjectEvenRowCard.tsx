@@ -26,7 +26,7 @@ export default function ProjectEvenRowCard({ project }: { project: Project }) {
               {project.firstSection.location.name}
             </div>
             <span className="text-description text-paragraph">
-              {project.firstSection.sector.name}
+              {project.firstSection.sector?.name}
             </span>
           </div>
 
