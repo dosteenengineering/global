@@ -9,9 +9,11 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex h-screen bg-gray-100">
+    // Pinned to the screen: the sidebar and the content scroll inside it, never the page itself
+    // (see .admin-shell in globals.css), so the panel can't be scrolled away to show blank space.
+    <div className="admin-shell fixed inset-0 flex overflow-hidden bg-gray-100">
       {/* Sidebar */}
-      <aside className="w-64 bg-white shadow-md flex flex-col h-screen overflow-y-auto">
+      <aside className="w-64 bg-white shadow-md flex flex-col h-full overflow-y-auto overscroll-contain">
         <div className="flex-1 px-3 py-4">
           <div className="mb-6 px-4 flex flex-col gap-2 py-2">
             <div className="flex items-center">
@@ -40,7 +42,7 @@ export default function AdminLayout({
       </aside>
 
       {/* Main content */}
-      <main className="flex-1  h-screen overflow-y-auto p-8 bg-gray-100">
+      <main className="flex-1 h-full overflow-y-auto overscroll-contain p-8 bg-gray-100">
         {children}
       </main>
     </div>

@@ -23,6 +23,7 @@ type BlogPost = {
   category: string;
   date: string;
   image: string;
+  imageAlt?: string;
   href: string;
 };
 
@@ -186,7 +187,7 @@ export default function BlogsSection({blogsData}:{blogsData:BlogsData}) {
                     <div className="flex-shrink-0 relative w-[350px] h-[220px] overflow-hidden">
                       <Image
                         src={post.image}
-                        alt={post.title}
+                        alt={post.imageAlt?.trim() || post.title}
                         fill
                         className="object-cover group-hover:scale-[1.06] transition-transform duration-450"
                       />
@@ -281,7 +282,7 @@ export default function BlogsSection({blogsData}:{blogsData:BlogsData}) {
                   <div className="relative w-full h-[220px] overflow-hidden mb-3">
                     <Image
                       src={post.image}
-                      alt={post.title}
+                      alt={post.imageAlt?.trim() || post.title}
                       fill
                       className="object-cover"
                     />

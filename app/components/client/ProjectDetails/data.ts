@@ -89,6 +89,8 @@ export interface ProjectItemProps {
   featured: boolean;
 
   images: string[];
+  // Alt text per gallery image (same order as images); missing on older projects
+  imageAlts?: string[];
 
   slug: string;
 

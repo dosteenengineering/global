@@ -25,6 +25,7 @@ interface ResourseTabProps {
       id: string;
       label: string;
       icon: string;
+      iconAlt?: string;
       title: string;
       description?: string;
       button?: { text: string; link: string };
@@ -38,6 +39,7 @@ type LooseTab = {
   id: string;
   label: string;
   icon: string;
+  iconAlt?: string;
   title: string;
   description?: string;
   button?: { text: string; link: string };
@@ -260,7 +262,7 @@ const ResourseTab = ({ data }: ResourseTabProps) => {
             <div className="flex items-center gap-[10px]">
               <Image
                 src={activeTabData.icon}
-                alt=""
+                alt={activeTabData.iconAlt?.trim() || ""}
                 width={24}
                 height={24}
                 className="w-[32px] h-[32px] md:h-6 md:w-6 shrink-0 object-contain"
@@ -306,7 +308,7 @@ const ResourseTab = ({ data }: ResourseTabProps) => {
                   >
                     <Image
                       src={tab.icon}
-                      alt=""
+                      alt={tab.iconAlt?.trim() || ""}
                       width={24}
                       height={24}
                       className="h-6 w-6 shrink-0 object-contain"
@@ -393,7 +395,7 @@ const ResourseTab = ({ data }: ResourseTabProps) => {
                     >
                       <Image
                         src={tab.icon}
-                        alt=""
+                        alt={tab.iconAlt?.trim() || ""}
                         width={32}
                         height={32}
                         className={`h-7 w-7 xl:w-auto xl:h-auto shrink-0 object-contain ${isActive ? "brightness-0" : "brightness-100"}`}

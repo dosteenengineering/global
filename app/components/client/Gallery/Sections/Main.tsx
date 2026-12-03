@@ -122,7 +122,7 @@ function GalleryCard({
 >
         <Image
           src={item.image}
-          alt={item.title}
+          alt={item.imageAlt?.trim() || item.title}
           fill
           className="object-cover group-hover:scale-105 transition-transform duration-500 ease-in-out"
         />

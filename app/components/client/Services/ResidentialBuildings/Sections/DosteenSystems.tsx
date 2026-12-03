@@ -16,6 +16,7 @@ interface DosteenSystemsProps {
     id: number;
     title: string;
     image: string;
+    imageAlt?: string;
     description: string;
     slug: string;
   }[];
@@ -155,7 +156,7 @@ export default function DosteenSystems({
                         <div className="relative mb-5 overflow-hidden w-full h-[225px] md:h-[350px]">
                           <Image
                             src={system.image}
-                            alt={system.title}
+                            alt={system.imageAlt?.trim() || system.title}
                             fill
                             className="object-cover"
                           />
@@ -281,7 +282,7 @@ export default function DosteenSystems({
               >
                 <Image
                   src={activeSystem.image}
-                  alt={activeSystem.title}
+                  alt={activeSystem.imageAlt?.trim() || activeSystem.title}
                   fill
                   className="object-cover"
                 />

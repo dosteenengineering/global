@@ -25,6 +25,7 @@ const Index = ({ data }: { data: Resource }) => {
       type: item.pillText,
       title: item.subTitle,
       image: item.image,
+      imageAlt: item.imageAlt,
       link: "#", // replace with actual link field if available
     })),
   };
@@ -49,6 +50,7 @@ const Index = ({ data }: { data: Resource }) => {
         id: typeToId(item.type),
         label: typeToLabel(item.type),
         icon: item.image,
+        iconAlt: item.imageAlt,
         title: item.title,
         ...(item.description && { description: item.description }),
         ...(item.buttonText &&
@@ -103,6 +105,7 @@ const Index = ({ data }: { data: Resource }) => {
               id: i + 1,
               title: vid.title,
               image: vid.image || "",
+              imageAlt: vid.imageAlt || "",
               tag: vid.tags || "",
               duration: vid.duration,
               videoLink: vid.videoUrl || "#",

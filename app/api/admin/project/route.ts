@@ -73,6 +73,7 @@ export async function PATCH(request: NextRequest) {
             foundProject.featuredServices = body.featuredServices;
             foundProject.featured = body.featured;
             foundProject.images = body.images;
+            foundProject.imageAlts = body.imageAlts;
             foundProject.slug = body.slug;
             foundProject.thumbnail = body.thumbnail;
             foundProject.thumbnailAlt = body.thumbnailAlt;

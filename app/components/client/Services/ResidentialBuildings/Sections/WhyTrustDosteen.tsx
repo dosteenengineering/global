@@ -19,6 +19,7 @@ interface WhyTrustData {
     value: string;
     title: string;
     image: string;
+    imageAlt?: string;
   }[];
 }
 
@@ -29,6 +30,7 @@ interface StatCard {
   value: string;
   title: string;
   image: string;
+  imageAlt?: string;
 }
 
 function StatCard({
@@ -45,7 +47,7 @@ function StatCard({
     >
       <Image
         src={card.image}
-        alt={card.title}
+        alt={card.imageAlt?.trim() || card.title}
         fill
         className="object-cover object-top grayscale group-hover:grayscale-0 [.is-active_&]:grayscale-0 transition-all duration-500"
       />
@@ -158,7 +160,7 @@ export default function WhyTrustDosteen({data}:{data:WhyTrustData}) {
                 >
                   <Image
                     src={card.image}
-                    alt={card.title}
+                    alt={card.imageAlt?.trim() || card.title}
                     fill
                     className="object-cover grayscale object-[center_35%]"
                   />

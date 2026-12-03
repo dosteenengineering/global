@@ -22,6 +22,7 @@ interface IDosteenSystemsProps {
       id: number;
       title: string;
       image: string;
+      imageAlt?: string;
       slug: string;
     }[];
   };
@@ -39,7 +40,7 @@ function SystemCard({
       <div className="flex flex-col h-full">
         <div className="relative h-[332px] md:h-[400px] xl:h-[455px] overflow-hidden order-2 md:order-1">
           {/* Image */}
-          <Image src={system.image} alt={system.title} fill className="object-cover " />
+          <Image src={system.image} alt={system.imageAlt?.trim() || system.title} fill className="object-cover " />
           {/* Hover overlay */}
           <div className="absolute inset-0 bg-primary/50 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             {/* Arrow — top right, visible on hover */}

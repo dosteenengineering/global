@@ -55,6 +55,7 @@ export interface HomeFormProps {
     thirdSection: {
         title: string;
         image: string;
+        imageAlt?: string;
         items: {
             title: string;
             image: string;
@@ -496,6 +497,8 @@ const HomePage = () => {
                             {errors.thirdSection?.image && (
                                 <p className="text-red-500">{errors.thirdSection?.image.message}</p>
                             )}
+                            <Label className='font-bold'>Alt Tag</Label>
+                            <Input type='text' placeholder='Alt Tag' {...register("thirdSection.imageAlt")} />
                         </div>
                     </div>
                 </AdminItemContainer>

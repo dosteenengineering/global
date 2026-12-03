@@ -75,6 +75,7 @@ async function BlogsSectionWrapper({ blogsPromise, title }: { blogsPromise: Prom
         }).replace(/\//g, "-")
         : "",
       image: blog.thumbnail ?? "",
+      imageAlt: blog.thumbnailAlt ?? "",
       href: `/blog/${blog.slug}`,
     })),
   };
@@ -124,6 +125,7 @@ const Index = ({
       key: `service-${index}`,
       label: item.title ?? "",
       image: item.image ?? "",
+      imageAlt: item.imageAlt ?? "",
       description: item.description ?? "",
       buttonText: item.buttonText ?? "",
       buttonLink: item.buttonLink ?? "",
