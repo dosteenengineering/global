@@ -44,6 +44,7 @@ export interface CommercialBuildingData {
         image: string;
         imageAlt: string;
         thumbnailImage: string;
+        thumbnailImageAlt?: string;
       };
 
       secondSection: {

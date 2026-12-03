@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button'
 import { useRouter } from 'next/navigation'
 import { useParams } from 'next/navigation'
 import { ImageUploader } from '@/components/ui/image-uploader'
+import { ImageFileName } from '@/components/ui/image-file-name'
 import Image from 'next/image'
 import { RiAiGenerateText } from 'react-icons/ri'
 import { closestCorners, DndContext, DragEndEvent } from '@dnd-kit/core'
@@ -91,6 +92,7 @@ interface ProjectFormProps {
     };
 
     images: string[];
+    imageAlts: string[];
 
     slug: string;
 
@@ -200,7 +202,10 @@ const ProjectForm = ({ editMode }: { editMode?: boolean }) => {
                 setValue("featuredServices", data.data.featuredServices?.map((s: any) =>
                     typeof s === "object" ? s._id : s
                 ) ?? []);
-                setImageUrls(data.data.images);
+                setGallery((data.data.images ?? []).map((url: string, index: number) => ({
+                    url,
+                    alt: data.data.imageAlts?.[index] ?? "",
+                })));
             } else {
                 const data = await response.json();
                 toast.error(data.message);
@@ -263,18 +268,21 @@ const ProjectForm = ({ editMode }: { editMode?: boolean }) => {
 
 
 
-    const [imageUrls, setImageUrls] = useState<string[]>([]);
+    // Gallery images with their alt text, kept in order; written into the form data on submit.
+    const [gallery, setGallery] = useState<{ url: string; alt: string }[]>([]);
+    const imageUrls = gallery.map((image) => image.url);
+
     const handleImageUpload = async (uploadedUrl: string) => {
-        setImageUrls((prev) => [...prev, uploadedUrl]);
-        setValue("images", [...imageUrls, uploadedUrl]);
+        // Several images dropped together arrive one call after another, so always add to the latest list.
+        setGallery((prev) => [...prev, { url: uploadedUrl, alt: "" }]);
     };
 
     const handleRemoveImage = (indexToRemove: number) => {
-        setImageUrls((prev) => prev.filter((_, index) => index !== indexToRemove));
-        setValue(
-            "images",
-            imageUrls.filter((_, index) => index !== indexToRemove)
-        );
+        setGallery((prev) => prev.filter((_, index) => index !== indexToRemove));
+    };
+
+    const updateGalleryImage = (indexToUpdate: number, change: Partial<{ url: string; alt: string }>) => {
+        setGallery((prev) => prev.map((image, index) => (index === indexToUpdate ? { ...image, ...change } : image)));
     };
 
 
@@ -287,22 +295,23 @@ const ProjectForm = ({ editMode }: { editMode?: boolean }) => {
         const oldIndex = getTaskPos(active.id as string);
         const newIndex = getTaskPos(over.id as string);
 
-        const newPosition = arrayMove(imageUrls, oldIndex, newIndex);
-        setImageUrls(newPosition);
-        setValue("images", newPosition);
+        // Alt text moves with its image.
+        setGallery((prev) => arrayMove(prev, oldIndex, newIndex));
 
     };
 
-
-    useEffect(() => {
-        console.log(imageUrls);
-    }, [imageUrls]);
+    const submitProject = (data: ProjectFormProps) =>
+        handleAddProject({
+            ...data,
+            images: gallery.map((image) => image.url),
+            imageAlts: gallery.map((image) => image.alt),
+        });
 
 
 
     return (
         <div className='flex flex-col gap-5'>
-            <form className='flex flex-col gap-5 rounded-md' onSubmit={handleSubmit(handleAddProject)}>
+            <form className='flex flex-col gap-5 rounded-md' onSubmit={handleSubmit(submitProject)}>
 
                 <div className='flex flex-col gap-2 p-5 rounded-md bg-white shadow-md'>
 
@@ -326,23 +335,35 @@ const ProjectForm = ({ editMode }: { editMode?: boolean }) => {
                         </div>}
 
 
-                        {!reorderMode && <div className="mt-4 grid grid-cols-3 gap-4">
-                            {imageUrls.map((url, index) => (
-                                <div key={index} className="relative h-full">
-                                    <Image
-                                        src={url}
-                                        alt={`Uploaded image ${index + 1}`}
-                                        className="h-full w-full object-cover rounded-lg"
-                                        width={100}
-                                        height={100}
-                                    />
-                                    <button
-                                        type="button"
-                                        onClick={() => handleRemoveImage(index)}
-                                        className="absolute top-2 right-2 bg-red-500 text-white p-1 rounded-full hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500"
-                                    >
-                                        ×
-                                    </button>
+                        {!reorderMode && <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                            {gallery.map((image, index) => (
+                                <div key={index} className="flex flex-col gap-3 rounded-lg border border-black/10 p-3">
+                                    <div className="relative">
+                                        <Image
+                                            src={image.url}
+                                            alt={image.alt || `Uploaded image ${index + 1}`}
+                                            className="h-[160px] w-full object-cover rounded-lg"
+                                            width={300}
+                                            height={160}
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => handleRemoveImage(index)}
+                                            className="absolute top-2 right-2 bg-red-500 text-white p-1 rounded-full hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500"
+                                        >
+                                            ×
+                                        </button>
+                                    </div>
+                                    <ImageFileName url={image.url} onRenamed={(url) => updateGalleryImage(index, { url })} />
+                                    <div className="flex flex-col gap-1">
+                                        <Label className="font-bold">Alt Tag</Label>
+                                        <Input
+                                            type="text"
+                                            placeholder="Alt Tag"
+                                            value={image.alt}
+                                            onChange={(e) => updateGalleryImage(index, { alt: e.target.value })}
+                                        />
+                                    </div>
                                 </div>
                             ))}
                         </div>}

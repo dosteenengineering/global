@@ -6,6 +6,7 @@ import { Upload, X, Loader2 } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
+import { ImageFileName } from "./image-file-name";
 
 interface ImageUploaderProps {
   value?: string;
@@ -130,22 +131,33 @@ export function ImageUploader({ value, onChange, className, deleteAfterUpload = 
   };
 
   const displayUrl = localImageUrl || value;
+  const shownUrl = value ? value : displayUrl;
 
   return (
     <div className={cn("space-y-4 w-full", className)}>
-      {displayUrl && isUploadComplete ? (
-        <div className={`relative w-full max-w-[300px] aspect-[4/3] overflow-hidden rounded-lg border border-black/20 ${isLogo ? "max-w-[100px] h-[100px] bg-black" : "max-w-[300px]"}`}>
-          <Image src={value ? value : displayUrl} alt="Uploaded image" className={isLogo ? "object-contain p-2 bg-black" : "object-cover"} fill />
-          <Button
-            type="button"
-            variant="destructive"
-            size="icon"
-            className="absolute right-2 top-2 bg-red-500"
-            onClick={removeImage}
-          >
-            <X className="h-4 w-4" />
-          </Button>
-        </div>
+      {shownUrl && isUploadComplete ? (
+        <>
+          <div className={`relative w-full max-w-[300px] aspect-[4/3] overflow-hidden rounded-lg border border-black/20 ${isLogo ? "max-w-[100px] h-[100px] bg-black" : "max-w-[300px]"}`}>
+            <Image src={shownUrl} alt="Uploaded image" className={isLogo ? "object-contain p-2 bg-black" : "object-cover"} fill />
+            <Button
+              type="button"
+              variant="destructive"
+              size="icon"
+              className="absolute right-2 top-2 bg-red-500"
+              onClick={removeImage}
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          </div>
+          {/* Shown for every image so its alt text can be written to match; renaming stores the new URL like an upload. */}
+          <ImageFileName
+            url={shownUrl}
+            onRenamed={(url) => {
+              setLocalImageUrl(url);
+              onChange(url);
+            }}
+          />
+        </>
       ) : (
         <div
           {...getRootProps()}

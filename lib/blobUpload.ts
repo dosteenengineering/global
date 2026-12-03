@@ -1,5 +1,6 @@
 import "server-only";
-import { BlobNotFoundError, head, put } from "@vercel/blob";
+import { BlobNotFoundError, copy, head, put } from "@vercel/blob";
+import { describeImageUrl, renamedSlug, splitFileName } from "./fileNames";
 
 // File uploads go to Vercel Blob. Site files are served under our own domain (see next.config.ts):
 //   images    -> /images/<name>     (proxied)
@@ -61,22 +62,6 @@ const PRIVATE_CONTENT_TYPES: Record<string, string> = {
 /** The file type is not allowed; the message is safe to show to the admin. */
 export class UploadRejectedError extends Error {}
 
-function splitFileName(originalName: string) {
-  const dot = originalName.lastIndexOf(".");
-  const baseName = dot > 0 ? originalName.slice(0, dot) : originalName;
-  const extension = dot > 0 ? originalName.slice(dot + 1).toLowerCase().replace(/[^a-z0-9]/g, "") : "";
-  const slug =
-    baseName
-      .toLowerCase()
-      .normalize("NFKD")
-      .replace(/[̀-ͯ]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 80)
-      .replace(/-+$/, "") || "file";
-  return { slug, extension };
-}
-
 async function blobExists(pathname: string) {
   try {
     await head(pathname);
@@ -126,6 +111,49 @@ export async function uploadSiteFile(file: File): Promise<string> {
     } catch (error) {
       if (!(await blobExists(target.pathname))) throw error;
       from = target.n + 1; // taken by an upload running at the same time: try the next name
+    }
+  }
+}
+
+// --- Renaming an image (the admin's "File name" field) ---
+// Copies images/<old name> to the first free images/<new name> with the same extension; the page
+// stores the new URL when the admin clicks Submit. The old file is kept: other pages, search engines
+// and caches may still use its address (site files are cached for a year as immutable).
+
+/** Renames a site image and returns its new URL, in the same form (relative or absolute) as `url`. */
+export async function renameSiteImage(url: string, newName: string) {
+  const current = describeImageUrl(url);
+  if (!current.sitePrefix || SITE_FILE_TYPES[current.extension]?.folder !== "images") {
+    throw new UploadRejectedError("Only images stored on the website can be renamed. Upload the image again to give it a new name.");
+  }
+  const slug = renamedSlug(newName, current.extension);
+  if (!slug) {
+    throw new UploadRejectedError("Enter a file name using letters or numbers.");
+  }
+  const requested = `${slug}.${current.extension}`;
+  if (requested === current.fileName) {
+    return { url, fileName: current.fileName, requested };
+  }
+  const source = `images/${current.fileName}`;
+  if (!(await blobExists(source))) {
+    throw new UploadRejectedError("This image was not found in storage, so it can't be renamed. Upload it again instead.");
+  }
+  let from = 1;
+  for (;;) {
+    const target = await freeSitePath(requested, from);
+    try {
+      await copy(source, target.pathname, {
+        access: "public",
+        contentType: target.contentType,
+        addRandomSuffix: false,
+        allowOverwrite: false,
+        cacheControlMaxAge: ONE_YEAR,
+      });
+      const fileName = target.pathname.slice("images/".length);
+      return { url: `${current.sitePrefix}${fileName}`, fileName, requested };
+    } catch (error) {
+      if (!(await blobExists(target.pathname))) throw error;
+      from = target.n + 1; // taken at the same moment: try the next name
     }
   }
 }

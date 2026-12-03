@@ -17,6 +17,7 @@ type VideosDemosItem = {
   type?: string;
   title: string;
   image: string;
+  imageAlt?: string;
   tag?: string;
   tags?: string[];
   duration: string;
@@ -75,7 +76,7 @@ const VideosDemosTab = ({ tab }: VideosDemosTabProps) => {
             <button key={item.id} type="button" onClick={() => setActiveVideo(item)} className="group text-left" >
               {/* IMAGE */}
               <div className="relative aspect-[18.7/10] md:aspect-[16/10] 3xl:min-h-[346px] overflow-hidden">
-                <Image src={item.image} alt={item.title} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                <Image src={item.image} alt={item.imageAlt?.trim() || item.title} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
 
                 {/* DARK OVERLAY */}
                 <div className="absolute inset-0 bg-black/70 transition-colors duration-300 group-hover:bg-black/45" />

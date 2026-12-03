@@ -78,6 +78,8 @@ const projectItemSchema = new mongoose.Schema(
         },
 
         images: [{ type: String }],
+        // Alt text for each gallery image, in the same order as `images`
+        imageAlts: [{ type: String }],
 
         slug: {
             type: String,
