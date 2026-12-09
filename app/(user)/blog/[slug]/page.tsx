@@ -11,9 +11,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     next: { revalidate: 60 },
   });
   const { data } = await response.json();
-  if (data?.seo) {
-    return buildMetadata(data.seo, pathname);
-  }
+  const robots = { index: true, follow: true };
+  return data?.seo ? { ...buildMetadata(data.seo, pathname), robots } : { robots };
 }
 
 const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
