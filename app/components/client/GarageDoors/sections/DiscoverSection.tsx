@@ -16,6 +16,7 @@ interface DoorItem {
   menuTitle: string;
   title: string;
   image: string;
+  imageAlt?: string;
   idealFor: string;
   heading: string;
   points: string[];
@@ -49,7 +50,7 @@ function DoorContent({ door }: { door: IndividualSystemData['secondSection']['it
       <div className="relative w-full h-[300px] max-h-[482px] 2xl:h-[482px] mb-5 xl:mb-40 2xl:mb-50 overflow-hidden bg-white/10 max-w-[1002px]">
         <Image
           src={imageSrc||"/assets/images/placeholder.png"}
-          alt={door.title}
+          alt={door.imageAlt?.trim() || door.title}
           fill
           sizes="(min-width: 1280px) 920px, 100vw"
           className="object-cover "

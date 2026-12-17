@@ -59,7 +59,7 @@ export default function ValuedClients({data}:{data:ValuedClientsData}) {
                     <motion.div variants={zoomIn((i % LOGO_STAGGER_COLUMNS) * LOGO_STAGGER_STEP)} initial="hidden" whileInView={"show"} viewport={{ once: true }}>
                     <Image
                       src={logo.src}
-                      alt=""
+                      alt={logo.alt?.trim() || ""}
                       width={800}
                       height={400}
                       className="xl:h-[80px] 3xl:h-[100px] max-h-[100px] max-w-[81px] md:max-w-[200px] w-auto h-auto object-contain pointer-events-none group-hover:scale-110 transition-transform duration-300"

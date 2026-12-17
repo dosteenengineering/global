@@ -22,11 +22,8 @@ import { BlogItem } from "../data";
 //   }[];
 // }
 
-const BlogLatest = ({ data }: { data: BlogItem[] }) => {
-  const latestBlog = [...data].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  )[0];
-
+// The large card at the top of the blog list: the newest post on the current page.
+const BlogLatest = ({ blog: latestBlog }: { blog?: BlogItem }) => {
   if (!latestBlog) return null;
 
   return (

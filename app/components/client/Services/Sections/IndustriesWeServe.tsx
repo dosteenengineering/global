@@ -128,7 +128,7 @@ export default function IndustriesWeServe({ data }: { data: IndustriesPageData['
                           {isOpen && (
                             <ImageHotspots
                               image={detail.image}
-                              alt={detail.title}
+                              alt={detail.imageAlt || detail.title}
                               hotspots={itemHotspots}
                               mobileMode={true}
                               imageClassName="object-contain !relative"

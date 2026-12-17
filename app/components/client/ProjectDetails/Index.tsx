@@ -6,7 +6,9 @@ import { ProjectItemProps, AllProjectData } from "./data";
 
 const Index = ({ data, allProjectData }: { data: ProjectItemProps, allProjectData: AllProjectData }) => {
 
-  const isRelatedAvailable = allProjectData.projects.filter((project) => project._id !== data._id && project.firstSection.sector._id === data.firstSection.sector._id).length > 0
+  // Sector is optional: a project without one has no related projects.
+  const sectorId = data.firstSection.sector?._id;
+  const isRelatedAvailable = !!sectorId && allProjectData.projects.some((project) => project._id !== data._id && project.firstSection.sector?._id === sectorId)
   const currentIndex = allProjectData.projects.findIndex((project) => project._id === data._id);
   const nextProject = allProjectData.projects[(currentIndex + 1) % allProjectData.projects.length];
   return (

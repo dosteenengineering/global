@@ -13,7 +13,7 @@ import { motion } from "framer-motion";
 import { moveUp } from "@/app/components/motionVariants";
 import { SectionDescription } from "@/app/components/common/animations/SectionDescription";
 
-function IconWrapper({ icon, label }: { icon: string; label: string }) {
+function IconWrapper({ icon, iconAlt, label }: { icon: string; iconAlt?: string; label: string }) {
   return (
     <div className="relative flex-shrink-0 w-[50px] h-[50px] xl:w-[100px] xl:h-[100px]">
       <Image
@@ -24,7 +24,7 @@ function IconWrapper({ icon, label }: { icon: string; label: string }) {
       />
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="w-[30px] h-[30px] xl:w-[60px] xl:h-[60px] relative">
-          <Image src={icon} alt={label} fill className="object-contain" />
+          <Image src={icon} alt={iconAlt?.trim() || label} fill className="object-contain" />
         </div>
       </div>
     </div>
@@ -33,11 +33,13 @@ function IconWrapper({ icon, label }: { icon: string; label: string }) {
 
 function FeatureCard({
   icon,
+  iconAlt,
   title,
   description,
   delay,
 }: {
   icon: string;
+  iconAlt?: string;
   title: string;
   description: string;
   delay: number;
@@ -54,7 +56,7 @@ function FeatureCard({
           "linear-gradient(90deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.2) 100%)",
       }}
     >
-      <IconWrapper icon={icon} label={title} />
+      <IconWrapper icon={icon} iconAlt={iconAlt} label={title} />
       <h3 className="text-white text-30 font-light leading-[1.333] tracking-[-0.02em] mt-5 xl:mt-30 mb-[10px] xl:mb-20">
         {title}
       </h3>
@@ -195,6 +197,7 @@ export default function WhyChooseDosteen({
                     <FeatureCard
                       key={index}
                       icon={item.image}
+                      iconAlt={item.imageAlt}
                       title={item.title}
                       description={item.description}
                       delay={0.5 + slideIndex * 0.1}
@@ -212,6 +215,7 @@ export default function WhyChooseDosteen({
             <FeatureCard
               key={index}
               icon={item.image}
+              iconAlt={item.imageAlt}
               title={item.title}
               description={item.description}
               delay={0.5 + index * 0.1}

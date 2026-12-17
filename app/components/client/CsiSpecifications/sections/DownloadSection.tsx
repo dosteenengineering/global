@@ -20,6 +20,7 @@ interface DownloadItem {
   division: string;
   section: string;
   icon: string;
+  iconAlt?: string;
   link: string;
 }
 
@@ -56,7 +57,8 @@ function Cell({ item, isTopRow, isFirstSlide, fixedHeight, onRef, delay = 0 }: C
         .join(" ")}
     >
       <div className="mb-50">
-        <Image src={item.icon} alt="icon" aria-hidden="true" width={100} height={100}
+        {/* Decorative unless the admin gave the icon alt text */}
+        <Image src={item.icon} alt={item.iconAlt?.trim() || "icon"} aria-hidden={item.iconAlt?.trim() ? undefined : true} width={100} height={100}
           className="h-10 w-10 object-contain transition-all duration-300 group-hover:scale-110 2xl:h-12 2xl:w-12 3xl:h-15 3xl:w-15"
           onError={(event) => {
             event.currentTarget.src = "/assets/icons/circle-check.svg";

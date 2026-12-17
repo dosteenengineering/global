@@ -11,9 +11,10 @@ export interface Project {
     location: {
       name: string;
     }
-    sector: {
+    // Optional in admin; null when the linked sector was deleted.
+    sector?: {
       name: string;
-    };
+    } | null;
     status: string;
   }
   scopeSection: {

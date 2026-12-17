@@ -6,9 +6,11 @@ interface Props {
   src: string;
   trigger: string;
   className?: string;
+  /** Alt text: the SVG is drawn inline, so it is announced as an image with this label. */
+  alt?: string;
 }
 
-export default function AnimatedServiceIcon({ src, trigger, className }: Props) {
+export default function AnimatedServiceIcon({ src, trigger, className, alt }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [svgHtml, setSvgHtml] = useState("");
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -103,6 +105,7 @@ export default function AnimatedServiceIcon({ src, trigger, className }: Props) 
     <div
       ref={containerRef}
       className={className}
+      {...(alt?.trim() ? { role: "img", "aria-label": alt.trim() } : {})}
     />
   );
 }

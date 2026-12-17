@@ -8,9 +8,11 @@ interface SeoInput {
   ogTitle?: string;
   ogDescription?: string;
   ogImage: string;
+  ogImageAlt?: string;
   twitterTitle?: string;
   twitterDescription?: string;
   twitterImage: string;
+  twitterImageAlt?: string;
 }
 
 export function buildMetadata(seo: SeoInput, url: string): Metadata {
@@ -25,7 +27,7 @@ export function buildMetadata(seo: SeoInput, url: string): Metadata {
       description: seo.ogDescription || seo.metaDescription,
       images: {
         url:toMediaUrl(seo.ogImage),
-        alt:seo.ogTitle
+        alt: seo.ogImageAlt?.trim() || seo.ogTitle
       },
       url,
       type: "website",
@@ -34,7 +36,11 @@ export function buildMetadata(seo: SeoInput, url: string): Metadata {
       card: "summary_large_image",
       title: seo.twitterTitle || seo.metaTitle,
       description: seo.twitterDescription || seo.metaDescription,
-      images: seo.twitterImage ? [toMediaUrl(seo.twitterImage)] : [],
+      images: seo.twitterImage
+        ? [seo.twitterImageAlt?.trim()
+            ? { url: toMediaUrl(seo.twitterImage), alt: seo.twitterImageAlt.trim() }
+            : toMediaUrl(seo.twitterImage)]
+        : [],
     },
   };
 }

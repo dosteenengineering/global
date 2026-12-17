@@ -34,7 +34,7 @@ export default function ProjectImageSlider({ project }: { project: ProjectItemPr
           <SwiperSlide key={i}>
             <img
               src={toMediaUrl(src)}
-              alt={i === 0 ? project.firstSection.title : `${project.firstSection.title} image ${i + 1}`}
+              alt={project.imageAlts?.[i]?.trim() || (i === 0 ? project.firstSection.title : `${project.firstSection.title} image ${i + 1}`)}
               className="w-full h-full object-cover"
               draggable={false}
             />

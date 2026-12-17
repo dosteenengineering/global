@@ -15,12 +15,14 @@ import { useInView } from "framer-motion";
 
 function StatCard({
   icon,
+  iconAlt,
   value,
   label,
   subLabel,
   noiseVariant,
 }: {
   icon: string;
+  iconAlt?: string;
   value: string;
   label: string;
   subLabel: string;
@@ -65,7 +67,7 @@ function StatCard({
       }
       {/* Icon */}
       <div className="relative shrink-0 h-[40px] w-[40px] md:h-[60px] md:w-[60px] 2xl:w-[70px] 2xl:h-[70px]">
-        <Image src={icon} alt={label} fill className="object-contain" />
+        <Image src={icon} alt={iconAlt?.trim() || label} fill className="object-contain" />
       </div>
       {/* Text */}
       <div>
@@ -150,6 +152,7 @@ export default function AboutDetails({ data }: { data: AboutPageData['secondSect
                   <StatCard
                     key={cardIndex}
                     icon={stat.image}
+                    iconAlt={stat.imageAlt}
                     value={stat.number}
                     label={stat.value}
                     subLabel={stat.subValue}

@@ -23,6 +23,7 @@ type ServiceTab = {
   key: string;
   label: string;
   image: string;
+  imageAlt?: string;
   description: string;
   buttonText: string;
   buttonLink: string;
@@ -112,6 +113,7 @@ export default function ServicesSection({servicesData}:{servicesData:ServicesDat
               /> */}
               <AnimatedServiceIcon
                 src={activeData.image}
+                alt={activeData.imageAlt}
                 trigger={`${activeTab}-${reloadKeys[activeTab] ?? 0}`}  // same ?v= idea, as a string
                 className="w-full h-full"
               />
@@ -187,6 +189,7 @@ export default function ServicesSection({servicesData}:{servicesData:ServicesDat
            
               <AnimatedServiceIcon
                 src={activeData.image}
+                alt={activeData.imageAlt}
                 trigger={`${activeTab}-${reloadKeys[activeTab] ?? 0}`}  // same ?v= idea, as a string
                 className="w-full h-full"
               />

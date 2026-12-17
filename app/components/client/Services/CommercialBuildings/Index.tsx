@@ -14,6 +14,8 @@ const DefaultServicePageIndex = ({ data, projectsData }: { data: CommercialBuild
       id: index + 1,
       title: item.firstSection.title,
       image: item.firstSection.thumbnailImage || item.firstSection.image,
+      // Alt text of whichever image is shown
+      imageAlt: item.firstSection.thumbnailImage ? item.firstSection.thumbnailImageAlt : item.firstSection.imageAlt,
       slug: `/solutions/${item.slug}`,
     })),
   };

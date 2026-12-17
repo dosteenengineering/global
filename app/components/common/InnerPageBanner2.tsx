@@ -6,9 +6,10 @@ import gsap from "gsap";
 interface Props {
   title: string;
   image: string;
+  imageAlt?: string;
 }
 
-export default function InnerPageBanner2({ title, image }: Props) {
+export default function InnerPageBanner2({ title, image, imageAlt }: Props) {
   const imgRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
@@ -73,7 +74,7 @@ export default function InnerPageBanner2({ title, image }: Props) {
       <div ref={imgRef} style={{ opacity: 0 }} className="absolute inset-0">
         <Image
           src={image}
-          alt="Banner"
+          alt={imageAlt?.trim() || "Banner"}
           fill
           priority
           className="object-cover"

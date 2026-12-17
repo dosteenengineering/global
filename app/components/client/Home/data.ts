@@ -76,6 +76,7 @@ export interface Home {
       link: string;
       video?: string;
       image: string;
+      imageAlt?: string;
       type: string;
     }[];
   };

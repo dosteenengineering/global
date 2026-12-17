@@ -32,6 +32,13 @@ html {
     scroll-behavior: auto;
 }
 
+/* Admin panel: it fills the screen and scrolls inside, so the page itself never scrolls past it. */
+html:has(.admin-shell),
+body:has(.admin-shell) {
+    height: 100%;
+    overflow: hidden;
+}
+
 /* Lenis compatibility */
 .lenis.lenis-smooth {
     scroll-behavior: auto !important;

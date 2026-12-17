@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import BlogLatest from "./sections/BlogLatest";
 import BlogList from "./sections/BlogList";
@@ -11,6 +11,8 @@ import { BlogItem } from "./data";
 
 const STICKY_TOP = 120;
 const DESKTOP_BREAKPOINT = 768;
+// Each page shows 5 posts, newest first: the first is the large featured card, the other 4 the list.
+const POSTS_PER_PAGE = 5;
 
 interface Blog {
   id: number;
@@ -34,6 +36,7 @@ interface BlogContentProps {
 const BlogContent = ({ data }: BlogContentProps) => {
   const router = useRouter();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const sectionRef = useRef<HTMLElement>(null);
   const anchorRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -44,14 +47,15 @@ const BlogContent = ({ data }: BlogContentProps) => {
     selectedCategory === "All"
       ? data
       : data.filter((blog) => blog.category.name === selectedCategory);
-  const latestBlog = [...filteredBlogs].sort(
+  const sortedBlogs = [...filteredBlogs].sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  )[0];
-  const listBlogs = latestBlog
-    ? filteredBlogs.filter((blog) => blog.title !== latestBlog.title).sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  )
-    : [];
+  );
+  const totalPages = Math.ceil(sortedBlogs.length / POSTS_PER_PAGE);
+  const requestedPage = Number(searchParams.get("page")) || 1;
+  const currentPage = Math.min(Math.max(requestedPage, 1), totalPages || 1);
+  const pageBlogs = sortedBlogs.slice((currentPage - 1) * POSTS_PER_PAGE, currentPage * POSTS_PER_PAGE);
+  const featuredBlog = pageBlogs[0];
+  const listBlogs = pageBlogs.slice(1);
 
   const handleCategoryChange = (category: string) => {
     setSelectedCategory(category);
@@ -231,8 +235,9 @@ const BlogContent = ({ data }: BlogContentProps) => {
           </div>
 
           <div className="lg:col-start-2 z-10">
-            <BlogLatest data={filteredBlogs} />
-            <BlogList data={listBlogs} />
+            {/* key: the featured card animates in again when the page changes */}
+            <BlogLatest key={featuredBlog?.slug} blog={featuredBlog} />
+            <BlogList data={listBlogs} currentPage={currentPage} totalPages={totalPages} />
           </div>
         </div>
       </div>

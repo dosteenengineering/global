@@ -229,7 +229,7 @@ export default function Main({
               </div>
 
               <div className="mb-5 md:mb-80">
-                <SolutionSlider images={data.thirdSection.items.map((item)=>item.image)} />
+                <SolutionSlider images={data.thirdSection.items.map((item)=>item.image)} imageAlts={data.thirdSection.items.map((item)=>item.imageAlt)} />
               </div>
             </div>
             <div className="mb-7.5 md:mb-80">

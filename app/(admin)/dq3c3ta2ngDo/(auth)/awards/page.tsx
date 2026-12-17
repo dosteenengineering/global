@@ -25,6 +25,7 @@ import { useRouter } from "next/navigation";
 import AdminItemContainer from "@/app/components/common/AdminItemContainer";
 import { useForm, Controller } from "react-hook-form";
 import { ImageUploader } from "@/components/ui/image-uploader";
+import { applyImageRenames } from "@/components/ui/image-file-name";
 // import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import {
@@ -201,7 +202,8 @@ export default function Awards() {
     }
   };
 
-  const handleAddAward = async () => {
+  // `dialog`: the award dialog, whose File name field may hold a new name to apply before saving.
+  const handleAddAward = async (dialog: Element | null) => {
     try {
       if (!image) {
         toast.error("Please upload an image");
@@ -213,13 +215,16 @@ export default function Awards() {
         return;
       }
 
+      const renames = await applyImageRenames(dialog);
+      if (!renames.ok) return;
+
       const response = await fetch("/api/admin/award", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          image,
+          image: renames.urls.get(image) ?? image,
           imageAlt,
           title,
           category: selectedCategory,
@@ -245,7 +250,7 @@ export default function Awards() {
     }
   };
 
-  const handleEditAward = async (id: string) => {
+  const handleEditAward = async (id: string, dialog: Element | null) => {
     try {
       if (!image) {
         toast.error("Please upload an image");
@@ -262,13 +267,16 @@ export default function Awards() {
         return;
       }
 
+      const renames = await applyImageRenames(dialog);
+      if (!renames.ok) return;
+
       const response = await fetch(`/api/admin/award?id=${id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          image,
+          image: renames.urls.get(image) ?? image,
           imageAlt,
           title,
           category: selectedCategory,
@@ -576,7 +584,7 @@ export default function Awards() {
 
                     <DialogClose
                       className="bg-black text-white px-2 py-1 rounded-md"
-                      onClick={() => handleAddAward()}
+                      onClick={(e) => handleAddAward(e.currentTarget.closest("[role=dialog]"))}
                     >
                       Save
                     </DialogClose>
@@ -690,7 +698,7 @@ export default function Awards() {
 
                           <DialogClose
                             className="bg-black text-white px-2 py-1 rounded-md"
-                            onClick={() => handleEditAward(item._id)}
+                            onClick={(e) => handleEditAward(item._id, e.currentTarget.closest("[role=dialog]"))}
                           >
                             Save
                           </DialogClose>

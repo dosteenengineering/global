@@ -31,6 +31,7 @@ const homeSchema = new mongoose.Schema({
     thirdSection: {
         title: { type: String, required: true },
         image: { type: String, required: true },
+        imageAlt: { type: String },
     },
     fourthSection: {
         title: { type: String, required: true },

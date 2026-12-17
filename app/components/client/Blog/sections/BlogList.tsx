@@ -2,13 +2,10 @@
 
 import Pagination from "@/app/components/common/Pagination";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { moveUp } from "@/app/components/motionVariants";
 import { BlogItem } from "../data";
-
-const ITEMS_PER_PAGE = 4;
 
 interface BlogListProps {
   data: {
@@ -27,15 +24,8 @@ interface BlogListProps {
   }[];
 }
 
-const BlogList = ({ data }: { data: BlogItem[] }) => {
-  const searchParams = useSearchParams();
-  const currentPage = Number(searchParams.get("page") || 1);
-  const totalPages = Math.ceil(data.length / ITEMS_PER_PAGE);
-  const safeCurrentPage = Math.min(Math.max(currentPage, 1), totalPages || 1);
-
-  const start = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
-  const pageBlogs = data.slice(start, start + ITEMS_PER_PAGE);
-
+// The posts listed under the featured card; BlogContent picks them for the current page.
+const BlogList = ({ data: pageBlogs, currentPage, totalPages }: { data: BlogItem[]; currentPage: number; totalPages: number }) => {
   const MotionLink = motion(Link);
 
   return (
@@ -72,7 +62,7 @@ const BlogList = ({ data }: { data: BlogItem[] }) => {
       {totalPages > 1 && (
         <div className="mt-80 w-full grid grid-cols-1 md:grid-cols-[auto_1.5fr] 3xl:grid-cols-[106px_auto] 3xl:gap-[57px]">
           <div className="col-start-2">
-            <Pagination currentPage={safeCurrentPage} totalPages={totalPages} />
+            <Pagination currentPage={currentPage} totalPages={totalPages} />
           </div>
         </div>
       )}

@@ -391,7 +391,7 @@ export default function WhyDosteen({data}:{data:Home['seventhSection']}) {
                     >
                       <Image
                         src={slide.icon}
-                        alt={slide.title}
+                        alt={slide.imageAlt?.trim() || slide.title}
                         fill
                         className="object-contain"
                       />

@@ -82,6 +82,12 @@ export default function SeoFields<T extends WithSeo>({
                             )}
                         />
                         {/* {seoErrors?.ogImage && <p className='text-red-500'>{seoErrors.ogImage.message as string}</p>} */}
+                        <Label className='font-bold'>Alt Tag</Label>
+                        <Input
+                            type='text'
+                            placeholder='Falls back to OG Title if empty'
+                            {...register("seo.ogImageAlt" as Path<T>)}
+                        />
                     </div>
                 </div>
             </AdminItemContainer>
@@ -121,6 +127,12 @@ export default function SeoFields<T extends WithSeo>({
                             )}
                         />
                         {/* {seoErrors?.twitterImage && <p className='text-red-500'>{seoErrors.twitterImage.message as string}</p>} */}
+                        <Label className='font-bold'>Alt Tag</Label>
+                        <Input
+                            type='text'
+                            placeholder='Alt Tag'
+                            {...register("seo.twitterImageAlt" as Path<T>)}
+                        />
                     </div>
                 </div>
             </AdminItemContainer>

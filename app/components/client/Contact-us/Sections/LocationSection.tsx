@@ -17,7 +17,7 @@ import { useHashScroll } from "@/app/hooks/useHashScroll";
 
 export default function LocationsSection({ data }: { data: ContactData['secondSection'] }) {
   useHashScroll(0); // match your header height
-  const { image } = data;
+  const { image, imageAlt } = data;
   const locations = data.items.map((item) => ({
     country: item.title,
     locationUrl: item.map,
@@ -47,7 +47,7 @@ export default function LocationsSection({ data }: { data: ContactData['secondSe
       <div className="flex flex-col lg:flex-row lg:min-h-screen">
         {/* Left — hero image */}
         <div ref={ref} className="relative shrink-0 h-[199px] min-h-max md:h-[450px] lg:h-auto w-full lg:w-[35.94%] overflow-hidden" >
-          <Image src={image} alt="Locations" fill className="object-cover h-full scale-[1.35] md:scale-[1.05] lg:scale-110 xl:scale-120" priority
+          <Image src={image} alt={imageAlt?.trim() || "Locations"} fill className="object-cover h-full scale-[1.35] md:scale-[1.05] lg:scale-110 xl:scale-120" priority
             style={{ transform: ` translateY(${parallaxY}vh) scale(1.1)`, }} />
         </div>
 

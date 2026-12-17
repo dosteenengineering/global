@@ -8,7 +8,7 @@ import SecondaryNoise from "@/app/components/common/noise/SecondaryNoise";
 import { motion } from "framer-motion";
 import { moveUp } from "@/app/components/motionVariants";
 
-function ServeCard({ icon, label,delay }: { icon: string; label: string,delay:number }) {
+function ServeCard({ icon, iconAlt, label,delay }: { icon: string; iconAlt?: string; label: string,delay:number }) {
   return (
     <motion.div variants={moveUp(delay)} initial="hidden" whileInView="show" viewport={{once:true, amount:0.4}} className="flex flex-col group">
       {/* Icon row */}
@@ -21,7 +21,7 @@ function ServeCard({ icon, label,delay }: { icon: string; label: string,delay:nu
 
         {/* Icon */}
         <div className="w-[43px] h-[40px] md:w-15 md:h-15 relative">
-          <Image src={icon} alt={label} fill className="object-contain" />
+          <Image src={icon} alt={iconAlt?.trim() || label} fill className="object-contain" />
         </div>
       </div>
 
@@ -45,7 +45,7 @@ export default function WhoYouServe({data}:{data:AboutPageData['thirdSection']})
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-x-4 gap-y-[35px] md:gap-x-5">
           {data.items.map((item,index) => (
             <div key={index}>
-              <ServeCard delay={0.5+index*0.1} icon={item.image} label={item.title} />
+              <ServeCard delay={0.5+index*0.1} icon={item.image} iconAlt={item.imageAlt} label={item.title} />
             </div>
           ))}
         </div>

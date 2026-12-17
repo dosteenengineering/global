@@ -63,6 +63,7 @@ const downloadData = {
     division: item.division,
     section: item.section,
     icon: item.image,
+    iconAlt: item.imageAlt,
     link: item.file,
   })),
 };

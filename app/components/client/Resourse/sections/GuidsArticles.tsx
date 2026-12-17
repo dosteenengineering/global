@@ -22,6 +22,7 @@ interface GuidesArticlesProps {
       type: string;
       title: string;
       image: string | StaticImageData;
+      imageAlt?: string;
       link: string;
     }[];
   };
@@ -159,7 +160,7 @@ const GuidesArticles = ({ data }: GuidesArticlesProps) => {
                   </h3>
                   <Image
                     src={item.image}
-                    alt={item.title}
+                    alt={item.imageAlt?.trim() || item.title}
                     className="w-full object-cover h-[194px] sm:h-[300px] md:h-[300px] mt-auto"
                     width={500}
                     height={300}
@@ -192,7 +193,7 @@ const GuidesArticles = ({ data }: GuidesArticlesProps) => {
               <motion.div variants={moveUp(1)} initial="hidden" whileInView="show" viewport={{ once: true }}>
                 <Image
                   src={item.image}
-                  alt={item.title}
+                  alt={item.imageAlt?.trim() || item.title}
                   className={`w-full object-cover h-[200px] md:h-[300px] lg:h-[350px] ${imageHeightClasses[index] ?? imageHeightClasses[0]}`}
                   width={500}
                   height={500}

@@ -12,9 +12,11 @@ import { moveUp } from "@/app/components/motionVariants";
 
 interface SolutionSliderProps {
   images: string[];
+  /** Alt text per image, same order as images */
+  imageAlts?: (string | undefined)[];
 }
 
-export default function SolutionSlider({ images }: SolutionSliderProps) {
+export default function SolutionSlider({ images, imageAlts }: SolutionSliderProps) {
   const swiperRef = useRef<SwiperType | null>(null);
 
   return (
@@ -38,7 +40,7 @@ export default function SolutionSlider({ images }: SolutionSliderProps) {
             className="overflow-hidden w-full relative h-[169px] md:h-[350px] xl:h-[480px] 3xl:h-[680px]">
               <Image
                 src={src}
-                alt={`Solution image ${i + 1}`}
+                alt={imageAlts?.[i]?.trim() || `Solution image ${i + 1}`}
                 fill
                 className="object-cover"
                 draggable={false}

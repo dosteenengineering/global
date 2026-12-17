@@ -34,7 +34,8 @@ export interface ProjectItemProps {
 
   firstSection: {
     title: string;
-    sector: { name: string; _id: string };
+    // Optional in admin; null when the linked sector was deleted.
+    sector?: { name: string; _id: string } | null;
     location: { name: string };
     status: string;
     client: string;
@@ -88,6 +89,8 @@ export interface ProjectItemProps {
   featured: boolean;
 
   images: string[];
+  // Alt text per gallery image (same order as images); missing on older projects
+  imageAlts?: string[];
 
   slug: string;
 

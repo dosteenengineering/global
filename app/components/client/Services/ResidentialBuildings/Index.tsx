@@ -21,6 +21,8 @@ const ResidentialPage = ({ data, projectsData }: { data: ResidentialDevelopmentD
       id: index + 1,
       title: item.firstSection.title,
       image: item.firstSection.thumbnailImage || item.firstSection.image,
+      // Alt text of whichever image is shown
+      imageAlt: item.firstSection.thumbnailImage ? item.firstSection.thumbnailImageAlt : item.firstSection.imageAlt,
       description: item.firstSection.firstDescription,
       slug: `/solutions/${item.slug}`,
     })),
@@ -44,6 +46,7 @@ const ResidentialPage = ({ data, projectsData }: { data: ResidentialDevelopmentD
       value: item.number,
       title: item.value,
       image: item.image,
+      imageAlt: item.imageAlt,
     })),
   };
 

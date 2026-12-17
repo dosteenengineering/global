@@ -23,6 +23,7 @@ export default function ResidentialHero({ firstSection, secondSection }: { first
   const residentialData = {
     banner: {
       image: firstSection.image,
+      imageAlt: firstSection.imageAlt,
       title: firstSection.title,
       description: firstSection.description,
     },
@@ -37,6 +38,15 @@ export default function ResidentialHero({ firstSection, secondSection }: { first
       rightImages: secondSection.items
         .slice(Math.ceil(secondSection.items.length / 2))
         .map((item) => item.image),
+
+      // Alt text in the same order as the images above
+      leftImageAlts: secondSection.items
+        .slice(0, Math.ceil(secondSection.items.length / 2))
+        .map((item) => item.imageAlt),
+
+      rightImageAlts: secondSection.items
+        .slice(Math.ceil(secondSection.items.length / 2))
+        .map((item) => item.imageAlt),
     },
   };
 
@@ -188,7 +198,7 @@ export default function ResidentialHero({ firstSection, secondSection }: { first
         >
           <Image
             src={banner.image}
-            alt="Residential Development"
+            alt={banner.imageAlt?.trim() || "Residential Development"}
             fill
             priority
             className="object-cover"
@@ -248,7 +258,7 @@ export default function ResidentialHero({ firstSection, secondSection }: { first
                 >
                   <Image
                     src={src}
-                    alt={`Left ${i + 1}`}
+                    alt={second.leftImageAlts[i]?.trim() || `Left ${i + 1}`}
                     fill
                     className="object-cover"
                   />
@@ -290,7 +300,7 @@ export default function ResidentialHero({ firstSection, secondSection }: { first
                 >
                   <Image
                     src={src}
-                    alt={`Right ${i + 1}`}
+                    alt={second.rightImageAlts[i]?.trim() || `Right ${i + 1}`}
                     fill
                     className="object-cover"
                   />

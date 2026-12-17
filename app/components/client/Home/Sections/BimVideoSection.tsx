@@ -226,7 +226,7 @@ function SlideBackground({
           ) : (
             <img
               src={toMediaUrl(slide.image)}
-              alt=""
+              alt={slide.imageAlt?.trim() || ""}
               className="absolute inset-0 w-full h-full object-cover"
             />
           )}

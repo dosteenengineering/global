@@ -7,11 +7,13 @@ import { moveUp } from "@/app/components/motionVariants";
 
 function Card({
   icon,
+  iconAlt,
   title,
   description,
   delay,
 }: {
   icon: string;
+  iconAlt?: string;
   title: string;
   description: string;
   delay: number;
@@ -26,7 +28,7 @@ function Card({
       <SecondaryNoise />
       <div className="relative z-10 flex flex-col ">
         <div className="w-[50px] h-[50px] lg:w-[100px] lg:h-[100px] relative mb-7.5 xl:mb-100">
-          <Image src={icon} alt={title} fill className="object-contain" />
+          <Image src={icon} alt={iconAlt?.trim() || title} fill className="object-contain" />
         </div>
         <div className="flex flex-col gap-[10px] md:gap-20">
           <h2 className="section-heading-90">
@@ -51,6 +53,7 @@ export default function MissionVision({data}:{data:AboutPageData['fifthSection']
           <div className="h-full">
               <Card
                 icon={data.items[0].image}
+                iconAlt={data.items[0].imageAlt}
                 title={data.items[0].title}
                 description={data.items[0].description}
                 delay={0.5}
@@ -59,6 +62,7 @@ export default function MissionVision({data}:{data:AboutPageData['fifthSection']
           <div className="lg:pt-100">
               <Card
                 icon={data.items[1].image}
+                iconAlt={data.items[1].imageAlt}
                 title={data.items[1].title}
                 description={data.items[1].description}
                 delay={0.8}
