@@ -188,10 +188,19 @@ export default function SectionTitle({
 
     let cancelled = false;
     let ctx: gsap.Context | undefined;
+    let played = false;
+    let inners: HTMLElement[] = [];
+    let lineCount = 1;
+    let viewportWidth = window.innerWidth;
+    let resizeFrame = 0;
 
-    const run = () => {
-      if (cancelled || !el.isConnected) return;
+    const fromY = () => (lineCount === 1 ? "160%" : "110%");
 
+    // Splits the title into one block per rendered line (measured on a hidden clone) and rebuilds the heading.
+    // Runs again whenever the viewport width changes, so the lines always match the current width
+    // (lines measured at the old width would otherwise wrap inside their blocks, leaving single words alone).
+    const build = () => {
+      el.textContent = content; // back to plain text, so the width measured is the current one
       const elRect = el.getBoundingClientRect();
       const computed = window.getComputedStyle(el);
 
@@ -263,24 +272,41 @@ export default function SectionTitle({
         }
       });
       el.appendChild(fragment);
+      lineCount = lines.length;
+      inners = Array.from(el.querySelectorAll<HTMLElement>("span > span"));
+    };
+
+    const animate = () => {
+      played = true;
+      gsap.to(inners, {
+        y: 0,
+        opacity: 1,
+        duration: lineCount === 1 ? 1.05 : 0.85,
+        ease: "power3.out",
+        stagger,
+        delay,
+      });
+    };
+
+    // Viewport width changed: split again. A title that has already animated in stays shown; one that hasn't stays hidden.
+    const onResize = () => {
+      if (window.innerWidth === viewportWidth) return; // height-only changes (mobile address bar) keep the lines
+      viewportWidth = window.innerWidth;
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => {
+        if (cancelled || !el.isConnected) return;
+        gsap.killTweensOf(inners);
+        build();
+        gsap.set(inners, played ? { y: 0, opacity: 1 } : { y: fromY(), opacity: 0 });
+      });
+    };
+
+    const run = () => {
+      if (cancelled || !el.isConnected) return;
+      build();
 
       // Step 4: GSAP — trigger when 20% of element is visible
-      const inners = Array.from(
-        el.querySelectorAll<HTMLElement>("span > span"),
-      );
-      const fromY = lines.length === 1 ? "160%" : "110%";
-      gsap.set(inners, { y: fromY, opacity: 0 });
-
-      const animate = () => {
-        gsap.to(inners, {
-          y: 0,
-          opacity: 1,
-          duration: lines.length === 1 ? 1.05 : 0.85,
-          ease: "power3.out",
-          stagger,
-          delay,
-        });
-      };
+      gsap.set(inners, { y: fromY(), opacity: 0 });
 
       ctx = gsap.context(() => {
         const rect = el.getBoundingClientRect();
@@ -307,9 +333,12 @@ export default function SectionTitle({
     } else {
       run();
     }
+    window.addEventListener("resize", onResize);
 
     return () => {
       cancelled = true;
+      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(resizeFrame);
       ctx?.revert();
     };
   }, [content, delay, stagger]);

@@ -24,6 +24,7 @@ import SectionTitle from "@/app/components/common/animations/SectionTitle";
 import { motion } from "framer-motion";
 import { moveUp } from "@/app/components/motionVariants";
 import { AllProjectData } from "../../ProjectDetails/data";
+import SecondaryNoise from "@/app/components/common/noise/SecondaryNoise";
 const PLACEHOLDER = "/assets/images/placeholder.png";
 
 // helper — put this near the top of the file or in a shared utils file
@@ -156,11 +157,14 @@ function InactiveSlot({
   );
 }
 
+// Also used by the DoorHan page ("Related Case Studies", grey textured background, "All Projects" button).
 export default function FeaturedProjectsSection({
-  featuredProjectsData, sectionTitle
+  featuredProjectsData, sectionTitle, buttonText = "VIEW ALL", noiseBackground = false,
 }: {
   featuredProjectsData: AllProjectData["projects"];
   sectionTitle: string;
+  buttonText?: string;
+  noiseBackground?: boolean;
 }) {
   // ── Desktop swiper state ──
   const activeSwiperRef = useRef<SwiperType | null>(null);
@@ -224,7 +228,8 @@ export default function FeaturedProjectsSection({
   );
 
   return (
-    <section className="w-full py-140 3xl:py-200 bg-white overflow-hidden">
+    <section className={`w-full py-140 3xl:py-200 overflow-hidden ${noiseBackground ? "relative isolate" : "bg-white"}`}>
+      {noiseBackground && <SecondaryNoise className="-z-10" />}
       <div ref={containerRef} className="container">
         <SectionTitle
           text={sectionTitle}
@@ -250,7 +255,7 @@ export default function FeaturedProjectsSection({
           >
             <BorderButton
               href={"/case-studies"}
-              text={"VIEW ALL"}
+              text={buttonText}
               borderColor="black"
               textColor="black"
               px="md:px-[35px] px-[23px]"
@@ -527,7 +532,7 @@ export default function FeaturedProjectsSection({
           >
             <BorderButton
               href={"/case-studies"}
-              text={"VIEW ALL "}
+              text={buttonText}
               borderColor="black"
               textColor="black"
               px="px-30 3xl:px-[35px]"

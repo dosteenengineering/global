@@ -7,7 +7,7 @@ import gsap from "gsap";
 import FullscreenMenu from "./FullscreenMenu";
 import { useLenis } from "lenis/react";
 import { motion, AnimatePresence } from "framer-motion";
-import { navItems, menuItems } from "./data";
+import { navItems, menuItems, extraSolutionLinks } from "./data";
 import { useIntroComplete } from "../../../context/IntroContext";
 
 export default function Navbar({ solutionsRaw }: { solutionsRaw: any }) {
@@ -25,7 +25,7 @@ export default function Navbar({ solutionsRaw }: { solutionsRaw: any }) {
 
       return {
         ...item,
-        subItems: [{ label: "Overview", href: "/solutions" }, ...apiSubItems],
+        subItems: [{ label: "Overview", href: "/solutions" }, ...apiSubItems, ...extraSolutionLinks],
       };
     });
   }, [solutionsRaw]);
@@ -296,7 +296,7 @@ export default function Navbar({ solutionsRaw }: { solutionsRaw: any }) {
           ref={navPillRef}
           className={`flex h-[62px] rounded-[50px] transition-all duration-500 ease-out md:h-[70px] ${isMenuOpen
             ? "w-full lg:max-w-[57.5%]"
-            : "w-full max-w-[1127px] bg-white/8 backdrop-blur-[2px]"
+            : "w-full max-w-[1127px] 3xl:max-w-[1274px] bg-white/8 backdrop-blur-[2px]"
             }`}
         >
           <div
@@ -311,7 +311,7 @@ export default function Navbar({ solutionsRaw }: { solutionsRaw: any }) {
             {/* Logo */}
             <div
               ref={logoRef}
-              className={`shrink-0 pl-[17px] transition-all duration-500 ease-out  ${isMenuOpen ? "pr-0 3xl:pl-0" : "sm:pl-30 3xl:pl-[31px] pr-50 3xl:pr-100"}`}
+              className={`shrink-0 pl-[17px] transition-all duration-500 ease-out  ${isMenuOpen ? "pr-0 3xl:pl-0" : "sm:pl-30 3xl:pl-[31px] pr-50 xl:pr-30 2xl:pr-50 3xl:pr-100"}`}
               style={{ opacity: 0 }}
             >
               <Link href="/" className="flex items-center shrink-0">
@@ -325,12 +325,13 @@ export default function Navbar({ solutionsRaw }: { solutionsRaw: any }) {
               </Link>
             </div>
 
-            {/* Nav items */}
+            {/* Nav items. Six items (AMC SERVICES added): from 3xl the pill is 147px wider (one item + gap), so the
+                design's 40px gaps hold; below that the gaps (and at xl the text) tighten so the search icon keeps its room. */}
             <div
-              className={`hidden xl:flex items-center flex-1 overflow-visible transition-all duration-200 ease-in-out 
+              className={`hidden xl:flex items-center flex-1 overflow-visible transition-all duration-200 ease-in-out
               ${isMenuOpen
                   ? "max-w-0 gap-0 pr-0 opacity-0 pointer-events-none"
-                  : "max-w-[760px] gap-40 pr-80 opacity-100 2xl:pr-100 3xl:pr-150"
+                  : "max-w-[907px] gap-[16px] 2xl:gap-[24px] 3xl:gap-40 opacity-100"
                 }`}
             >
               {/* {navItems.map((item, i) => (
@@ -435,7 +436,7 @@ export default function Navbar({ solutionsRaw }: { solutionsRaw: any }) {
                     rel={item.newTab ? "noopener noreferrer" : undefined} 
                     className="flex items-center gap-[7px] text-white whitespace-nowrap cursor-pointer"
                     style={{ cursor: "pointer" }} >
-                    <span className="text-15 leading-[1.733] uppercase">
+                    <span className="text-[14px] 2xl:text-15 leading-[1.733] uppercase">
                       {item.label}
                     </span>
                     {item.hasDropdown && (

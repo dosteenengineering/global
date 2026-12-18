@@ -14,31 +14,40 @@ import NavButton from "@/app/components/common/NavigationButton";
 import { SectionDescription } from "@/app/components/common/animations/SectionDescription";
 import Reveal from "@/app/components/common/animations/RevealItemsOneByOne";
 
+export type SystemCardItem = {
+  id: number | string;
+  title: string;
+  image: string;
+  imageAlt?: string;
+  slug: string;
+  // Optional short text under the title (AMC page).
+  description?: string;
+  // Optional words that complete the heading for search engines and screen readers but are not shown (DoorHan SEO h3s).
+  titlePrefix?: string;
+};
+
 interface IDosteenSystemsProps {
   data: {
     description: string;
     title: string;
-    systems: {
-      id: number;
-      title: string;
-      image: string;
-      imageAlt?: string;
-      slug: string;
-    }[];
+    systems: SystemCardItem[];
   };
 }
 
-
+const DEFAULT_IMAGE_SIZE = "h-[332px] md:h-[400px] xl:h-[455px]";
+const DEFAULT_GRID = "md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 gap-x-30 gap-y-80";
 
 function SystemCard({
   system,
+  imageClassName = DEFAULT_IMAGE_SIZE,
 }: {
-  system: IDosteenSystemsProps["data"]["systems"][0];
+  system: SystemCardItem;
+  imageClassName?: string;
 }) {
   return (
     <Link href={`${system.slug}`} className="group block h-full">
       <div className="flex flex-col h-full">
-        <div className="relative h-[332px] md:h-[400px] xl:h-[455px] overflow-hidden order-2 md:order-1">
+        <div className={`relative ${imageClassName} overflow-hidden order-2 md:order-1`}>
           {/* Image */}
           <Image src={system.image} alt={system.imageAlt?.trim() || system.title} fill className="object-cover " />
           {/* Hover overlay */}
@@ -50,11 +59,16 @@ function SystemCard({
           </div>
 
         {/* Title */}
-        <h3 className="mb-4 xl:mb-30 mt-0 lg:mt-[30px] text-30 font-medium md:font-light text-secondary md:group-hover:font-medium transition-all duration-300 order-1 md:order-3 md:max-lg:line-clamp-1 md:max-lg:break-all">
+        <h3 className={`${system.description ? "mb-4 xl:mb-[22px]" : "mb-4 xl:mb-30"} mt-0 lg:mt-[30px] text-30 font-medium md:font-light text-secondary md:group-hover:font-medium transition-all duration-300 order-1 md:order-3 md:max-lg:line-clamp-1 md:max-lg:break-all`}>
+          {system.titlePrefix && <span className="sr-only">{system.titlePrefix} </span>}
           {system.title}
         </h3>
 
-        <div className="relative w-full h-[2px] pt-2 xl:pt-30 mt-auto hidden lg:block order-4">
+        {system.description && (
+          <p className="text-paragraph text-description order-3 md:order-4 mt-4 md:mt-0 lg:mb-[36px]">{system.description}</p>
+        )}
+
+        <div className="relative w-full h-[2px] pt-2 xl:pt-30 mt-auto hidden lg:block order-5">
           <div className="absolute inset-0 bg-[#C2C2C2] h-px" />
           <div className="absolute inset-0 bg-primary origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out h-[2px]" />
         </div>
@@ -63,7 +77,17 @@ function SystemCard({
   );
 }
 
-export default function DosteenSystems({ data }: IDosteenSystemsProps) {
+// System cards: a grid from md up, a slider with counter and arrows on mobile.
+// Shared with the DoorHan page, which passes its own columns and image size.
+export function SystemCardsGrid({
+  systems,
+  gridClassName = DEFAULT_GRID,
+  imageClassName = DEFAULT_IMAGE_SIZE,
+}: {
+  systems: SystemCardItem[];
+  gridClassName?: string;
+  imageClassName?: string;
+}) {
   const swiperRef = useRef<SwiperType | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [slidesPerView, setSlidesPerView] = useState(1);
@@ -82,10 +106,10 @@ export default function DosteenSystems({ data }: IDosteenSystemsProps) {
     );
   }
 
-  const dotCount = data.systems.length - slidesPerView + 1;
+  const dotCount = systems.length - slidesPerView + 1;
   const showPagination = dotCount > 1;
 
-  const total = data.systems.length;
+  const total = systems.length;
   const counterPill = (
     <div className="flex items-center justify-center border   text-paragraph font-poppins font-[300] leading-[0.5] border-primary rounded-full px-[16px] text-15 w-[55px] md:w-[78px] h-[26px] md:h-[31px] py-[3px]">
       <span className="font-[600]">
@@ -96,61 +120,11 @@ export default function DosteenSystems({ data }: IDosteenSystemsProps) {
     </div>
   );
   return (
-    <section className="bg-white w-full relative select-none overflow-hidden">
-      <div className="absolute -top-49 md:top-[-40%] xl:top-[-45%] 3xl:top-[-36%] left-[-131px] md:left-[-3%] 3xl:left-[-0.9%] pointer-events-none h-full">
-        <Image
-          src="/assets/images/services/bg-common-service.svg"
-          alt="decorative lines"
-          width={600}
-          height={500}
-          className="object-contain xl:w-[350px] 2xl:w-[400px] 3xl:w-[650px] h-full hidden lg:block"
-        />
-        <Image
-          src="/assets/icons/bg-svg/top-left-animated.svg"
-          alt="decorative lines"
-          width={600}
-          height={500}
-          className="object-contain w-[280px]  2xl:w-[500px] 3xl:w-[600px] lg:hidden"
-        />
-      </div>
-
-      <div className="absolute top-[2%] lg:top-[-39%] left-[-131px] lg:left-[-0.9%] pointer-events-none h-full">
-        <Image
-          src="/assets/icons/bg-svg/top-left-animated.svg"
-          alt="decorative lines"
-          width={600}
-          height={500}
-          className="object-contain w-[280px]  2xl:w-[500px] 3xl:w-[600px] lg:hidden"
-        />
-      </div>
-
-      <div className="container px-[16px] lg:pl-[21%] 3xl:pl-[23.1%] pt-120">
-        {/* <div
-          className="text-paragraph text-description max-w-[1110px] mb-60"
-          dangerouslySetInnerHTML={{ __html: data.description }}
-          suppressHydrationWarning
-        /> */}
-        <SectionDescription
-          className="text-paragraph text-description   mb-60 "
-          dangerouslySetInnerHTML={{ __html: data.description }}
-        />
-
-        <div className="w-full h-px bg-[#c2c2c2] mb-120 3xl:mb-150" />
-
-        <div className="px-[15px] lg:px-0 container w-full border-b lg:border-b-0 border-[#c2c2c2] pb-5 lg:pb-0 mb-5 lg:mb-50   ">
-          <SectionTitle
-            text={data.title}
-            className="section-heading-90 text-secondary uppercase  max-w-[1538px]"
-          />
-        </div>
-      </div>
-
-      {/* Cards Grid */}
-      <div className="container ">
-        <div className=" w-full hidden md:grid md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 gap-x-30 gap-y-80">
-          {data.systems.map((system, index) => (
-            <Reveal variants={moveUpV2} delayRange={index * 0.12} className="h-full">
-              <SystemCard key={system.id} system={system} />
+    <>
+        <div className={`w-full hidden md:grid ${gridClassName}`}>
+          {systems.map((system, index) => (
+            <Reveal key={system.id} variants={moveUpV2} delayRange={index * 0.12} className="h-full">
+              <SystemCard system={system} imageClassName={imageClassName} />
             </Reveal>
           ))}
         </div>
@@ -212,15 +186,73 @@ export default function DosteenSystems({ data }: IDosteenSystemsProps) {
             spaceBetween={20}
             className="w-full"
           >
-            {data.systems.map((system, index) => (
+            {systems.map((system, index) => (
               <SwiperSlide key={system.id}>
                 <Reveal variants={moveUpV2} delayRange={index * 0.12}>
-                  <SystemCard system={system} />
+                  <SystemCard system={system} imageClassName={imageClassName} />
                 </Reveal>
               </SwiperSlide>
             ))}
           </Swiper>
         </div>
+    </>
+  );
+}
+
+export default function DosteenSystems({ data }: IDosteenSystemsProps) {
+  return (
+    <section className="bg-white w-full relative select-none overflow-hidden">
+      <div className="absolute -top-49 md:top-[-40%] xl:top-[-45%] 3xl:top-[-36%] left-[-131px] md:left-[-3%] 3xl:left-[-0.9%] pointer-events-none h-full">
+        <Image
+          src="/assets/images/services/bg-common-service.svg"
+          alt="decorative lines"
+          width={600}
+          height={500}
+          className="object-contain xl:w-[350px] 2xl:w-[400px] 3xl:w-[650px] h-full hidden lg:block"
+        />
+        <Image
+          src="/assets/icons/bg-svg/top-left-animated.svg"
+          alt="decorative lines"
+          width={600}
+          height={500}
+          className="object-contain w-[280px]  2xl:w-[500px] 3xl:w-[600px] lg:hidden"
+        />
+      </div>
+
+      <div className="absolute top-[2%] lg:top-[-39%] left-[-131px] lg:left-[-0.9%] pointer-events-none h-full">
+        <Image
+          src="/assets/icons/bg-svg/top-left-animated.svg"
+          alt="decorative lines"
+          width={600}
+          height={500}
+          className="object-contain w-[280px]  2xl:w-[500px] 3xl:w-[600px] lg:hidden"
+        />
+      </div>
+
+      <div className="container px-[16px] lg:pl-[21%] 3xl:pl-[23.1%] pt-120">
+        {/* <div
+          className="text-paragraph text-description max-w-[1110px] mb-60"
+          dangerouslySetInnerHTML={{ __html: data.description }}
+          suppressHydrationWarning
+        /> */}
+        <SectionDescription
+          className="text-paragraph text-description   mb-60 "
+          dangerouslySetInnerHTML={{ __html: data.description }}
+        />
+
+        <div className="w-full h-px bg-[#c2c2c2] mb-120 3xl:mb-150" />
+
+        <div className="px-[15px] lg:px-0 container w-full border-b lg:border-b-0 border-[#c2c2c2] pb-5 lg:pb-0 mb-5 lg:mb-50   ">
+          <SectionTitle
+            text={data.title}
+            className="section-heading-90 text-secondary uppercase  max-w-[1538px]"
+          />
+        </div>
+      </div>
+
+      {/* Cards Grid */}
+      <div className="container ">
+        <SystemCardsGrid systems={data.systems} />
       </div>
     </section>
   );

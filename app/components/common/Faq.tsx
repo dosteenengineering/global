@@ -15,7 +15,8 @@ interface FaqData {
   }[];
 }
 
-const Faq = ({ faqData }: { faqData: FaqData }) => {
+// questionTag renders each question as a heading (DoorHan page: h3); other pages keep plain buttons.
+const Faq = ({ faqData, questionTag }: { faqData: FaqData; questionTag?: "h3" }) => {
   return (
     <section className="py-140 3xl:py-200 relative">
       <div className="absolute top-80 3xl:top-[87px] bottom-70 3xl:bottom-[77px] left-[-7%] 3xl:left-[-162px] w-full max-w-[550px] 3xl:max-w-[783px] max-h-[1203px] z-0 hidden lg:block">
@@ -46,7 +47,7 @@ const Faq = ({ faqData }: { faqData: FaqData }) => {
           viewport={{ once: true, amount: 0.2 }}
           className="max-w-[1050px] 3xl:max-w-[1395px] ml-auto relative z-10"
         >
-          <Accordion items={faqData.items} />
+          <Accordion items={faqData.items} questionTag={questionTag} />
         </motion.div>
       </div>
     </section>

@@ -81,6 +81,9 @@ export const footerData = {
 export type FooterData = typeof footerData;
 
 
+// Static pages listed after the industry pages in the SOLUTIONS menu (desktop dropdown and full-screen menu).
+export const extraSolutionLinks = [{ label: "DoorHan Solutions", href: "/doorhan-by-dosteen" }];
+
 export const navItems = [
   {
     label: "ABOUT US",
@@ -113,6 +116,8 @@ export const navItems = [
       { label: "Industrial & Commercial Solution", href: "/solutions/commercial-buildings" },
     ],
   },
+  // From the AMC SEO doc: "AMC Services" in the main navbar.
+  { label: "AMC SERVICES", hasDropdown: false, href: "/amc-services" },
   { label: "RESOURCE HUB", hasDropdown: false, href: "/resource" },
   { label: "CASE STUDIES", hasDropdown: false, href: "/case-studies" },
   { label: "PARTNER WITH US", hasDropdown: false, href: "/vendor-registration", newTab: true },
