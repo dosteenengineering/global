@@ -10,7 +10,7 @@ import type { DoorHanData } from "../data";
 // (same cards as the service pages' "Dosteen systems" section, 5 across on desktop).
 export default function ExploreSolutions({ data }: { data: DoorHanData["solutionsSection"] }) {
   const systems = data.items.map((item) => ({
-    id: item.title, // links can repeat (two cards point to garage doors), titles don't
+    id: item.title, // links are "#" placeholders for now; titles are unique
     title: item.title,
     titlePrefix: data.cardTitlePrefix,
     image: item.image,

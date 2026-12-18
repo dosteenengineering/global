@@ -5,7 +5,7 @@ import { SystemCardsGrid } from "@/app/components/client/Services/CommercialBuil
 type Props = {
   data: {
     title: string;
-    items: { title: string; description: string; image: string; imageAlt: string; link: string }[];
+    items: { title: string; description: string; image: string; imageAlt: string }[];
   };
 };
 
@@ -25,7 +25,6 @@ const SystemsWeMaintain = ({ data }: Props) => {
             description: item.description,
             image: item.image,
             imageAlt: item.imageAlt,
-            slug: item.link,
           }))}
           gridClassName="md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 gap-x-30 gap-y-30"
           imageClassName="h-[250px] md:h-auto md:aspect-[398/254]"
