@@ -86,7 +86,7 @@ export const doorHanData = {
     description:
       "DoorHan develops and manufactures systems for building access, vehicle entry and industrial operations. Its portfolio spans industrial and garage doors, roller shutters, docking equipment and automation technologies, serving a range of residential, commercial and industrial applications. Through its collaboration with Dosteen, these product systems are made available to projects across the UAE and Oman. The partnership connects DoorHan's product engineering and manufacturing capabilities with Dosteen's regional project knowledge, helping clients address product selection, technical specification and installation requirements through a coordinated delivery process.",
   },
-  // Cards link to the existing solution pages. Photos are the design's (314x375, the card size at 1920).
+  // Card links are "#" placeholders (no navigation, hover arrow kept). Photos are the design's (314x375, the card size at 1920).
   // cardTitlePrefix completes each card's SEO h3 ("DoorHan Industrial Doors") without showing on screen.
   solutionsSection: {
     title: "Explore DoorHan Solutions by Dosteen",
@@ -98,31 +98,31 @@ export const doorHanData = {
         title: "Industrial Doors",
         image: "/assets/images/doorhan/solutions/industrial-doors.jpg",
         imageAlt: "DoorHan insulated industrial sectional doors with vision windows in a warehouse",
-        link: "/solutions/garage-doors",
+        link: "#",
       },
       {
         title: "Door Automation",
         image: "/assets/images/doorhan/solutions/door-automation.jpg",
         imageAlt: "Pair of automatic glass revolving doors in a building lobby",
-        link: "/solutions/entrance-systems",
+        link: "#",
       },
       {
         title: "Roller Shutters",
         image: "/assets/images/doorhan/solutions/roller-shutters.jpg",
         imageAlt: "See-through roller shutter at a shopping mall storefront",
-        link: "/solutions/roller-shutters",
+        link: "#",
       },
       {
         title: "Docking Systems",
         image: "/assets/images/doorhan/solutions/docking-systems.jpg",
         imageAlt: "Blue dock leveller and sectional doors at a warehouse loading bay",
-        link: "/solutions/docking-solutions",
+        link: "#",
       },
       {
         title: "Garage Doors",
         image: "/assets/images/doorhan/solutions/garage-doors.jpg",
         imageAlt: "Dark grey sectional garage door on a modern villa",
-        link: "/solutions/garage-doors",
+        link: "#",
       },
     ],
   },
@@ -160,7 +160,7 @@ export const doorHanData = {
       },
     ],
   },
-  // Rendered with the shared CtaSection. Phone-number links become tel: links.
+  // Rendered with the shared CtaSection. Phone-number button links become tel: links.
   ctaSection: {
     title: "Let's Find Your DoorHan Solution.",
     description:
@@ -169,7 +169,6 @@ export const doorHanData = {
       { buttonText: "Request a Quote", buttonLink: "/contact-us#contact-form" },
       { buttonText: "Speak to Our Team", buttonLink: "+97142582321" },
     ],
-    phone: "+971 4 258 2321",
   },
 };
 

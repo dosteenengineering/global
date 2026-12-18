@@ -37,7 +37,7 @@ export const amcData = {
     description:
       "<p>An Annual Maintenance Contract (AMC) is an agreed service arrangement covering the inspection, servicing and repair of installed building systems. Each contract is developed around the equipment present at the facility, its operating requirements and a maintenance schedule established with the client.</p><p><br /></p><p>The scope can include preventive and corrective maintenance. Preventive work involves scheduled inspections, lubrication, adjustments and functional checks, while corrective maintenance focuses on identifying faults, assessing defects and carrying out the necessary repairs to restore system operation.</p>",
   },
-  // Cards link to the solution pages. Photos are the design's (398x252, the card size at 1920).
+  // Cards are not links (no hover arrow). Photos are the design's (398x252, the card size at 1920).
   systemsSection: {
     title: "Systems Covered Under Our AMC",
     items: [
@@ -46,49 +46,42 @@ export const amcData = {
         description: "Operator and sensor testing, safety-device checks, alignment, guide and seal inspection.",
         image: "/assets/images/amc/systems/entrance-systems.jpg",
         imageAlt: "Grey roller shutter entrances along a building facade",
-        link: "/solutions/entrance-systems",
       },
       {
         title: "Docking Solutions",
         description: "Hydraulic checks, lip and hinge inspection, dock seal condition and bumper wear assessment.",
         image: "/assets/images/amc/systems/docking-solutions.jpg",
         imageAlt: "Dock shelter around a sectional loading bay door",
-        link: "/solutions/docking-solutions",
       },
       {
         title: "Automated Gate Systems",
         description: "Operator servicing, photocell and safety-edge testing, hinge, track and limit adjustment.",
         image: "/assets/images/amc/systems/automated-gate-systems.jpg",
         imageAlt: "Black slatted automated gate across a villa driveway",
-        link: "/solutions/automated-gate-systems",
       },
       {
         title: "Bespoke Steel Gates",
         description: "Hinge and bearing lubrication, weld inspection, corrosion protection and locking mechanism checks.",
         image: "/assets/images/amc/systems/bespoke-steel-gates.jpg",
         imageAlt: "Ornamental black steel double swing gate",
-        link: "/solutions/bespoke-steel-gates",
       },
       {
         title: "Fire Protection Systems",
         description: "Periodic inspection, performance testing, operational checks and Civil Defence recertification support.",
         image: "/assets/images/amc/systems/fire-protection-systems.jpg",
         imageAlt: "Fire and smoke curtains deployed along a building corridor",
-        link: "/solutions/fire-protection-systems",
       },
       {
         title: "Flood Barriers",
         description: "Seal inspection, deployment checks, storage condition and pre-season readiness assessment.",
         image: "/assets/images/amc/systems/flood-barriers.jpg",
         imageAlt: "Aluminium flood barrier fitted across a garage opening",
-        link: "/solutions/flood-barriers",
       },
       {
         title: "Multi-Parking Systems",
         description: "Hydraulic and drive servicing, platform safety-lock checks, sensor testing and structural inspection.",
         image: "/assets/images/amc/systems/multi-parking-systems.jpg",
         imageAlt: "Two-level car parking lift holding four cars",
-        link: "/solutions/multi-parking-systems",
       },
     ],
   },
@@ -213,7 +206,7 @@ export const amcData = {
       },
     ],
   },
-  // Rendered with the shared CtaSection (as on DoorHan). Phone-number links become tel: links.
+  // Rendered with the shared CtaSection (as on DoorHan). Phone-number button links become tel: links.
   // Button labels follow the content doc (the design's first button read "Request a BIM Proposal").
   ctaSection: {
     title: "Plan Your AMC with Dosteen",
@@ -223,7 +216,6 @@ export const amcData = {
       { buttonText: "Request a Quote", buttonLink: "/contact-us#contact-form" },
       { buttonText: "Speak to Our Team", buttonLink: "+97142582321" },
     ],
-    phone: "+971 4 258 2321",
   },
 };
 

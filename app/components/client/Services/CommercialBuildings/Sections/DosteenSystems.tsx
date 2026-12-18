@@ -19,7 +19,9 @@ export type SystemCardItem = {
   title: string;
   image: string;
   imageAlt?: string;
-  slug: string;
+  // Optional: without it the card is not a link and shows no hover arrow (AMC "Systems Covered").
+  // "#" is a placeholder: the card keeps its hover arrow but does not navigate (DoorHan "Explore" cards).
+  slug?: string;
   // Optional short text under the title (AMC page).
   description?: string;
   // Optional words that complete the heading for search engines and screen readers but are not shown (DoorHan SEO h3s).
@@ -40,22 +42,25 @@ const DEFAULT_GRID = "md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 gap-x-30 gap
 function SystemCard({
   system,
   imageClassName = DEFAULT_IMAGE_SIZE,
+  descriptionClassName = "",
 }: {
   system: SystemCardItem;
   imageClassName?: string;
+  descriptionClassName?: string;
 }) {
-  return (
-    <Link href={`${system.slug}`} className="group block h-full">
+  const content = (
       <div className="flex flex-col h-full">
         <div className={`relative ${imageClassName} overflow-hidden order-2 md:order-1`}>
           {/* Image */}
           <Image src={system.image} alt={system.imageAlt?.trim() || system.title} fill className="object-cover " />
           {/* Hover overlay */}
           <div className="absolute inset-0 bg-primary/50 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            {/* Arrow — top right, visible on hover */}
+            {/* Arrow — top right, visible on hover (linked cards only) */}
+            {system.slug && (
             <div className="absolute top-30 right-30 xl:opacity-0 -translate-x-20 translate-y-20 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] z-20">
               <Image src="/assets/icons/arrow-right-top-small.svg" alt="arrow" width={100} height={100} className="w-10 h-10 xl:w-15 xl:h-15 object-contain" />
             </div>
+            )}
           </div>
 
         {/* Title */}
@@ -65,7 +70,7 @@ function SystemCard({
         </h3>
 
         {system.description && (
-          <p className="text-paragraph text-description order-3 md:order-4 mt-4 md:mt-0 lg:mb-[36px]">{system.description}</p>
+          <p className={`text-paragraph text-description order-3 md:order-4 mt-4 md:mt-0 lg:mb-[36px] ${descriptionClassName}`}>{system.description}</p>
         )}
 
         <div className="relative w-full h-[2px] pt-2 xl:pt-30 mt-auto hidden lg:block order-5">
@@ -73,7 +78,12 @@ function SystemCard({
           <div className="absolute inset-0 bg-primary origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out h-[2px]" />
         </div>
       </div>
-    </Link>
+  );
+
+  return system.slug && system.slug !== "#" ? (
+    <Link href={system.slug} className="group block h-full">{content}</Link>
+  ) : (
+    <div className="group block h-full">{content}</div>
   );
 }
 
@@ -83,10 +93,13 @@ export function SystemCardsGrid({
   systems,
   gridClassName = DEFAULT_GRID,
   imageClassName = DEFAULT_IMAGE_SIZE,
+  descriptionClassName,
 }: {
   systems: SystemCardItem[];
   gridClassName?: string;
   imageClassName?: string;
+  // Extra classes for the card descriptions (e.g. a narrower measure than the card).
+  descriptionClassName?: string;
 }) {
   const swiperRef = useRef<SwiperType | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -124,7 +137,7 @@ export function SystemCardsGrid({
         <div className={`w-full hidden md:grid ${gridClassName}`}>
           {systems.map((system, index) => (
             <Reveal key={system.id} variants={moveUpV2} delayRange={index * 0.12} className="h-full">
-              <SystemCard system={system} imageClassName={imageClassName} />
+              <SystemCard system={system} imageClassName={imageClassName} descriptionClassName={descriptionClassName} />
             </Reveal>
           ))}
         </div>
@@ -189,7 +202,7 @@ export function SystemCardsGrid({
             {systems.map((system, index) => (
               <SwiperSlide key={system.id}>
                 <Reveal variants={moveUpV2} delayRange={index * 0.12}>
-                  <SystemCard system={system} imageClassName={imageClassName} />
+                  <SystemCard system={system} imageClassName={imageClassName} descriptionClassName={descriptionClassName} />
                 </Reveal>
               </SwiperSlide>
             ))}
