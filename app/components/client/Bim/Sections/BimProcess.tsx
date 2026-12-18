@@ -11,10 +11,14 @@ function ProcessStep({
   step,
   isLast,
   delay,
+  stepSpacing,
+  lastStepSpacing,
 }: {
   step: BimProcessStep;
   isLast: boolean;
   delay: number;
+  stepSpacing: string;
+  lastStepSpacing: string;
 }) {
   return (
     <div className="flex gap-[21px] md:gap-50">
@@ -38,7 +42,7 @@ function ProcessStep({
       </div>
 
       {/* Right: title + description */}
-      <motion.div variants={moveUp(delay + 0.08)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} className={`${isLast ? "pb-0" : "pb-80"}`}>
+      <motion.div variants={moveUp(delay + 0.08)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} className={isLast ? lastStepSpacing : stepSpacing}>
         <h3 className="text-white text-30 mb-2.5 md:mb-20 font-light leading-[1.33] tracking-[-0.02em]">
           {step.title}
         </h3>
@@ -50,7 +54,20 @@ function ProcessStep({
   );
 }
 
-export default function BimProcess({data}:{data:Capability['seventhSection']}) {
+// Also used by the AMC page, which passes its own title width, column width and step spacing (defaults are the BIM page's).
+export default function BimProcess({
+  data,
+  titleClassName = "min-w-[17ch] max-w-[17ch]",
+  containerClassName = "max-w-[660px] 3xl:max-w-[870px]",
+  stepSpacing = "pb-80",
+  lastStepSpacing = "pb-0",
+}: {
+  data: Capability['seventhSection'];
+  titleClassName?: string;
+  containerClassName?: string;
+  stepSpacing?: string;
+  lastStepSpacing?: string;
+}) {
   const { title} = data;
   const steps = data.items.map((item, index) => ({
   id: item._id,
@@ -80,12 +97,12 @@ export default function BimProcess({data}:{data:Capability['seventhSection']}) {
         />
       </div>
       <PrimaryNoise2 />
-      <div className="relative container max-w-[660px] 3xl:max-w-[870px] w-full">
+      <div className={`relative container ${containerClassName} w-full`}>
         <div className="flex flex-col items-start">
           {/* Title */}
           <SectionTitle
             title={title}
-            className="section-heading-90 text-white mb-7.5 md:mb-50 min-w-[17ch] max-w-[17ch]"
+            className={`section-heading-90 text-white mb-7.5 md:mb-50 ${titleClassName}`}
           />
 
           {/* Steps */}
@@ -96,6 +113,8 @@ export default function BimProcess({data}:{data:Capability['seventhSection']}) {
                 step={step}
                 isLast={i === steps.length - 1}
                 delay={i * 0.07}
+                stepSpacing={stepSpacing}
+                lastStepSpacing={lastStepSpacing}
               />
             ))}
           </div>

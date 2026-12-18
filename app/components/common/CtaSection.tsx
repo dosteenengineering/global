@@ -24,7 +24,7 @@ const getActionHref = (link: string) => {
   return `tel:${trimmedLink.replace(/[^\d+]/g, "")}`;
 };
 
-export default function CtaSection({ title, titleWidth, description, descriptionWidth, items }: { title: string, titleWidth?: string, description: string, descriptionWidth?: string, items: { buttonText: string, buttonLink: string }[] }) {
+export default function CtaSection({ title, titleWidth, description, descriptionWidth, items, phone }: { title: string, titleWidth?: string, description: string, descriptionWidth?: string, items: { buttonText: string, buttonLink: string }[], phone?: string }) {
 
 
 
@@ -62,6 +62,14 @@ export default function CtaSection({ title, titleWidth, description, description
               <BorderButton key={btn.buttonText} text={btn.buttonText} iconColor="white" px="px-[24px] md:px-30 3xl:px-[35px]" href={getActionHref(btn.buttonLink)} hoverBg="white" className="w-fit" />
             </motion.div>
           ))}
+          {/* Optional phone link after the buttons */}
+          {phone && (
+            <motion.p variants={moveUp(0.2 * items.length)} initial="hidden" whileInView="show"
+              viewport={{ once: true, amount: 0.4 }}
+              className="self-center text-white text-[14px] md:text-19 font-light leading-[1.73] md:ml-20">
+              Phone : <a href={getActionHref(phone)} className="underline underline-offset-4 hover:opacity-70 transition-opacity duration-300">{phone}</a>
+            </motion.p>
+          )}
         </div>
       </div>
     </section>

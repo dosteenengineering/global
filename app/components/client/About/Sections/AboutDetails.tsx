@@ -94,12 +94,31 @@ function StatCard({
 
 
 
-export default function AboutDetails({ data }: { data: AboutPageData['secondSection'] }) {
+type StatItem = AboutPageData['secondSection']['items'][number];
+
+// Also used by the DoorHan and AMC pages: there it has no stats and shows a divider under the description.
+// wideTitle puts the title on the left at full container width, above the indented description.
+export default function AboutDetails({
+  data,
+  showDivider = false,
+  wideTitle = false,
+  descriptionMaxWidth = "",
+  topPaddingClassName,
+}: {
+  // titlePrefix: words that complete the heading for search engines and screen readers but are not shown (DoorHan SEO h2).
+  data: { title: string; titlePrefix?: string; description: string; items?: StatItem[] };
+  showDivider?: boolean;
+  wideTitle?: boolean;
+  descriptionMaxWidth?: string;
+  // Space above the title; defaults to 100px at 1920 (About page), or 120px for the wide-title layout.
+  topPaddingClassName?: string;
+}) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const rightInset = useGetContainerSpacing(containerRef);
+  const stats = data.items ?? [];
 
   // Group stats into pairs: [[stat1, stat2], [stat3, stat4]]
-  const slideGroups = data.items.reduce<(typeof data.items)[]>(
+  const slideGroups = stats.reduce<StatItem[][]>(
     (acc, stat, i) => {
       const groupSize = typeof window !== "undefined" && window.innerWidth < 1024 ? 4 : 2;
       if (i % groupSize === 0) acc.push([stat]);
@@ -107,6 +126,15 @@ export default function AboutDetails({ data }: { data: AboutPageData['secondSect
       return acc;
     },
     [],
+  );
+
+  // The wide-title layout keeps 120px above the title and 80px below it at 1920 (AMC design).
+  const topPadding = topPaddingClassName ?? (wideTitle ? "pt-70 md:pt-120" : "pt-70 md:pt-120 3xl:pt-100");
+  const title = (
+    <h2 className={`section-heading-90 text-secondary uppercase mb-20 ${wideTitle ? "md:mb-80" : "md:mb-50"} `}>
+      {data.titlePrefix && <span className="sr-only">{data.titlePrefix} </span>}
+      {data.title}
+    </h2>
   );
 
   return (
@@ -118,20 +146,31 @@ export default function AboutDetails({ data }: { data: AboutPageData['secondSect
          3xl:w-[897px] 3xl:h-[896px] 3xl:scale-120" />
       </div>
 
+      {wideTitle && <div className={`container relative ${topPadding}`}>{title}</div>}
+
       <div
-        className="ml-auto md:max-w-[70%] 2xl:max-w-[70%] 3xl:max-w-[1256px] pt-70 md:pt-120 3xl:pt-100 px-[15px] 2xl:px-0 w-full"
+        className={`ml-auto md:max-w-[70%] 2xl:max-w-[70%] 3xl:max-w-[1256px] ${wideTitle ? "" : topPadding} px-[15px] 2xl:px-0 w-full`}
         style={{ marginRight: rightInset }}
       >
         {/* <SectionTitle text={AboutData.title} className="section-heading text-secondary uppercase mb-20px md:mb-50" /> */}
-        <h2 className="section-heading-90 text-secondary uppercase mb-20 md:mb-50 ">
-          {data.title}
-        </h2>
+        {!wideTitle && title}
 
-        <motion.div variants={moveUp(0.2)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.4 }} className="text-paragraph text-description"
+        <motion.div variants={moveUp(0.2)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.4 }} className={`text-paragraph text-description ${descriptionMaxWidth}`}
           dangerouslySetInnerHTML={{ __html: data.description }} />
+
+        {showDivider && (
+          <motion.div
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, ease: [0.77, 0, 0.175, 1] }}
+            className="h-px w-full bg-[#c2c2c2] origin-left mt-30 md:mt-60"
+          />
+        )}
       </div>
 
       {/* Stats Swiper */}
+      {stats.length > 0 && (
       <div className="mt-[20px] md:mt-100 w-full container">
         <Swiper
           slidesPerView={1}
@@ -164,6 +203,7 @@ export default function AboutDetails({ data }: { data: AboutPageData['secondSect
           ))}
         </Swiper>
       </div>
+      )}
     </section>
   );
 }

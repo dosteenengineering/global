@@ -10,10 +10,14 @@ interface AccordionItem {
   answer: string;
 }
 
+// Wraps each question button in a heading (WAI-ARIA accordion pattern) so questions count as headings for SEO.
+type QuestionTag = "h2" | "h3" | "h4";
+
 interface AccordionProps {
   items: AccordionItem[];
   allowMultiple?: boolean;
   staggerItems?: boolean;
+  questionTag?: QuestionTag;
 }
 
 interface AccordionItemProps {
@@ -23,6 +27,7 @@ interface AccordionItemProps {
   isFirst: boolean;
   isLast: boolean;
   delay?: number;
+  questionTag?: QuestionTag;
 }
 
 const spring = { type: "spring", stiffness: 220, damping: 30 } as const;
@@ -33,21 +38,11 @@ const AccordionItemComponent = ({
   onToggle,
   isFirst,
   delay,
+  questionTag: QuestionHeading,
 }: AccordionItemProps) => {
   const Wrapper = delay !== undefined ? motion.div : "div";
 
-  return (
-    <Wrapper
-      {...(delay !== undefined
-        ? {
-            variants: moveUp(delay),
-            initial: "hidden",
-            whileInView: "show",
-            viewport: { once: true, amount: 0.3 },
-          }
-        : {})}
-      className={`border-b border-[#c2c2c2] ${isFirst ? "border-t border-[#c2c2c2]" : ""} `}
-    >
+  const trigger = (
       <button
         type="button"
         onClick={onToggle}
@@ -90,6 +85,21 @@ const AccordionItemComponent = ({
           </svg>
         </span>
       </button>
+  );
+
+  return (
+    <Wrapper
+      {...(delay !== undefined
+        ? {
+            variants: moveUp(delay),
+            initial: "hidden",
+            whileInView: "show",
+            viewport: { once: true, amount: 0.3 },
+          }
+        : {})}
+      className={`border-b border-[#c2c2c2] ${isFirst ? "border-t border-[#c2c2c2]" : ""} `}
+    >
+      {QuestionHeading ? <QuestionHeading>{trigger}</QuestionHeading> : trigger}
 
       <AnimatePresence initial={false}>
         {isOpen && (
@@ -118,6 +128,7 @@ export default function Accordion({
   items,
   allowMultiple = false,
   staggerItems = false,
+  questionTag,
 }: AccordionProps) {
 const [openIds, setOpenIds] = useState<Set<string | number>>(
   new Set([items[1]?.id])
@@ -147,6 +158,7 @@ const [openIds, setOpenIds] = useState<Set<string | number>>(
           isFirst={index === 0}
           isLast={index === items.length - 1}
           delay={staggerItems ? index * 0.12 : undefined}
+          questionTag={questionTag}
         />
       ))}
     </div>

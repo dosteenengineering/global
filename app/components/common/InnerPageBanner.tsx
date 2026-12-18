@@ -7,6 +7,7 @@ import { useParallax } from "./animations/useParallax";
 import SectionTitle from "@/app/components/common/animations/SectionTitle";
 import { SectionDescription } from "./animations/SectionDescription";
 import { moveUp } from "../motionVariants";
+import BorderButton from "./BorderButton";
 interface InnerPageBannerProps {
   title: string;
   titleMaxWidth?: string;
@@ -16,6 +17,12 @@ interface InnerPageBannerProps {
   imageAlt?: string;
   publishedDate?: string;
   bannerImgHeight?: string;
+  // Optional call-to-action shown beside the description (below it on mobile).
+  buttonText?: string;
+  buttonLink?: string;
+  // Title at 90px with 100px line spacing at 1920 (DoorHan and AMC designs) instead of the standard 95px/95px.
+  // On smaller desktops the size is also capped at 1/17.5 of the content width, so the design's line breaks hold.
+  compactTitle?: boolean;
 }
 
 export default function InnerPageBanner({
@@ -27,8 +34,12 @@ export default function InnerPageBanner({
   imageAlt = "Banner image",
   publishedDate,
   bannerImgHeight = "h-[224px] md:h-[350px] xl:h-[450px] 2xl:h-[550px] 3xl:h-[650px]",
+  buttonText,
+  buttonLink,
+  compactTitle = false,
 }: InnerPageBannerProps) {
   const { ref, parallaxY } = useParallax(10);
+  const hasButton = Boolean(buttonText && buttonLink);
   return (
     <div className="w-full bg-white">
       {/* 1. Gradient block — standalone, no content */}
@@ -37,7 +48,7 @@ export default function InnerPageBanner({
       </div>
 
       {/* 2. Content — line, title, description */}
-      <div className="container">
+      <div className={`container ${compactTitle ? "@container" : ""}`}>
         <div className="w-full mb-[70px] 2xl:mb-80 ">
           <motion.div
             initial={{ scaleX: 0 }}
@@ -50,10 +61,29 @@ export default function InnerPageBanner({
 
         <SectionTitle
           text={title}
-          className={`text-secondary ${description ? "mb-[20px] md:!mb-7.5 xl:mb-30" : "mb-0"} hero-heading  ${titleMaxWidth} ${publishedDate && "mb-[20px] md:!mb-7.5"}`}
+          className={`text-secondary ${description || hasButton ? "mb-[20px] md:!mb-7.5 xl:mb-30" : "mb-0"} hero-heading ${compactTitle ? "lg:!text-[length:min(calc(var(--text-95)*18/19),calc(100cqw/17.5))] lg:!leading-[1.1111]" : ""} ${titleMaxWidth} ${publishedDate && "mb-[20px] md:!mb-7.5"}`}
           as="h1"
         />
-        {description && (
+        {hasButton && (
+          <motion.div variants={moveUp(0)} initial="hidden" whileInView="show" className="mb-[50px] md:mb-120 flex flex-col gap-[25px] md:flex-row md:items-end md:justify-between md:gap-50">
+            {description && (
+              <p className={`text-secondary tracking-[-0.02em] leading-[2.333] md:leading-[1.333333333333333] font-light text-30 ${descriptionMaxWidth}`}>
+                {description}
+              </p>
+            )}
+            <BorderButton
+              text={buttonText!}
+              href={buttonLink}
+              px="px-[21px] 3xl:px-[35px]"
+              borderColor="black"
+              textColor="black"
+              iconColor="primary"
+              hoverBg="black"
+              className="w-fit shrink-0 !gap-[10px] md:!py-[7px] md:h-[61px]"
+            />
+          </motion.div>
+        )}
+        {description && !hasButton && (
           // <SectionDescription
           //   text={description}
           //   className={`${descriptionMaxWidth} text-secondary mb-[50px] md:mb-120 tracking-[-0.02em] leading-[2.333]  md:leading-[1.333333333333333] font-light !text-30 `}
