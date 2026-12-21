@@ -215,7 +215,7 @@ const FullscreenMenu = ({
           <div className="pointer-events-none absolute left-0 top-0 h-[360px] w-[360px] hidden md:block ">
             {/* <div className="h-full w-full rounded-full border border-white/20" /> */}
             <img
-              src="./assets/images/home/menu-shape.svg"
+              src="/assets/images/home/menu-shape.svg"
               className="absolute top-0 left-0"
               alt=""
             />
