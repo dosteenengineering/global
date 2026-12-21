@@ -13,7 +13,7 @@ const DoorHanDetailsIndex = ({ data }: { data: DoorHanDetailsData }) => {
     <>
       <InnerPageBanner {...data.bannerSection} compactTitle />
       <AboutSection data={data.aboutSection} />
-      <DiscoverSection data={data.systemsSection} fullHeightDivider wideNav indexAllPanels />
+      <DiscoverSection data={data.systemsSection} fullHeightDivider wideNav indexAllPanels scrollOnOpen />
       <AdvantagesSection data={data.advantagesSection} />
       <SupportSection data={data.supportSection} />
       <Faq faqData={data.faqSection} questionTag="h3" />

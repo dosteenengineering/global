@@ -119,19 +119,25 @@ function DoorContent({ door }: { door: DiscoverItem }) {
 // DoorHan pages: fullHeightDivider runs the divider down the whole content column (not just the sticky nav);
 // wideNav: 68px each side of the divider from 1900px (50px fluid below), a 472px nav with the active arrow at its right edge.
 // indexAllPanels: also server-renders the inactive systems in a hidden block so every system's h3 and content is in the HTML.
+// scrollOnOpen: on mobile, once an accordion item finishes opening, scroll it to the top (below the fixed header).
+const ACCORDION_OPEN = { height: "auto", opacity: 1 };
+
 const DiscoverSection = ({
   data,
   fullHeightDivider = false,
   wideNav = false,
   indexAllPanels = false,
+  scrollOnOpen = false,
 }: {
   data: DiscoverData;
   fullHeightDivider?: boolean;
   wideNav?: boolean;
   indexAllPanels?: boolean;
+  scrollOnOpen?: boolean;
 }) => {
   const [activeId, setActiveId] = useState(0);
   const contentRef = useRef<HTMLDivElement>(null);
+  const accordionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const { scrollTo } = useLenis();
 //  console.log("DiscoverSection data:", data);
   // Mobile accordion — can open/close independently
@@ -185,7 +191,7 @@ const DiscoverSection = ({
             {data.items.map((door, index) => {
               const isOpen = openAccordionId === index;
               return (
-                <div key={index} className="border-b border-bdr-blue">
+                <div key={index} ref={(el) => { accordionRefs.current[index] = el; }} className="border-b border-bdr-blue">
                   {/* Accordion trigger */}
                   <button
                     type="button"
@@ -228,10 +234,16 @@ const DiscoverSection = ({
                       <motion.div
                         key={door.title}
                         initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
+                        animate={ACCORDION_OPEN}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.35, ease: [0.25, 1, 0.5, 1] }}
                         className="overflow-hidden"
+                        onAnimationComplete={(definition) => {
+                          // Wait for the open to finish (the item closing above it shifts the layout), then scroll.
+                          if (!scrollOnOpen || definition !== ACCORDION_OPEN) return;
+                          const el = accordionRefs.current[index];
+                          if (el) scrollTo(el, { offset: -100, duration: 0.8 });
+                        }}
                       >
                         <div className="pb-5  ">
                           <DoorContent door={door} />
