@@ -93,6 +93,8 @@ export const navItems = [
       { label: "Company Overview", href: "/about-us" },
       { label: "Partners & Clients", href: "/about/partners" },
       { label: "Awards & Certifications", href: "/about/awards" },
+      // From the Inside Dosteen SEO doc: "Our Facilities" under About Us (desktop dropdown and full-screen menu).
+      { label: "Our Facilities", href: "/inside-dosteen-manufacturing-facility" },
       { label: "FAQs", href: "/about/faq" },
     ],
   },
