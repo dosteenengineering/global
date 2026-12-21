@@ -358,7 +358,7 @@ export const resourcesKnowledgeHubData = {
 
     {
       id: "brochures-catalogues",
-      label: "Brochures & catalogues",
+      label: "Brochures & Catalogues",
       icon: "/assets/images/resources/tab-icons/tab-4.svg",
       title: "Product Brochures & Project Guides",
 

@@ -42,6 +42,18 @@ export const amcData = {
     title: "Systems Covered Under Our AMC",
     items: [
       {
+        title: "Flood Barriers",
+        description: "Seal inspection, deployment checks, storage condition and pre-season readiness assessment.",
+        image: "/assets/images/amc/systems/flood-barriers.jpg",
+        imageAlt: "Aluminium flood barrier fitted across a garage opening",
+      },
+      {
+        title: "Fire Protection Systems",
+        description: "Periodic inspection, performance testing, operational checks and Civil Defence recertification support.",
+        image: "/assets/images/amc/systems/fire-protection-systems.jpg",
+        imageAlt: "Fire and smoke curtains deployed along a building corridor",
+      },
+      {
         title: "Entrance Systems",
         description: "Operator and sensor testing, safety-device checks, alignment, guide and seal inspection.",
         image: "/assets/images/amc/systems/entrance-systems.jpg",
@@ -64,18 +76,6 @@ export const amcData = {
         description: "Hinge and bearing lubrication, weld inspection, corrosion protection and locking mechanism checks.",
         image: "/assets/images/amc/systems/bespoke-steel-gates.jpg",
         imageAlt: "Ornamental black steel double swing gate",
-      },
-      {
-        title: "Fire Protection Systems",
-        description: "Periodic inspection, performance testing, operational checks and Civil Defence recertification support.",
-        image: "/assets/images/amc/systems/fire-protection-systems.jpg",
-        imageAlt: "Fire and smoke curtains deployed along a building corridor",
-      },
-      {
-        title: "Flood Barriers",
-        description: "Seal inspection, deployment checks, storage condition and pre-season readiness assessment.",
-        image: "/assets/images/amc/systems/flood-barriers.jpg",
-        imageAlt: "Aluminium flood barrier fitted across a garage opening",
       },
       {
         title: "Multi-Parking Systems",
