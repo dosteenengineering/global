@@ -38,13 +38,25 @@ interface DiscoverSectionProps {
   };
 }
 
-function DoorContent({ door }: { door: IndividualSystemData['secondSection']['items'][0] }) {
+// DoorHan pages: idealFor is a list under an "Ideal For" pill (CMS items use the inline buttonText line); model is a
+// "Model: …" line styled like a heading but not one; headingPrefix / headingSuffix complete the SEO h3
+// (e.g. "DoorHan …", "… (ISD01)") without showing.
+type DiscoverItem = IndividualSystemData['secondSection']['items'][number] & {
+  idealFor?: string[];
+  model?: string;
+  headingPrefix?: string;
+  headingSuffix?: string;
+};
+type DiscoverData = Omit<IndividualSystemData['secondSection'], 'items'> & { items: DiscoverItem[] };
+
+function DoorContent({ door }: { door: DiscoverItem }) {
   const [imageSrc, setImageSrc] = useState(door.image);
-  console.log("DoorContent data:", door);
   return (
     <article className="pr-0 xl:pr-4">
       <h3 className="hidden xl:block text-40 lg:text-55 text-white leading-[1.181818181818182] font-light tracking-[-0.02em] mb-40 lg:mb-50">
+        {door.headingPrefix && <span className="sr-only">{door.headingPrefix} </span>}
         {door.title}
+        {door.headingSuffix && <span className="sr-only"> {door.headingSuffix}</span>}
       </h3>
       {/* <div className="relative w-full aspect-[8/6] xl:aspect-[2.08/1] mb-5 xl:mb-40 overflow-hidden bg-white/10"> */}
       <div className="relative w-full h-[300px] max-h-[482px] 2xl:h-[482px] mb-5 xl:mb-40 2xl:mb-50 overflow-hidden bg-white/10 max-w-[1002px]">
@@ -59,16 +71,33 @@ function DoorContent({ door }: { door: IndividualSystemData['secondSection']['it
           }
         />
       </div>
-      {
+      {door.idealFor?.length ? (
+        <div className="mb-30 md:mb-50">
+          <p className="flex items-center justify-center w-fit rounded-full border border-white px-[14px] xl:px-[18px] py-[3px] 3xl:p-0 3xl:w-[140px] 3xl:h-[49px] text-[12px] md:text-15 3xl:text-19 leading-[1.6667] font-light text-white mb-20 md:mb-30">
+            Ideal For
+          </p>
+          <ul className="space-y-[10px] md:space-y-20">
+            {door.idealFor.map((item) => (
+              <li key={item} className="relative pl-5 text-19 text-white/90 leading-[1.526315789473684] font-light">
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 h-[5px] w-[5px] bg-white" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
         door.buttonText && (
           <p className="w-fit font-light py-[5px] md:py-1 xl:py-[10px] text-19 leading-[1.526315789473684]  text-white mb-30">
             <span className="font-medium">Ideal for :</span> {door.buttonText}
           </p>
         )
-      }
+      )}
       {/* <h4 className="text-30 text-white leading-[1.333333333333333] font-light tracking-[-0.02em] mb-30">
         {door.title}
       </h4> */}
+      {door.model && (
+        <p className="text-30 text-white leading-[1.333333333333333] font-light tracking-[-0.02em] mb-30">{door.model}</p>
+      )}
       <div dangerouslySetInnerHTML={{ __html: door.description }} className="indi-system-points">
 
       </div>
@@ -87,9 +116,28 @@ function DoorContent({ door }: { door: IndividualSystemData['secondSection']['it
   );
 }
 
-const DiscoverSection = ({ data }: { data: IndividualSystemData['secondSection'] }) => {
+// DoorHan pages: fullHeightDivider runs the divider down the whole content column (not just the sticky nav);
+// wideNav: 68px each side of the divider from 1900px (50px fluid below), a 472px nav with the active arrow at its right edge.
+// indexAllPanels: also server-renders the inactive systems in a hidden block so every system's h3 and content is in the HTML.
+// scrollOnOpen: on mobile, once an accordion item finishes opening, scroll it to the top (below the fixed header).
+const ACCORDION_OPEN = { height: "auto", opacity: 1 };
+
+const DiscoverSection = ({
+  data,
+  fullHeightDivider = false,
+  wideNav = false,
+  indexAllPanels = false,
+  scrollOnOpen = false,
+}: {
+  data: DiscoverData;
+  fullHeightDivider?: boolean;
+  wideNav?: boolean;
+  indexAllPanels?: boolean;
+  scrollOnOpen?: boolean;
+}) => {
   const [activeId, setActiveId] = useState(0);
   const contentRef = useRef<HTMLDivElement>(null);
+  const accordionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const { scrollTo } = useLenis();
 //  console.log("DiscoverSection data:", data);
   // Mobile accordion — can open/close independently
@@ -143,7 +191,7 @@ const DiscoverSection = ({ data }: { data: IndividualSystemData['secondSection']
             {data.items.map((door, index) => {
               const isOpen = openAccordionId === index;
               return (
-                <div key={index} className="border-b border-bdr-blue">
+                <div key={index} ref={(el) => { accordionRefs.current[index] = el; }} className="border-b border-bdr-blue">
                   {/* Accordion trigger */}
                   <button
                     type="button"
@@ -186,10 +234,16 @@ const DiscoverSection = ({ data }: { data: IndividualSystemData['secondSection']
                       <motion.div
                         key={door.title}
                         initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
+                        animate={ACCORDION_OPEN}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.35, ease: [0.25, 1, 0.5, 1] }}
                         className="overflow-hidden"
+                        onAnimationComplete={(definition) => {
+                          // Wait for the open to finish (the item closing above it shifts the layout), then scroll.
+                          if (!scrollOnOpen || definition !== ACCORDION_OPEN) return;
+                          const el = accordionRefs.current[index];
+                          if (el) scrollTo(el, { offset: -100, duration: 0.8 });
+                        }}
                       >
                         <div className="pb-5  ">
                           <DoorContent door={door} />
@@ -203,9 +257,9 @@ const DiscoverSection = ({ data }: { data: IndividualSystemData['secondSection']
           </div>
 
           {/* ── Desktop: Original sidebar + content ── */}
-          <div className="hidden xl:grid grid-cols-1 items-start xl:grid-cols-[400px_minmax(0,1fr)] 3xl:grid-cols-[484px_minmax(0,1fr)]" id="discover-sec-nav">
-            <aside className="xl:sticky xl:top-5 xl:self-start xl:border-r xl:border-bdr-blue xl:pt-40">
-              <div className="pb-0 xl:pr-70">
+          <div className={`hidden xl:grid grid-cols-1 items-start xl:grid-cols-[400px_minmax(0,1fr)] 3xl:grid-cols-[484px_minmax(0,1fr)] ${wideNav ? "min-[1900px]:grid-cols-[540px_minmax(0,1fr)]" : ""}`} id="discover-sec-nav">
+            <aside className={`xl:sticky xl:top-5 xl:self-start xl:pt-40 ${fullHeightDivider ? "" : "xl:border-r xl:border-bdr-blue"}`}>
+              <div className={`pb-0 ${wideNav ? "xl:pr-50 min-[1900px]:pr-[68px]" : "xl:pr-70"}`}>
                 <nav className="flex flex-wrap gap-3 overflow-x-auto pb-6 xl:block xl:overflow-visible xl:pb-0">
                   {data.items.map((door, index) => {
                     const isActive = activeId === index;
@@ -228,7 +282,7 @@ const DiscoverSection = ({ data }: { data: IndividualSystemData['secondSection']
                               });
                             }
                           }}
-                          className={`group relative flex  min-w-fit w-full max-w-[98%] items-center overflow-hidden rounded-full px-4 py-[16px]  text-left transition-all duration-300 xl:w-full xl:rounded-none xl:px-0 cursor-pointer ${activeId === index ? "min-h-[82px] xl:py-0 my-2" : "xl:py-20"}`}
+                          className={`group relative flex  min-w-fit w-full max-w-[98%] ${wideNav ? "min-[1900px]:max-w-full justify-between" : ""} items-center overflow-hidden rounded-full px-4 py-[16px]  text-left transition-all duration-300 xl:w-full xl:rounded-none xl:px-0 cursor-pointer ${activeId === index ? "min-h-[82px] xl:py-0 my-2" : "xl:py-20"}`}
                         >
                           {/* ── Gradient: clipped by button's own border-radius via overflow-hidden ── */}
                           <span
@@ -274,7 +328,7 @@ const DiscoverSection = ({ data }: { data: IndividualSystemData['secondSection']
               </div>
             </aside>
 
-            <div ref={contentRef} className="pt-40 xl:pl-70 3xl:pl-[86px]">
+            <div ref={contentRef} className={`pt-40 ${wideNav ? "xl:pl-50 min-[1900px]:pl-[68px]" : "xl:pl-70 3xl:pl-[86px]"} ${fullHeightDivider ? "xl:self-stretch xl:border-l xl:border-bdr-blue" : ""}`}>
               <AnimatePresence mode="wait">
                 {activeDoor && (
                   <motion.div
@@ -292,6 +346,13 @@ const DiscoverSection = ({ data }: { data: IndividualSystemData['secondSection']
                   </motion.div>
                 )}
               </AnimatePresence>
+              {indexAllPanels && (
+                <div hidden>
+                  {data.items.map((door, index) =>
+                    index === activeId ? null : <DoorContent key={index} door={door} />
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>

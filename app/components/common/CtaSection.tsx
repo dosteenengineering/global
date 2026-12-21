@@ -66,8 +66,8 @@ export default function CtaSection({ title, titleWidth, description, description
           {phone && (
             <motion.p variants={moveUp(0.2 * items.length)} initial="hidden" whileInView="show"
               viewport={{ once: true, amount: 0.4 }}
-              className="self-center text-white text-[14px] md:text-19 font-light leading-[1.73] md:ml-20">
-              Phone : <a href={getActionHref(phone)} className="underline underline-offset-4 hover:opacity-70 transition-opacity duration-300">{phone}</a>
+              className="self-center text-white text-30 font-light leading-[1.333] tracking-[-0.02em] md:ml-20 3xl:ml-[35px]">
+              Phone : <a href={getActionHref(phone)} className="underline hover:opacity-70 transition-opacity duration-300">{phone}</a>
             </motion.p>
           )}
         </div>
