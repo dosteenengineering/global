@@ -15,7 +15,7 @@ export function typeToLabel(type: string) {
     technicalDocuments: "Technical Documents",
     bimCadFiles: "BIM Files",
     videosDemos: "Videos & Demos",
-    brochures: "Brochures & catalogues",
+    brochures: "Brochures & Catalogues",
     certifications: "Certifications & Compliance",
     installationMaintenance: "Installation & Maintenance",
   };
