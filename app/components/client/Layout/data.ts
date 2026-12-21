@@ -15,6 +15,17 @@ export const footerData = {
     { name: "linkedin", href: "https://www.linkedin.com/company/dosteen-engineering/", icon: "/assets/icons/footer/social/linkedin.svg" },
     // { name: "youtube", href: "#", icon: "/assets/icons/footer/social/youtube.svg" },
   ],
+  // Static footer column for the DoorHan detail pages (the industry columns come from the CMS).
+  doorhanColumn: {
+    title: "DoorHan by Dosteen",
+    links: [
+      { label: "INDUSTRIAL DOORS", href: "/doorhan-by-dosteen/industrial-doors" },
+      { label: "DOOR AUTOMATION", href: "/doorhan-by-dosteen/automation" },
+      { label: "ROLLER SHUTTERS", href: "/doorhan-by-dosteen/roller-shutters" },
+      { label: "DOCKING SYSTEMS", href: "/doorhan-by-dosteen/docking-systems" },
+      { label: "GARAGE DOORS", href: "/doorhan-by-dosteen/garage-doors" },
+    ],
+  },
   navColumns: [
     {
       title: "Quick Links",

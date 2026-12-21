@@ -383,6 +383,7 @@ const handleNewsletterSubmit = async () => {
   const navColumns = [
     footerData.navColumns[0],
     ...industryCols,
+    footerData.doorhanColumn,
     // residentialCol,
     // commercialCol,
     // industrialCol,
