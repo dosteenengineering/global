@@ -23,6 +23,9 @@ interface InnerPageBannerProps {
   // Title at 90px with 100px line spacing at 1920 (DoorHan and AMC designs) instead of the standard 95px/95px.
   // On smaller desktops the size is also capped at 1/17.5 of the content width, so the design's line breaks hold.
   compactTitle?: boolean;
+  // With compactTitle: how many ems of title fit across on smaller desktops (default 17.5). Set it to the design's
+  // line width at 1920 (1680px / 90px = 18.67em) or just under, when a title's breaks need more room than 17.5.
+  compactTitleFit?: number;
 }
 
 export default function InnerPageBanner({
@@ -37,6 +40,7 @@ export default function InnerPageBanner({
   buttonText,
   buttonLink,
   compactTitle = false,
+  compactTitleFit,
 }: InnerPageBannerProps) {
   const { ref, parallaxY } = useParallax(10);
   const hasButton = Boolean(buttonText && buttonLink);
@@ -48,7 +52,8 @@ export default function InnerPageBanner({
       </div>
 
       {/* 2. Content — line, title, description */}
-      <div className={`container ${compactTitle ? "@container" : ""}`}>
+      <div className={`container ${compactTitle ? "@container" : ""}`}
+        style={compactTitleFit ? ({ "--title-fit": compactTitleFit } as React.CSSProperties) : undefined}>
         <div className="w-full mb-[70px] 2xl:mb-80 ">
           <motion.div
             initial={{ scaleX: 0 }}
@@ -61,7 +66,7 @@ export default function InnerPageBanner({
 
         <SectionTitle
           text={title}
-          className={`text-secondary ${description || hasButton ? "mb-[20px] md:!mb-7.5 xl:mb-30" : "mb-0"} hero-heading ${compactTitle ? "lg:!text-[length:min(calc(var(--text-95)*18/19),calc(100cqw/17.5))] lg:!leading-[1.1111]" : ""} ${titleMaxWidth} ${publishedDate && "mb-[20px] md:!mb-7.5"}`}
+          className={`text-secondary ${description || hasButton ? "mb-[20px] md:!mb-7.5 xl:mb-30" : "mb-0"} hero-heading ${compactTitle ? "lg:!text-[length:min(calc(var(--text-95)*18/19),calc(100cqw/var(--title-fit,17.5)))] lg:!leading-[1.1111]" : ""} ${titleMaxWidth} ${publishedDate && "mb-[20px] md:!mb-7.5"}`}
           as="h1"
         />
         {hasButton && (

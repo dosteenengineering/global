@@ -17,6 +17,7 @@ const sitemapSections = [
       { label: "All Solutions", href: "/solutions" },
       { label: "Partners & Clients", href: "/about/partners" },
       { label: "Awards & Certifications", href: "/about/awards" },
+      { label: "Our Facilities", href: "/inside-dosteen-manufacturing-facility" },
       { label: "Frequently Asked Questions", href: "/about/faq" },
     ],
   },
@@ -32,6 +33,7 @@ const sitemapSections = [
           { label: "Commercial Solutions", href: "/solutions/commercial-buildings" },
           { label: "Industrial Facilities", href: "/solutions/industrial-facilities" },
           { label: "Government Facilities", href: "/solutions/government-facilities" },
+          { label: "DoorHan Solutions", href: "/doorhan-by-dosteen" },
         ],
       },
       {
@@ -84,6 +86,7 @@ const sitemapSections = [
       { label: "Gallery", href: "/gallery" },
       { label: "BIM Capabilities", href: "/bim-capabilities" },
       { label: "CSI Specifications", href: "/csi-specifications" },
+      { label: "AMC Services", href: "/amc-services" },
     ],
   },
   {

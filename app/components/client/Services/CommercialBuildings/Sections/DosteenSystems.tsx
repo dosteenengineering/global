@@ -43,11 +43,17 @@ function SystemCard({
   system,
   imageClassName = DEFAULT_IMAGE_SIZE,
   descriptionClassName = "",
+  headingTag = "h3",
 }: {
   system: SystemCardItem;
   imageClassName?: string;
   descriptionClassName?: string;
+  // The mobile slider repeats every card, so its copies use "p" (with heading semantics for screen readers) and
+  // the page keeps a single set of h3s for search engines.
+  headingTag?: "h3" | "p";
 }) {
+  const Title = headingTag;
+  const titleA11y = headingTag === "p" ? { role: "heading", "aria-level": 3 } : {};
   const content = (
       <div className="flex flex-col h-full">
         <div className={`relative ${imageClassName} overflow-hidden order-2 md:order-1`}>
@@ -64,10 +70,10 @@ function SystemCard({
           </div>
 
         {/* Title */}
-        <h3 className={`${system.description ? "mb-4 xl:mb-[22px]" : "mb-4 xl:mb-30"} mt-0 lg:mt-[30px] text-30 font-medium md:font-light text-secondary md:group-hover:font-medium transition-all duration-300 order-1 md:order-3 md:max-lg:line-clamp-1 md:max-lg:break-all`}>
+        <Title {...titleA11y} className={`${system.description ? "mb-4 xl:mb-[22px]" : "mb-4 xl:mb-30"} mt-0 lg:mt-[30px] text-30 font-medium md:font-light text-secondary md:group-hover:font-medium transition-all duration-300 order-1 md:order-3 md:max-lg:line-clamp-1 md:max-lg:break-all`}>
           {system.titlePrefix && <span className="sr-only">{system.titlePrefix} </span>}
           {system.title}
-        </h3>
+        </Title>
 
         {system.description && (
           <p className={`text-paragraph text-description order-3 md:order-4 mt-4 md:mt-0 lg:mb-[36px] ${descriptionClassName}`}>{system.description}</p>
@@ -202,7 +208,7 @@ export function SystemCardsGrid({
             {systems.map((system, index) => (
               <SwiperSlide key={system.id}>
                 <Reveal variants={moveUpV2} delayRange={index * 0.12}>
-                  <SystemCard system={system} imageClassName={imageClassName} descriptionClassName={descriptionClassName} />
+                  <SystemCard system={system} imageClassName={imageClassName} descriptionClassName={descriptionClassName} headingTag="p" />
                 </Reveal>
               </SwiperSlide>
             ))}
