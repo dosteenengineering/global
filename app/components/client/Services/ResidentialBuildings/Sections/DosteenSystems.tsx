@@ -25,10 +25,21 @@ interface DosteenSystemsProps {
 const activeGradient =
   "linear-gradient(90deg, rgba(41, 69, 150, 0.2) 0%, rgba(41, 69, 150, 0) 100%)";
 
+// DoorHan pages: buttonText "View Solution", no image shading and no lines above or below the active tab;
+// a system without a description skips it.
 export default function DosteenSystems({
   data,
+  buttonText = "View System",
+  imageOverlay = true,
+  hideActiveBorders = false,
+  titleAsHeading = true,
 }: {
   data: DosteenSystemsProps;
+  buttonText?: string;
+  imageOverlay?: boolean;
+  hideActiveBorders?: boolean;
+  // false renders the active system's title as a paragraph (DoorHan SEO heading structure has no h3 here).
+  titleAsHeading?: boolean;
 }) {
   const { title, systems } = data;
   const [activeId, setActiveId] = useState(systems[0].id);
@@ -161,21 +172,25 @@ export default function DosteenSystems({
                             className="object-cover"
                           />
 
-                          <div
-                            className="absolute inset-0"
-                            style={{
-                              background:
-                                "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 100%)",
-                            }}
-                          />
+                          {imageOverlay && (
+                            <div
+                              className="absolute inset-0"
+                              style={{
+                                background:
+                                  "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 100%)",
+                              }}
+                            />
+                          )}
                         </div>
 
-                        <p className="text-description text-paragraph leading-[1.6] mb-30">
-                          {system.description}
-                        </p>
+                        {system.description && (
+                          <p className="text-description text-paragraph leading-[1.6] mb-30">
+                            {system.description}
+                          </p>
+                        )}
 
                         <BorderButton
-                          text="View System"
+                          text={buttonText}
                           borderColor="black"
                           textColor="black"
                           iconColor="primary"
@@ -202,6 +217,11 @@ export default function DosteenSystems({
           >
             {systems.map((system, index) => {
               const isActive = system.id === activeId;
+              // The line under a tab is the next tab's top border (or the last tab's bottom border).
+              const followsActive = systems[index - 1]?.id === activeId;
+              const borderClasses = hideActiveBorders
+                ? `${isActive || followsActive ? "!border-t-transparent" : ""} ${isActive ? "last:!border-b-transparent" : ""}`
+                : "";
               return (
                 <div
                   key={system.id}
@@ -215,7 +235,7 @@ export default function DosteenSystems({
                     }
                   }}
                   className={`group hover:pl-2 md:pe-3 3xl:pe-0 hover:3xl:pl-20 relative flex items-center gap-20 cursor-pointer transition-all duration-300 border-t-2 first:border-t-2 hover:first:border-t-transparent  border-[#c2c2c2] last:border-b-2 group transition-all duration-300 
-                    ${isActive ? "pl-2 xl:pl-6 3xl:pl-20 first:border-t-transparent" : ""}`}
+                    ${isActive ? "pl-2 xl:pl-6 3xl:pl-20 first:border-t-transparent" : ""} ${borderClasses}`}
                   style={{
                     background: isActive ? activeGradient : "transparent",
                   }}
@@ -262,15 +282,27 @@ export default function DosteenSystems({
           <div className="flex-1 min-w-0 relative self-start sticky top-30" ref={contentRef}>
             <div key={activeSystem.id} className="flex flex-col h-full">
               {/* Title */}
-              <motion.h3
-                variants={moveRight(0.2)}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true }}
-                className="text-secondary leading-[1.1818] font-light tracking-[-0.02em] mb-20 text-55 max-w-[21ch]"
-              >
-                {activeSystem.title}
-              </motion.h3>
+              {titleAsHeading ? (
+                <motion.h3
+                  variants={moveRight(0.2)}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true }}
+                  className="text-secondary leading-[1.1818] font-light tracking-[-0.02em] mb-20 text-55 max-w-[21ch]"
+                >
+                  {activeSystem.title}
+                </motion.h3>
+              ) : (
+                <motion.p
+                  variants={moveRight(0.2)}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true }}
+                  className="text-secondary leading-[1.1818] font-light tracking-[-0.02em] mb-20 text-55 max-w-[21ch]"
+                >
+                  {activeSystem.title}
+                </motion.p>
+              )}
 
               {/* Image */}
               <motion.div
@@ -278,7 +310,7 @@ export default function DosteenSystems({
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true }}
-                className="relative mb-20 overflow-hidden w-full h-[441px]"
+                className={`relative ${activeSystem.description ? "mb-20" : "mb-30"} overflow-hidden w-full h-[441px]`}
               >
                 <Image
                   src={activeSystem.image}
@@ -286,16 +318,19 @@ export default function DosteenSystems({
                   fill
                   className="object-cover"
                 />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 100%)",
-                  }}
-                />
+                {imageOverlay && (
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 100%)",
+                    }}
+                  />
+                )}
               </motion.div>
 
               {/* Description */}
+              {activeSystem.description && (
               <motion.p
                 variants={moveRight(0.4)}
                 initial="hidden"
@@ -305,6 +340,7 @@ export default function DosteenSystems({
               >
                 {activeSystem.description}
               </motion.p>
+              )}
 
               {/* CTA Button */}
               <motion.div
@@ -314,7 +350,7 @@ export default function DosteenSystems({
                 viewport={{ once: true }}
               >
                 <BorderButton
-                  text="View System"
+                  text={buttonText}
                   borderColor="black"
                   textColor="black"
                   iconColor="primary"
