@@ -1,6 +1,6 @@
 import InnerPageBanner2 from "../../common/InnerPageBanner2";
 import BannerNoise from "../../common/noise/BannerNoise";
-import { DynamicResourceHubData, Resource } from "./data";
+import type { DynamicResourceHubData, Resource, SecondSectionItem } from "./data";
 import GuidesArticles from "./sections/GuidsArticles";
 import NewsLetter from "./sections/NewsLetter";
 import ResourseTab from "./sections/ResourceTab";
@@ -13,6 +13,24 @@ import {
   inferBimType,
   fileFormat,
 } from "@/lib/resourceEssentials";
+
+function hasResources(item: SecondSectionItem) {
+  switch (item.type) {
+    case "technicalDocuments":
+    case "bimCadFiles":
+      return item.columnItems?.some((column) => column.subItems?.length > 0);
+    case "videosDemos":
+      return item.videoItems?.length > 0;
+    case "brochures":
+      return item.brochureItems?.length > 0;
+    case "certifications":
+      return item.certificationItems?.length > 0;
+    case "installationMaintenance":
+      return item.installItems?.length > 0;
+    default:
+      return false;
+  }
+}
 
 const Index = ({ data }: { data: Resource }) => {
   const industryGuidesData = {
@@ -45,7 +63,7 @@ const Index = ({ data }: { data: Resource }) => {
   const resourcesKnowledgeHubData = {
     sectionTitle: data.secondSection.title,
     sectionDesc: data.secondSection.description,
-    tabs: data.secondSection.items.map((item) => {
+    tabs: data.secondSection.items.filter(hasResources).map((item) => {
       const base = {
         id: typeToId(item.type),
         label: typeToLabel(item.type),
@@ -154,6 +172,9 @@ const Index = ({ data }: { data: Resource }) => {
     }),
   };
 
+  const showResourceHub =
+    !data.secondSection.isHidden && resourcesKnowledgeHubData.tabs.length > 0;
+
   // Sections switched to "Hidden from website" in Admin → Resources → Main Page are left out.
   return (
     <>
@@ -166,13 +187,13 @@ const Index = ({ data }: { data: Resource }) => {
       ) : (
         <InnerPageBanner2 {...data.bannerSection} />
       )}
-      {!data.secondSection?.isHidden && (
+      {showResourceHub && (
         <ResourseTab data={resourcesKnowledgeHubData as DynamicResourceHubData} />
       )}
       {!data.thirdSection?.isHidden && <GuidesArticles data={industryGuidesData} />}
       {/* Without the blue Industry Guides section between them, the white Knowledge Hub and
           Spec Tools sections would run together: separate them with a line. */}
-      {data.thirdSection?.isHidden && !data.secondSection?.isHidden && !data.fourthSection?.isHidden && (
+      {data.thirdSection?.isHidden && showResourceHub && !data.fourthSection?.isHidden && (
         <hr className="w-full border-[#c2c2c2]" />
       )}
       {!data.fourthSection?.isHidden && <SpecTools data={specificationToolsData} />}

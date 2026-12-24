@@ -48,7 +48,7 @@ type LooseTab = {
 };
 
 const ResourseTab = ({ data }: ResourseTabProps) => {
-  const [activeTab, setActiveTab] = useState(data.tabs[0].id);
+  const [selectedTab, setActiveTab] = useState(data.tabs[0]?.id);
   const [indicatorStyle, setIndicatorStyle] = useState({ width: 0, left: 0 });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -58,8 +58,9 @@ const ResourseTab = ({ data }: ResourseTabProps) => {
   const tabsScrollerRef = useRef<HTMLDivElement>(null);
 
   const activeTabData =
-    data.tabs.find((tab) => tab.id === activeTab) ?? data.tabs[0];
-  const activeTabIndex = data.tabs.findIndex((tab) => tab.id === activeTab);
+    data.tabs.find((tab) => tab.id === selectedTab) ?? data.tabs[0];
+  const activeTab = activeTabData?.id;
+  const activeTabIndex = data.tabs.indexOf(activeTabData);
   const isAtFirstTab = activeTabIndex <= 0;
   const isAtLastTab = activeTabIndex >= data.tabs.length - 1;
 
@@ -169,7 +170,9 @@ const ResourseTab = ({ data }: ResourseTabProps) => {
         behavior: "smooth",
       });
     }
-  }, [activeTab]);
+  }, [activeTab, data.tabs]);
+
+  if (!activeTabData) return null;
 
   const handleTabChange = (tab: LooseTab) => {
     setActiveTab(tab.id);
