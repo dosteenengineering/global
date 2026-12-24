@@ -15,11 +15,34 @@ import { Project } from "../data";
 const ITEMS_PER_PAGE = 11;
 const ALL_FILTER = "All";
 
+// Temporary until the backend supplies project countries. Keep card locations unchanged.
+const locationOptions = [ALL_FILTER, "UAE", "Oman"];
+const uaeLocations = new Set([
+  "Dubai",
+  "Jebel Ali, Dubai",
+  "Al Ain",
+  "Uptown Dubai District",
+  "Abu Dhabi",
+  "DIFC, Dubai",
+  "Saadiyat Island, Abu Dhabi",
+  "MASDAR, Abu Dhabi",
+  "Sharjah",
+  "Ajman",
+].map((name) => name.toLowerCase()));
+
+function getLocationGroup(name?: string | null) {
+  const location = name?.trim().toLowerCase() ?? "";
+  if (uaeLocations.has(location)) return "UAE";
+  if (location === "oman") return "Oman";
+  return ALL_FILTER;
+}
+
 const getUniqueOptions = (values: string[]) =>
   Array.from(new Set(values)).sort((a, b) => a.localeCompare(b));
 
 type FilterDropdownProps = {
   label: string;
+  allLabel?: string;
   options: string[];
   value: string;
   onChange: (value: string) => void;
@@ -27,6 +50,7 @@ type FilterDropdownProps = {
 
 function FilterDropdown({
   label,
+  allLabel = label,
   options,
   value,
   onChange,
@@ -73,7 +97,7 @@ function FilterDropdown({
         <div className="absolute left-0 top-[calc(100%+10px)] z-50 min-w-full overflow-hidden rounded-[8px] border border-bdr-gray bg-white shadow-lg">
           {options.map((option) => {
             const isActive = option === value;
-            const optionLabel = option === ALL_FILTER ? label : option;
+            const optionLabel = option === ALL_FILTER ? allLabel : option;
 
             return (
               <button
@@ -104,7 +128,8 @@ export default function ProjectsListing({ data }: { data: Project[] }) {
   const router = useRouter();
 
   const activeCategory = searchParams.get("category") || ALL_FILTER;
-  const activeLocation = searchParams.get("location") || ALL_FILTER;
+  const locationParam = searchParams.get("location");
+  const activeLocation = locationParam === "UAE" ? "UAE" : getLocationGroup(locationParam);
   const activeStatus = searchParams.get("status") || ALL_FILTER;
   const projectsHeading =
     activeCategory === ALL_FILTER ? "All Case Studies" : `${activeCategory} Case Studies`;
@@ -121,14 +146,7 @@ export default function ProjectsListing({ data }: { data: Project[] }) {
           .filter((name): name is string => Boolean(name))
       ),
     ],
-    [],
-  );
-  const locations = useMemo(
-    () => [
-      ALL_FILTER,
-      ...getUniqueOptions(data.map((project) => project.firstSection.location.name)),
-    ],
-    [],
+    [data],
   );
   const statuses = useMemo(
     () => [
@@ -143,7 +161,8 @@ export default function ProjectsListing({ data }: { data: Project[] }) {
       const categoryMatches =
         activeCategory === ALL_FILTER || project.firstSection.sector?.name === activeCategory;
       const locationMatches =
-        activeLocation === ALL_FILTER || project.firstSection.location.name === activeLocation;
+        activeLocation === ALL_FILTER ||
+        getLocationGroup(project.firstSection.location?.name) === activeLocation;
       const statusMatches =
         activeStatus === ALL_FILTER ||
         Number(project.firstSection.status) ===
@@ -151,7 +170,7 @@ export default function ProjectsListing({ data }: { data: Project[] }) {
 
       return categoryMatches && locationMatches && statusMatches;
     });
-  }, [activeCategory, activeLocation, activeStatus]);
+  }, [data, activeCategory, activeLocation, activeStatus]);
 
   const totalPages = Math.ceil(filteredProjects.length / ITEMS_PER_PAGE);
   const safeCurrentPage = Math.min(currentPage, totalPages || 1);
@@ -278,7 +297,8 @@ export default function ProjectsListing({ data }: { data: Project[] }) {
             <div className="flex gap-x-10 gap-y-5 md:gap-x-70 md:gap-y-5 3xl:gap-x-[150px] xl:gap-y-0">
               <FilterDropdown
                 label="Location"
-                options={locations}
+              allLabel="All Locations"
+              options={locationOptions}
                 value={activeLocation}
                 onChange={(value) => updateFilter("location", value)}
               />

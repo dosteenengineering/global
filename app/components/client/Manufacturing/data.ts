@@ -4,11 +4,9 @@ export const manufacturingData = {
   // Twitter title/description, so those fall back to the meta title and description; the OG image is the banner.
   seo: {
     metaTitle: "Inside Dosteen: Manufacturing & Engineering in UAE & Oman",
-    metaDescription:
-      "Inside Dosteen's UAE & Oman manufacturing and engineering: BIM-coordinated shop drawings, ISO-certified quality, detailed quotations in 48 hours.",
+    metaDescription: "Inside Dosteen's UAE & Oman manufacturing and engineering: BIM-coordinated shop drawings, ISO-certified quality, detailed quotations in 48 hours.",
     ogTitle: "Inside Dosteen: Manufacturing & Engineering Capabilities in UAE & Oman",
-    ogDescription:
-      "BIM-coordinated engineering, certified quality and regional support teams behind every Dosteen building solution across the UAE and Oman.",
+    ogDescription: "BIM-coordinated engineering, certified quality and regional support teams behind every Dosteen building solution across the UAE and Oman.",
     ogImage: "/assets/images/manufacturing/manufacturing-banner.jpg",
     ogImageAlt: "Engineers in hard hats inspecting roller shutters at a newly built facility",
     twitterImage: "/assets/images/manufacturing/manufacturing-banner.jpg",
@@ -33,7 +31,7 @@ export const manufacturingData = {
     description: "Engineering precision and certified quality behind every Dosteen building solution.",
     buttonText: "Request a Quote",
     buttonLink: "/contact-us#contact-form",
-    image: "/assets/images/manufacturing/manufacturing-banner.jpg", // 1920x650, the banner size at 1920
+    image: "/images/about-dosteen-engineering-solutions-hero.webp", // 1920x650, the banner size at 1920
     imageAlt: "Engineers in hard hats inspecting roller shutters at a newly built facility",
   },
   // Text from the "Inside Dosteen" content doc (two paragraphs there; kept as one block as in the design).
@@ -61,32 +59,28 @@ export const manufacturingData = {
     items: [
       {
         title: "Residential Developments",
-        description:
-          "Access, protection and comfort systems for villas and residential communities, from garage doors and steel gates to flood barriers, shading and pool covers.",
+        description: "Access, protection and comfort systems for villas and residential communities, from garage doors and steel gates to flood barriers, shading and pool covers.",
         image: "/assets/images/services/banner.jpg",
         imageAlt: "Modern villa with wide dark-clad garage doors and a paved driveway",
         link: "/solutions/residential-engineering-solutions",
       },
       {
         title: "Commercial Buildings",
-        description:
-          "Entrance, fire protection and multi-parking systems for commercial buildings, supported by docking solutions, flood barriers, tensile shades and garbage and linen chutes.",
+        description: "Entrance, fire protection and multi-parking systems for commercial buildings, supported by docking solutions, flood barriers, tensile shades and garbage and linen chutes.",
         image: "/images/fire-rated-shutters.webp",
         imageAlt: "Two fire-rated roller shutters set into an orange commercial facade",
         link: "/solutions/commercial-engineering-solutions",
       },
       {
         title: "Industrial Facilities",
-        description:
-          "Docking, entrance and automated gate systems for industrial facilities, with fire protection, traffic safety, multi-parking, flood barriers and architectural shades.",
+        description: "Docking, entrance and automated gate systems for industrial facilities, with fire protection, traffic safety, multi-parking, flood barriers and architectural shades.",
         image: "/images/spiral-doors.webp",
         imageAlt: "Row of glazed high-speed doors along an industrial facility",
         link: "/solutions/industrial-engineering-solutions",
       },
       {
         title: "Government Facilities",
-        description:
-          "High-security systems for government facilities, including mantrap security doors, vault doors, blast doors and glass windows, security shutters and bespoke steel gates.",
+        description: "High-security systems for government facilities, including mantrap security doors, vault doors, blast doors and glass windows, security shutters and bespoke steel gates.",
         // The design's photo, supplied at 398x252 (1x); a larger copy would be sharper on high-density screens.
         image: "/assets/images/manufacturing/government-facilities-security-doors.jpg",
         imageAlt: "Grey security doors along a high-bay secure facility hall",
@@ -105,23 +99,19 @@ export const manufacturingData = {
     capabilities: [
       {
         label: "BIM-Coordinated Shop Drawings",
-        description:
-          "Installation-ready drawings coordinated with the project’s MEP and structural models before issue, delivered from LOD 200 to LOD 400.",
+        description: "Installation-ready drawings coordinated with the project’s MEP and structural models before issue, delivered from LOD 200 to LOD 400.",
       },
       {
         label: "Clash Detection & Resolution",
-        description:
-          "Dosteen models are federated against the full project model in Navisworks or BIM 360, with all clashes resolved before construction issue.",
+        description: "Dosteen models are federated against the full project model in Navisworks or BIM 360, with all clashes resolved before construction issue.",
       },
       {
         label: "As-Built Models & COBie Data",
-        description:
-          "As-built models reflecting the final installed position of every system, with COBie FM data delivered at handover.",
+        description: "As-built models reflecting the final installed position of every system, with COBie FM data delivered at handover.",
       },
       {
         label: "CSI MasterFormat Specifications",
-        description:
-          "Three-part specification sections with Dubai Civil Defence, Abu Dhabi Civil Defence and ROP compliance references built in.",
+        description: "Three-part specification sections with Dubai Civil Defence, Abu Dhabi Civil Defence and ROP compliance references built in.",
       },
     ],
     processTitle: "Our Engineering Process",
@@ -135,10 +125,7 @@ export const manufacturingData = {
   },
   deliverySection: {
     title: "Delivery Proven Across UAE & Oman",
-    description: [
-      "Dosteen serves developers, contractors and government entities across UAE & Oman, and reaches the wider GCC through authorised distributors and direct project supply.",
-      "Across data centres, museums, healthcare and education facilities, our teams deliver engineered solutions on time, on specification and fully certified.",
-    ],
+    description: ["Dosteen serves developers, contractors and government entities across UAE & Oman, and reaches the wider GCC through authorised distributors and direct project supply.", "Across data centres, museums, healthcare and education facilities, our teams deliver engineered solutions on time, on specification and fully certified."],
     buttonText: "View All Case Studies",
     buttonLink: "/case-studies",
     stats: [
@@ -181,8 +168,7 @@ export const manufacturingData = {
   // user's closer-look folder; Production Process was cropped to the photo (its export included the caption).
   closerLookSection: {
     title: "A Closer Look Inside Dosteen",
-    description:
-      "See the engineering teams, processes and quality checks behind every Dosteen building solution.",
+    description: "See the engineering teams, processes and quality checks behind every Dosteen building solution.",
     buttonText: "View More",
     buttonLink: "/gallery",
     items: [
@@ -222,8 +208,7 @@ export const manufacturingData = {
   // (the design's first button read "Request a BIM Proposal"). Phone-number button links become tel: links.
   ctaSection: {
     title: "Bring Dosteen’s Capabilities to Your Next Project",
-    description:
-      "Our engineering team will review your project requirements, recommend a compliant solution and provide a detailed quotation within 48 hours.",
+    description: "Our engineering team will review your project requirements, recommend a compliant solution and provide a detailed quotation within 48 hours.",
     items: [
       { buttonText: "Request a Quote", buttonLink: "/contact-us#contact-form" },
       { buttonText: "Speak to Our Team", buttonLink: "+97142582321" },
