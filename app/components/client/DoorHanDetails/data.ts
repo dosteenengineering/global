@@ -1,13 +1,19 @@
+const relatedSolutionImages = {
+  "industrial-doors": "/assets/images/doorhan/solutions/industrial-doors.jpg",
+  "automation": "/assets/images/doorhan/industrial-doors/related-solutions/door-automation.jpg",
+  "docking-systems": "/assets/images/doorhan/doorhan-explor-section-img/docking-system.webp",
+  "roller-shutters": "/assets/images/doorhan/doorhan-explor-section-img/roller-shutter.webp",
+  "garage-doors": "/assets/images/doorhan/doorhan-explor-section-img/garage-doors.webp",
+};
+
 export const doorHanDetailsData = {
   "industrial-doors": {
     name: "Industrial Doors",
     seo: {
       metaTitle: "DoorHan Industrial Doors by Dosteen | UAE & Oman",
-      metaDescription:
-        "DoorHan insulated, cold storage and high-speed industrial doors for UAE and Oman warehouses and logistics sites, supplied and maintained by Dosteen.",
+      metaDescription: "DoorHan insulated, cold storage and high-speed industrial doors for UAE and Oman warehouses and logistics sites, supplied and maintained by Dosteen.",
       ogTitle: "DoorHan Industrial Doors by Dosteen | UAE & Oman",
-      ogDescription:
-        "DoorHan sectional, cold storage and high-speed industrial doors for warehouses and logistics facilities in the UAE and Oman, delivered by Dosteen.",
+      ogDescription: "DoorHan sectional, cold storage and high-speed industrial doors for warehouses and logistics facilities in the UAE and Oman, delivered by Dosteen.",
       ogImage: "/assets/images/doorhan/industrial-doors/banner.jpg",
       ogImageAlt: "White DoorHan sectional doors with full-width glazed panels on a cream building",
       twitterImage: "/assets/images/doorhan/industrial-doors/banner.jpg",
@@ -30,8 +36,7 @@ export const doorHanDetailsData = {
     // headingSuffix completes each SEO h3 (e.g. "Insulated Industrial Sectional Doors (ISD01)") without showing on screen.
     systemsSection: {
       title: "Industrial Door Systems for Every Operation",
-      description:
-        "Explore the different door configurations, applications and construction options to identify a system suited to your facility's operating conditions.",
+      description: "Explore the different door configurations, applications and construction options to identify a system suited to your facility's operating conditions.",
       items: [
         {
           _id: "insulated-industrial-sectional-doors",
@@ -76,14 +81,9 @@ export const doorHanDetailsData = {
           image: "/assets/images/placeholder.png",
           imageAlt: "Cold storage sectional doors",
           buttonText: "",
-          idealFor: [
-            "Warehouse complexes with low-temperature chambers",
-            "Food industry facilities",
-            "Premises with refrigeration or freezing units",
-          ],
+          idealFor: ["Warehouse complexes with low-temperature chambers", "Food industry facilities", "Premises with refrigeration or freezing units"],
           model: "Model: ISD ThermalPro",
-          description:
-            "<ul><li>80 mm-thick panels with no cold bridge.</li><li>Thermal-break profiles and perimeter sealing help maintain temperature separation.</li><li>A perimeter heating system helps prevent the door leaf from freezing to the opening.</li><li>Spring-break and cable-break protection systems support safe operation.</li></ul>",
+          description: "<ul><li>80 mm-thick panels with no cold bridge.</li><li>Thermal-break profiles and perimeter sealing help maintain temperature separation.</li><li>A perimeter heating system helps prevent the door leaf from freezing to the opening.</li><li>Spring-break and cable-break protection systems support safe operation.</li></ul>",
         },
         {
           _id: "high-speed-rolling-and-folding-doors",
@@ -91,12 +91,7 @@ export const doorHanDetailsData = {
           image: "/assets/images/placeholder.png",
           imageAlt: "High-speed rolling and folding doors",
           buttonText: "",
-          idealFor: [
-            "Warehouses",
-            "Logistics centres",
-            "Controlled-temperature areas",
-            "Facilities with high hygiene requirements",
-          ],
+          idealFor: ["Warehouses", "Logistics centres", "Controlled-temperature areas", "Facilities with high hygiene requirements"],
           model: "Models: SPEEDROLL SDI, SDO, SDF and SDA series; SPEEDFOLD SDFS and SDFB series",
           description:
             "<ul><li>SPEEDROLL SDI is designed for indoor openings and has a stated opening speed of up to 2.5 m/s.</li><li>High-speed rolling doors support frequent movement between operational areas.</li><li>SPEEDFOLD configurations provide options for openings exposed to wind and other demanding conditions.</li><li>SDFB models are intended for large internal and external openings.</li><li>Operating speeds, dimensions and wind resistance vary by model.</li></ul>",
@@ -109,8 +104,7 @@ export const doorHanDetailsData = {
           buttonText: "",
           idealFor: ["Car parks", "Industrial premises", "Warehouses", "Logistics centres"],
           model: "Model: HSSD",
-          description:
-            "<ul><li>Combines features of flexible roll-up doors and sectional door construction.</li><li>Suitable for selected interior and exterior openings.</li><li>Designed for facilities requiring frequent access.</li><li>Opening speed, insulation performance and maximum dimensions depend on the selected model.</li></ul>",
+          description: "<ul><li>Combines features of flexible roll-up doors and sectional door construction.</li><li>Suitable for selected interior and exterior openings.</li><li>Designed for facilities requiring frequent access.</li><li>Opening speed, insulation performance and maximum dimensions depend on the selected model.</li></ul>",
         },
       ],
     },
@@ -121,29 +115,25 @@ export const doorHanDetailsData = {
           image: "/assets/images/doorhan/industrial-doors/advantages/icons/1.svg",
           imageAlt: "Thermometer icon",
           title: "Thermal Efficiency",
-          description:
-            "Insulated panels, perimeter seals and thermal-break profiles help limit heat transfer through the door. ThermalPro provides an 80 mm panel configuration for facilities with higher insulation requirements.",
+          description: "Insulated panels, perimeter seals and thermal-break profiles help limit heat transfer through the door. ThermalPro provides an 80 mm panel configuration for facilities with higher insulation requirements.",
         },
         {
           image: "/assets/images/doorhan/industrial-doors/advantages/icons/2.svg",
           imageAlt: "Shield with check mark icon",
           title: "Built-In Safety Systems",
-          description:
-            "Selected sectional door models include spring-break protection and cable-break safety catchers to help prevent the door leaf from falling if a component fails.",
+          description: "Selected sectional door models include spring-break protection and cable-break safety catchers to help prevent the door leaf from falling if a component fails.",
         },
         {
           image: "/assets/images/doorhan/industrial-doors/advantages/icons/3.svg",
           imageAlt: "Wind icon",
           title: "High Wind Resistance",
-          description:
-            "Selected industrial sectional door configurations are designed and tested for demanding wind conditions. The applicable resistance class depends on the model and its specifications.",
+          description: "Selected industrial sectional door configurations are designed and tested for demanding wind conditions. The applicable resistance class depends on the model and its specifications.",
         },
         {
           image: "/assets/images/doorhan/industrial-doors/advantages/icons/4.svg",
           imageAlt: "Hands holding an hourglass icon",
           title: "Long Service Life",
-          description:
-            "Torsion spring mechanisms and durable hardware support repeated operation in industrial environments. The cycle rating and hardware specification vary across the supplied models.",
+          description: "Torsion spring mechanisms and durable hardware support repeated operation in industrial environments. The cycle rating and hardware specification vary across the supplied models.",
         },
       ],
     },
@@ -152,28 +142,25 @@ export const doorHanDetailsData = {
       items: [
         {
           title: "Supply and Specification",
-          description:
-            "We match each door to opening dimensions, traffic frequency and insulation requirements before arranging supply.",
+          description: "We match each door to opening dimensions, traffic frequency and insulation requirements before arranging supply.",
         },
         {
           title: "Installation and Integration",
-          description:
-            "We install the selected system, connect automation and safety devices, and test its operation before handover.",
+          description: "We install the selected system, connect automation and safety devices, and test its operation before handover.",
         },
         {
           title: "Maintenance and Technical Support",
-          description:
-            "We schedule door servicing and carry out spring and safety checks to help maintain operational continuity.",
+          description: "We schedule door servicing and carry out spring and safety checks to help maintain operational continuity.",
         },
       ],
     },
     relatedSection: {
       title: "Explore Related DoorHan Solutions",
       systems: [
-        { id: 1, title: "Door Automation", image: "/assets/images/doorhan/industrial-doors/related-solutions/door-automation.jpg", imageAlt: "Grey automated roller shutter partly raised over a building lobby entrance", description: "", slug: "/doorhan-by-dosteen/automation" },
-        { id: 2, title: "Docking Systems", image: "/assets/images/placeholder.png", imageAlt: "Docking systems", description: "", slug: "/doorhan-by-dosteen/docking-systems" },
-        { id: 3, title: "Roller Shutters", image: "/assets/images/placeholder.png", imageAlt: "Roller shutters", description: "", slug: "/doorhan-by-dosteen/roller-shutters" },
-        { id: 4, title: "Garage Doors", image: "/assets/images/placeholder.png", imageAlt: "Garage doors", description: "", slug: "/doorhan-by-dosteen/garage-doors" },
+        { id: 1, title: "Door Automation", image: relatedSolutionImages["automation"], imageAlt: "Grey automated roller shutter partly raised over a building lobby entrance", description: "", slug: "/doorhan-by-dosteen/automation" },
+        { id: 2, title: "Docking Systems", image: relatedSolutionImages["docking-systems"], imageAlt: "Docking systems", description: "", slug: "/doorhan-by-dosteen/docking-systems" },
+        { id: 3, title: "Roller Shutters", image: relatedSolutionImages["roller-shutters"], imageAlt: "Roller shutters", description: "", slug: "/doorhan-by-dosteen/roller-shutters" },
+        { id: 4, title: "Garage Doors", image: relatedSolutionImages["garage-doors"], imageAlt: "Garage doors", description: "", slug: "/doorhan-by-dosteen/garage-doors" },
       ],
     },
     ctaSection: {
@@ -226,11 +213,9 @@ export const doorHanDetailsData = {
     // TODO: OG image per the SEO doc (1200x630, doorhan-automation-uae-oman.jpg) once supplied.
     seo: {
       metaTitle: "DoorHan Door & Gate Automation by Dosteen | UAE & Oman",
-      metaDescription:
-        "DoorHan operators for sliding and swing gates, sectional doors and roller shutters, specified, installed and serviced by Dosteen across the UAE and Oman.",
+      metaDescription: "DoorHan operators for sliding and swing gates, sectional doors and roller shutters, specified, installed and serviced by Dosteen across the UAE and Oman.",
       ogTitle: "DoorHan Automation by Dosteen | UAE & Oman",
-      ogDescription:
-        "DoorHan automation for sliding and swing gates, sectional doors and roller shutters across the UAE and Oman, supplied and serviced by Dosteen.",
+      ogDescription: "DoorHan automation for sliding and swing gates, sectional doors and roller shutters across the UAE and Oman, supplied and serviced by Dosteen.",
       ogImage: "/assets/images/placeholder.png",
       ogImageAlt: "DoorHan automation by Dosteen",
       twitterImage: "/assets/images/placeholder.png",
@@ -240,7 +225,7 @@ export const doorHanDetailsData = {
       title: "DoorHan Automation for Doors and Gates by Dosteen",
       buttonText: "Request a Quote",
       buttonLink: "/contact-us#contact-form",
-      image: "/assets/images/placeholder.png",
+      image: "/assets/images/doorhan/automation-banner.png",
       imageAlt: "DoorHan automation by Dosteen",
     },
     aboutSection: {
@@ -252,8 +237,7 @@ export const doorHanDetailsData = {
     },
     systemsSection: {
       title: "Automation Systems Engineered for Every Application",
-      description:
-        "Each door and gate requires an operator suited to its construction, dimensions and operating frequency. Explore the available automation categories and their applications to identify the appropriate system for your property or facility.",
+      description: "Each door and gate requires an operator suited to its construction, dimensions and operating frequency. Explore the available automation categories and their applications to identify the appropriate system for your property or facility.",
       items: [
         {
           _id: "domestic-sectional-door-operators",
@@ -263,8 +247,7 @@ export const doorHanDetailsData = {
           imageAlt: "Domestic sectional door operator",
           buttonText: "",
           idealFor: ["Villas", "Residential garages", "Small commercial premises"],
-          description:
-            '<ul><li>Operators designed for the movement of sectional <a href="/solutions/garage-doors" class="underline">garage doors</a>.</li><li>Compatibility with selected DoorHan residential sectional door systems.</li><li>Model options and permissible door dimensions to be confirmed against manufacturer data.</li></ul>',
+          description: '<ul><li>Operators designed for the movement of sectional <a href="/solutions/garage-doors" class="underline">garage doors</a>.</li><li>Compatibility with selected DoorHan residential sectional door systems.</li><li>Model options and permissible door dimensions to be confirmed against manufacturer data.</li></ul>',
         },
         {
           _id: "industrial-sectional-door-operators",
@@ -274,8 +257,7 @@ export const doorHanDetailsData = {
           imageAlt: "Industrial sectional door operator",
           buttonText: "",
           idealFor: ["Warehouses", "Logistics centres", "Manufacturing facilities"],
-          description:
-            "<ul><li>Drive systems for industrial sectional doors, including selected ISD models.</li><li>Control units for operating the door and connecting relevant safety devices.</li><li>Operator selection based on door dimensions and operating requirements.</li></ul>",
+          description: "<ul><li>Drive systems for industrial sectional doors, including selected ISD models.</li><li>Control units for operating the door and connecting relevant safety devices.</li><li>Operator selection based on door dimensions and operating requirements.</li></ul>",
         },
         {
           _id: "swing-gate-operators",
@@ -285,8 +267,7 @@ export const doorHanDetailsData = {
           imageAlt: "Swing gate operator",
           buttonText: "",
           idealFor: ["Residential driveways", "Compound entrances", "Gated communities"],
-          description:
-            "<ul><li>Automation options for single-leaf and double-leaf swing gates.</li><li>Dedicated control units for operating the gate and connecting accessories.</li><li>Operator selection based on gate dimensions and weight.</li></ul>",
+          description: "<ul><li>Automation options for single-leaf and double-leaf swing gates.</li><li>Dedicated control units for operating the gate and connecting accessories.</li><li>Operator selection based on gate dimensions and weight.</li></ul>",
         },
         {
           _id: "sliding-gate-operators",
@@ -296,8 +277,7 @@ export const doorHanDetailsData = {
           imageAlt: "Sliding gate operator",
           buttonText: "",
           idealFor: ["Villa driveways", "Commercial perimeters", "Industrial site entrances"],
-          description:
-            "<ul><li>Motorised operation for sliding entrance gates.</li><li>Drive selection according to gate weight and expected frequency of use.</li><li>Different operator models for varying gate requirements.</li></ul>",
+          description: "<ul><li>Motorised operation for sliding entrance gates.</li><li>Drive selection according to gate weight and expected frequency of use.</li><li>Different operator models for varying gate requirements.</li></ul>",
         },
         {
           _id: "roller-shutter-automation",
@@ -307,8 +287,7 @@ export const doorHanDetailsData = {
           imageAlt: "Roller shutter automation",
           buttonText: "",
           idealFor: ["Shopfronts", "Garages", "Warehouses", "Window shutters"],
-          description:
-            '<ul><li>Drive systems for compatible <a href="/solutions/roller-shutters" class="underline">roller shutters</a> and roller doors.</li><li>Control units for managing powered shutter operation.</li><li>Available models and operating capacities to be confirmed against manufacturer specifications.</li></ul>',
+          description: '<ul><li>Drive systems for compatible <a href="/solutions/roller-shutters" class="underline">roller shutters</a> and roller doors.</li><li>Control units for managing powered shutter operation.</li><li>Available models and operating capacities to be confirmed against manufacturer specifications.</li></ul>',
         },
       ],
     },
@@ -325,22 +304,19 @@ export const doorHanDetailsData = {
           image: "/assets/images/placeholder.png",
           imageAlt: "",
           title: "Matched to Every Application",
-          description:
-            "Different operator categories for residential and industrial use, selected according to door or gate requirements.",
+          description: "Different operator categories for residential and industrial use, selected according to door or gate requirements.",
         },
         {
           image: "/assets/images/placeholder.png",
           imageAlt: "",
           title: "Built-In Operational Safety",
-          description:
-            "Control systems with provisions for connecting relevant safety accessories, including photocells and signal lamps.",
+          description: "Control systems with provisions for connecting relevant safety accessories, including photocells and signal lamps.",
         },
         {
           image: "/assets/images/placeholder.png",
           imageAlt: "",
           title: "Convenient Remote Control",
-          description:
-            "Remote controls and receivers for operating compatible automated systems, with access control integration options where supported.",
+          description: "Remote controls and receivers for operating compatible automated systems, with access control integration options where supported.",
         },
       ],
     },
@@ -349,13 +325,11 @@ export const doorHanDetailsData = {
       items: [
         {
           title: "Supply and Specification",
-          description:
-            "DoorHan drives and control units selected according to opening dimensions, gate or door weight and operating frequency.",
+          description: "DoorHan drives and control units selected according to opening dimensions, gate or door weight and operating frequency.",
         },
         {
           title: "Installation and Integration",
-          description:
-            "Installation, control setup, safety accessory connections and operational testing for the selected system.",
+          description: "Installation, control setup, safety accessory connections and operational testing for the selected system.",
         },
         {
           title: "Maintenance and Technical Support",
@@ -366,10 +340,10 @@ export const doorHanDetailsData = {
     relatedSection: {
       title: "Explore Related DoorHan Solutions",
       systems: [
-        { id: 1, title: "Industrial Doors", image: "/assets/images/placeholder.png", imageAlt: "Industrial doors", description: "", slug: "/doorhan-by-dosteen/industrial-doors" },
-        { id: 2, title: "Garage Doors", image: "/assets/images/placeholder.png", imageAlt: "Garage doors", description: "", slug: "/doorhan-by-dosteen/garage-doors" },
-        { id: 3, title: "Roller Shutters", image: "/assets/images/placeholder.png", imageAlt: "Roller shutters", description: "", slug: "/doorhan-by-dosteen/roller-shutters" },
-        { id: 4, title: "Docking Systems", image: "/assets/images/placeholder.png", imageAlt: "Docking systems", description: "", slug: "/doorhan-by-dosteen/docking-systems" },
+        { id: 1, title: "Industrial Doors", image: relatedSolutionImages["industrial-doors"], imageAlt: "Industrial doors", description: "", slug: "/doorhan-by-dosteen/industrial-doors" },
+        { id: 2, title: "Garage Doors", image: relatedSolutionImages["garage-doors"], imageAlt: "Garage doors", description: "", slug: "/doorhan-by-dosteen/garage-doors" },
+        { id: 3, title: "Roller Shutters", image: relatedSolutionImages["roller-shutters"], imageAlt: "Roller shutters", description: "", slug: "/doorhan-by-dosteen/roller-shutters" },
+        { id: 4, title: "Docking Systems", image: relatedSolutionImages["docking-systems"], imageAlt: "Docking systems", description: "", slug: "/doorhan-by-dosteen/docking-systems" },
       ],
     },
     ctaSection: {
@@ -422,11 +396,9 @@ export const doorHanDetailsData = {
     // TODO: OG image once supplied (none specified in the SEO doc).
     seo: {
       metaTitle: "DoorHan Roller Shutters by Dosteen | UAE & Oman",
-      metaDescription:
-        "DoorHan industrial rolling gates, street, showcase and window roller shutters for UAE and Oman projects, supplied, installed and maintained by Dosteen.",
+      metaDescription: "DoorHan industrial rolling gates, street, showcase and window roller shutters for UAE and Oman projects, supplied, installed and maintained by Dosteen.",
       ogTitle: "DoorHan Roller Shutters by Dosteen | Security & Insulation",
-      ogDescription:
-        "DoorHan roller shutters for warehouses, shopfronts, garages and villas across the UAE and Oman, delivered by Dosteen.",
+      ogDescription: "DoorHan roller shutters for warehouses, shopfronts, garages and villas across the UAE and Oman, delivered by Dosteen.",
       ogImage: "/assets/images/placeholder.png",
       ogImageAlt: "DoorHan roller shutters by Dosteen",
       twitterImage: "/assets/images/placeholder.png",
@@ -436,7 +408,7 @@ export const doorHanDetailsData = {
       title: "Built to Protect: DoorHan Roller Shutters by Dosteen",
       buttonText: "Request a Quote",
       buttonLink: "/contact-us#contact-form",
-      image: "/assets/images/placeholder.png",
+      image: "/assets/images/doorhan/roller-shutter-bnr.webp",
       imageAlt: "DoorHan roller shutters by Dosteen",
     },
     aboutSection: {
@@ -448,8 +420,7 @@ export const doorHanDetailsData = {
     },
     systemsSection: {
       title: "Roller Shutter Systems Engineered for Every Application",
-      description:
-        "Compare the available shutter types, profile options and operating methods to find a system suited to your opening and its intended use.",
+      description: "Compare the available shutter types, profile options and operating methods to find a system suited to your opening and its intended use.",
       items: [
         {
           _id: "industrial-rolling-gates",
@@ -459,8 +430,7 @@ export const doorHanDetailsData = {
           imageAlt: "Industrial rolling gate",
           buttonText: "",
           idealFor: ["Warehouses", "Industrial facilities", "Garages", "Malls"],
-          description:
-            "<ul><li>Cold-rolled galvanised steel profiles.</li><li>Profile thickness: 0.8 mm for internal-drive models and 0.9 mm for shaft-drive models.</li><li>Burglary resistance classes P4–P5.</li><li>Internal-drive models cover openings up to 20 m².</li><li>Shaft-drive models cover openings up to 50 m² and 11.8 m wide.</li></ul>",
+          description: "<ul><li>Cold-rolled galvanised steel profiles.</li><li>Profile thickness: 0.8 mm for internal-drive models and 0.9 mm for shaft-drive models.</li><li>Burglary resistance classes P4–P5.</li><li>Internal-drive models cover openings up to 20 m².</li><li>Shaft-drive models cover openings up to 50 m² and 11.8 m wide.</li></ul>",
         },
         {
           _id: "street-and-garage-shutters",
@@ -469,8 +439,7 @@ export const doorHanDetailsData = {
           imageAlt: "Street and garage roller shutter",
           buttonText: "",
           idealFor: ["Garages", "Trade pavilions", "Warehouses", "Residential and commercial entrances"],
-          description:
-            "<ul><li>RHE84M profile for openings where thermal insulation is not required.</li><li>Reinforcement configurations may be available for selected profiles, subject to technical confirmation.</li></ul>",
+          description: "<ul><li>RHE84M profile for openings where thermal insulation is not required.</li><li>Reinforcement configurations may be available for selected profiles, subject to technical confirmation.</li></ul>",
         },
         {
           _id: "insulated-and-perforated-showcase-shutters",
@@ -479,8 +448,7 @@ export const doorHanDetailsData = {
           imageAlt: "Insulated and perforated showcase shutter",
           buttonText: "",
           idealFor: ["Mall shopfronts", "Large window façades"],
-          description:
-            "<ul><li>RH58N profile provides thermal and acoustic insulation.</li><li>RH58PN perforated profile allows shop displays to remain visible when the shutter is closed.</li></ul>",
+          description: "<ul><li>RH58N profile provides thermal and acoustic insulation.</li><li>RH58PN perforated profile allows shop displays to remain visible when the shutter is closed.</li></ul>",
         },
         {
           _id: "security-showcase-and-counter-shutters",
@@ -489,8 +457,7 @@ export const doorHanDetailsData = {
           imageAlt: "Security showcase and counter shutter",
           buttonText: "",
           idealFor: ["Jewellery stores", "Antique stores", "Protected shopfronts"],
-          description:
-            "<ul><li>Extruded aluminium profile options include RHE56M and RHE58M.</li><li>RHS52 steel profile offers burglary resistance class P4 and has a thickness of 0.7 mm.</li><li>RHS52 can be operated by crank, spring-inertia mechanism, belt or cord, with an optional automatic drive.</li></ul>",
+          description: "<ul><li>Extruded aluminium profile options include RHE56M and RHE58M.</li><li>RHS52 steel profile offers burglary resistance class P4 and has a thickness of 0.7 mm.</li><li>RHS52 can be operated by crank, spring-inertia mechanism, belt or cord, with an optional automatic drive.</li></ul>",
         },
         {
           _id: "window-shutters",
@@ -499,8 +466,7 @@ export const doorHanDetailsData = {
           imageAlt: "Window roller shutter",
           buttonText: "",
           idealFor: ["Villas", "Small commercial windows"],
-          description:
-            "<ul><li>RH41N and RH45N profiles are designed for energy-saving applications in low-wind locations.</li><li>RH45PN allows partial light entry when slightly open.</li><li>RHE45M provides a burglary-resistant profile option.</li></ul>",
+          description: "<ul><li>RH41N and RH45N profiles are designed for energy-saving applications in low-wind locations.</li><li>RH45PN allows partial light entry when slightly open.</li><li>RHE45M provides a burglary-resistant profile option.</li></ul>",
         },
       ],
     },
@@ -511,29 +477,25 @@ export const doorHanDetailsData = {
           image: "/assets/images/placeholder.png",
           imageAlt: "",
           title: "High Burglary Resistance",
-          description:
-            "Selected shutter profiles offer specified burglary resistance classes, supporting security requirements for industrial openings and high-value retail premises.",
+          description: "Selected shutter profiles offer specified burglary resistance classes, supporting security requirements for industrial openings and high-value retail premises.",
         },
         {
           image: "/assets/images/placeholder.png",
           imageAlt: "",
           title: "Thermal and Acoustic Insulation",
-          description:
-            "Insulated profile options help address heat transfer and external noise where these considerations are important to the building.",
+          description: "Insulated profile options help address heat transfer and external noise where these considerations are important to the building.",
         },
         {
           image: "/assets/images/placeholder.png",
           imageAlt: "",
           title: "Large-Span Capability",
-          description:
-            "Selected industrial rolling gate configurations can accommodate openings up to 50 m² and 11.8 metres wide, subject to system selection.",
+          description: "Selected industrial rolling gate configurations can accommodate openings up to 50 m² and 11.8 metres wide, subject to system selection.",
         },
         {
           image: "/assets/images/placeholder.png",
           imageAlt: "",
           title: "Flexible Operation",
-          description:
-            "Choose from manual operating methods or electric drives, depending on the shutter type, opening dimensions and frequency of use.",
+          description: "Choose from manual operating methods or electric drives, depending on the shutter type, opening dimensions and frequency of use.",
         },
       ],
     },
@@ -542,28 +504,25 @@ export const doorHanDetailsData = {
       items: [
         {
           title: "Product Supply and Specification",
-          description:
-            "We match DoorHan shutter configurations to opening dimensions, security requirements and intended operating conditions.",
+          description: "We match DoorHan shutter configurations to opening dimensions, security requirements and intended operating conditions.",
         },
         {
           title: "Installation and Integration",
-          description:
-            "Our team installs the selected system, completes operational checks and manages handover following commissioning.",
+          description: "Our team installs the selected system, completes operational checks and manages handover following commissioning.",
         },
         {
           title: "Maintenance and Technical Support",
-          description:
-            "We carry out preventive maintenance and technical checks to help identify wear and keep shutter systems operating as intended.",
+          description: "We carry out preventive maintenance and technical checks to help identify wear and keep shutter systems operating as intended.",
         },
       ],
     },
     relatedSection: {
       title: "Explore Related DoorHan Solutions",
       systems: [
-        { id: 1, title: "Door Automation", image: "/assets/images/placeholder.png", imageAlt: "Door automation", description: "", slug: "/doorhan-by-dosteen/automation" },
-        { id: 2, title: "Industrial Doors", image: "/assets/images/placeholder.png", imageAlt: "Industrial doors", description: "", slug: "/doorhan-by-dosteen/industrial-doors" },
-        { id: 3, title: "Garage Doors", image: "/assets/images/placeholder.png", imageAlt: "Garage doors", description: "", slug: "/doorhan-by-dosteen/garage-doors" },
-        { id: 4, title: "Docking Systems", image: "/assets/images/placeholder.png", imageAlt: "Docking systems", description: "", slug: "/doorhan-by-dosteen/docking-systems" },
+        { id: 1, title: "Door Automation", image: relatedSolutionImages["automation"], imageAlt: "Door automation", description: "", slug: "/doorhan-by-dosteen/automation" },
+        { id: 2, title: "Industrial Doors", image: relatedSolutionImages["industrial-doors"], imageAlt: "Industrial doors", description: "", slug: "/doorhan-by-dosteen/industrial-doors" },
+        { id: 3, title: "Garage Doors", image: relatedSolutionImages["garage-doors"], imageAlt: "Garage doors", description: "", slug: "/doorhan-by-dosteen/garage-doors" },
+        { id: 4, title: "Docking Systems", image: relatedSolutionImages["docking-systems"], imageAlt: "Docking systems", description: "", slug: "/doorhan-by-dosteen/docking-systems" },
       ],
     },
     ctaSection: {
@@ -599,8 +558,7 @@ export const doorHanDetailsData = {
         {
           id: "roller-shutters-faq-4",
           question: "How large an opening can a DoorHan roller shutter cover?",
-          answer:
-            "The stated limits are up to 20 m² for internal-drive industrial gates and up to 50 m², with a maximum width of 11.8 metres, for shaft-drive models. Actual suitability depends on the selected system and profile. Dosteen can review your opening dimensions during a site survey and confirm the appropriate configuration.",
+          answer: "The stated limits are up to 20 m² for internal-drive industrial gates and up to 50 m², with a maximum width of 11.8 metres, for shaft-drive models. Actual suitability depends on the selected system and profile. Dosteen can review your opening dimensions during a site survey and confirm the appropriate configuration.",
         },
         {
           id: "roller-shutters-faq-5",
@@ -616,11 +574,9 @@ export const doorHanDetailsData = {
     // TODO: OG image once supplied (none specified in the SEO doc).
     seo: {
       metaTitle: "DoorHan Docking Systems by Dosteen | UAE & Oman",
-      metaDescription:
-        "DoorHan dock levellers, dock shelters, dock houses and mobile ramps for UAE and Oman loading bays, supplied, installed and maintained by Dosteen.",
+      metaDescription: "DoorHan dock levellers, dock shelters, dock houses and mobile ramps for UAE and Oman loading bays, supplied, installed and maintained by Dosteen.",
       ogTitle: "DoorHan Docking Systems by Dosteen | Loading Bay Equipment",
-      ogDescription:
-        "DoorHan loading bay equipment for warehouses, cold storage and distribution centres across the UAE and Oman, delivered by Dosteen.",
+      ogDescription: "DoorHan loading bay equipment for warehouses, cold storage and distribution centres across the UAE and Oman, delivered by Dosteen.",
       ogImage: "/assets/images/placeholder.png",
       ogImageAlt: "DoorHan docking systems by Dosteen",
       twitterImage: "/assets/images/placeholder.png",
@@ -630,7 +586,7 @@ export const doorHanDetailsData = {
       title: "Built to Perform: DoorHan Docking Systems by Dosteen",
       buttonText: "Request a Quote",
       buttonLink: "/contact-us#contact-form",
-      image: "/assets/images/placeholder.png",
+      image: "/assets/images/doorhan/docking-systems.webp",
       imageAlt: "DoorHan docking systems by Dosteen",
     },
     aboutSection: {
@@ -642,8 +598,7 @@ export const doorHanDetailsData = {
     },
     systemsSection: {
       title: "Docking Systems Engineered for Every Loading Bay",
-      description:
-        "Explore the equipment options and their functions to identify a loading bay configuration suited to your facility, vehicles and daily operations.",
+      description: "Explore the equipment options and their functions to identify a loading bay configuration suited to your facility, vehicles and daily operations.",
       items: [
         {
           _id: "dock-levellers",
@@ -698,29 +653,25 @@ export const doorHanDetailsData = {
           image: "/assets/images/placeholder.png",
           imageAlt: "",
           title: "Safer Loading Operations",
-          description:
-            "Docking equipment helps create a more controlled connection between the loading bay and vehicle, supporting the movement of goods during loading and unloading.",
+          description: "Docking equipment helps create a more controlled connection between the loading bay and vehicle, supporting the movement of goods during loading and unloading.",
         },
         {
           image: "/assets/images/placeholder.png",
           imageAlt: "",
           title: "Energy and Climate Control",
-          description:
-            "Dock shelters help enclose the space around docked vehicles, limiting exposure to outside conditions and supporting temperature-controlled operations.",
+          description: "Dock shelters help enclose the space around docked vehicles, limiting exposure to outside conditions and supporting temperature-controlled operations.",
         },
         {
           image: "/assets/images/placeholder.png",
           imageAlt: "",
           title: "Faster Vehicle Turnaround",
-          description:
-            "Equipment suited to the facility and its vehicle movements helps streamline the transfer of goods between trucks and warehouse spaces.",
+          description: "Equipment suited to the facility and its vehicle movements helps streamline the transfer of goods between trucks and warehouse spaces.",
         },
         {
           image: "/assets/images/placeholder.png",
           imageAlt: "",
           title: "Flexible Bay Configuration",
-          description:
-            "Different equipment types allow loading areas to be configured around building layouts, available space and operational requirements.",
+          description: "Different equipment types allow loading areas to be configured around building layouts, available space and operational requirements.",
         },
       ],
     },
@@ -729,28 +680,25 @@ export const doorHanDetailsData = {
       items: [
         {
           title: "Equipment Supply and Specification",
-          description:
-            "We select DoorHan docking equipment according to vehicle types, dock height and facility traffic requirements.",
+          description: "We select DoorHan docking equipment according to vehicle types, dock height and facility traffic requirements.",
         },
         {
           title: "Installation and Commissioning",
-          description:
-            "We coordinate equipment installation, system alignment and operational checks before completing the project handover.",
+          description: "We coordinate equipment installation, system alignment and operational checks before completing the project handover.",
         },
         {
           title: "Maintenance and Technical Support",
-          description:
-            "We provide preventive maintenance and technical assistance to help maintain equipment condition and operational continuity.",
+          description: "We provide preventive maintenance and technical assistance to help maintain equipment condition and operational continuity.",
         },
       ],
     },
     relatedSection: {
       title: "Explore Related DoorHan Solutions",
       systems: [
-        { id: 1, title: "Industrial Doors", image: "/assets/images/placeholder.png", imageAlt: "Industrial doors", description: "", slug: "/doorhan-by-dosteen/industrial-doors" },
-        { id: 2, title: "Door Automation", image: "/assets/images/placeholder.png", imageAlt: "Door automation", description: "", slug: "/doorhan-by-dosteen/automation" },
-        { id: 3, title: "Roller Shutters", image: "/assets/images/placeholder.png", imageAlt: "Roller shutters", description: "", slug: "/doorhan-by-dosteen/roller-shutters" },
-        { id: 4, title: "Garage Doors", image: "/assets/images/placeholder.png", imageAlt: "Garage doors", description: "", slug: "/doorhan-by-dosteen/garage-doors" },
+        { id: 1, title: "Industrial Doors", image: relatedSolutionImages["industrial-doors"], imageAlt: "Industrial doors", description: "", slug: "/doorhan-by-dosteen/industrial-doors" },
+        { id: 2, title: "Door Automation", image: relatedSolutionImages["automation"], imageAlt: "Door automation", description: "", slug: "/doorhan-by-dosteen/automation" },
+        { id: 3, title: "Roller Shutters", image: relatedSolutionImages["roller-shutters"], imageAlt: "Roller shutters", description: "", slug: "/doorhan-by-dosteen/roller-shutters" },
+        { id: 4, title: "Garage Doors", image: relatedSolutionImages["garage-doors"], imageAlt: "Garage doors", description: "", slug: "/doorhan-by-dosteen/garage-doors" },
       ],
     },
     ctaSection: {
@@ -803,11 +751,9 @@ export const doorHanDetailsData = {
     // TODO: OG image once supplied (none specified in the SEO doc).
     seo: {
       metaTitle: "DoorHan Garage Doors by Dosteen | UAE & Oman",
-      metaDescription:
-        "DoorHan insulated and single-layer sectional garage doors for villas in the UAE and Oman, supplied, installed and maintained by Dosteen.",
+      metaDescription: "DoorHan insulated and single-layer sectional garage doors for villas in the UAE and Oman, supplied, installed and maintained by Dosteen.",
       ogTitle: "DoorHan Garage Doors by Dosteen | Made for Villa Living",
-      ogDescription:
-        "DoorHan sectional garage doors with ceiling opener options for villas and residential communities across the UAE and Oman, delivered by Dosteen.",
+      ogDescription: "DoorHan sectional garage doors with ceiling opener options for villas and residential communities across the UAE and Oman, delivered by Dosteen.",
       ogImage: "/assets/images/placeholder.png",
       ogImageAlt: "DoorHan garage doors by Dosteen",
       twitterImage: "/assets/images/placeholder.png",
@@ -817,7 +763,7 @@ export const doorHanDetailsData = {
       title: "DoorHan Garage Doors by Dosteen, Made for Villa Living",
       buttonText: "Request a Quote",
       buttonLink: "/contact-us#contact-form",
-      image: "/assets/images/placeholder.png",
+      image: "/assets/images/doorhan/garage-doors.png",
       imageAlt: "DoorHan garage doors by Dosteen",
     },
     aboutSection: {
@@ -829,8 +775,7 @@ export const doorHanDetailsData = {
     },
     systemsSection: {
       title: "DoorHan Sectional Garage Doors for Every Villa",
-      description:
-        "Compare the construction, insulation and operating features of both models to choose a garage door that suits your home and its requirements.",
+      description: "Compare the construction, insulation and operating features of both models to choose a garage door that suits your home and its requirements.",
       items: [
         {
           _id: "rsd02-insulated-sectional-garage-door",
@@ -839,9 +784,7 @@ export const doorHanDetailsData = {
           image: "/assets/images/placeholder.png",
           imageAlt: "DoorHan RSD02 insulated sectional garage door",
           buttonText: "",
-          idealFor: [
-            "Villas and residential garages where thermal insulation and comfortable daily operation are priorities, with manual or automated operation",
-          ],
+          idealFor: ["Villas and residential garages where thermal insulation and comfortable daily operation are priorities, with manual or automated operation"],
           description:
             "<ul><li>40 mm polyurethane sandwich panels with a thermal break.</li><li>EPDM seals along the top, bottom and side tracks.</li><li>Torsion spring mechanism rated for over 25,000 operating cycles.</li><li>Pinch-resistant panel joints designed in line with EN 12604.</li><li>Compatible with DoorHan SE-800PRO and Sectional-1200 ceiling openers.</li></ul>",
         },
@@ -853,8 +796,7 @@ export const doorHanDetailsData = {
           imageAlt: "DoorHan RSD02-SLP single-layer panel garage door",
           buttonText: "",
           idealFor: ["Detached garages", "Storage areas", "Openings where thermal insulation is not required"],
-          description:
-            "<ul><li>Single-layer panels for a simpler door construction.</li><li>Torsion spring mechanism for balanced operation.</li><li>Pinch-resistant panel geometry, subject to model confirmation.</li><li>Automation options with DoorHan ceiling openers, subject to compatibility confirmation.</li></ul>",
+          description: "<ul><li>Single-layer panels for a simpler door construction.</li><li>Torsion spring mechanism for balanced operation.</li><li>Pinch-resistant panel geometry, subject to model confirmation.</li><li>Automation options with DoorHan ceiling openers, subject to compatibility confirmation.</li></ul>",
         },
         {
           _id: "common-to-both-models",
@@ -863,8 +805,7 @@ export const doorHanDetailsData = {
           image: "/assets/images/placeholder.png",
           imageAlt: "DoorHan garage door colours and finishes",
           buttonText: "",
-          description:
-            "<ul><li>Manufactured to suit the dimensions of the garage opening.</li><li>Available in a range of RAL colours and surface finishes, subject to selection.</li><li>Manual or automated operation options, depending on model compatibility.</li></ul>",
+          description: "<ul><li>Manufactured to suit the dimensions of the garage opening.</li><li>Available in a range of RAL colours and surface finishes, subject to selection.</li><li>Manual or automated operation options, depending on model compatibility.</li></ul>",
         },
       ],
     },
@@ -875,29 +816,25 @@ export const doorHanDetailsData = {
           image: "/assets/images/placeholder.png",
           imageAlt: "",
           title: "Thermal Comfort",
-          description:
-            "The RSD02 combines 40 mm insulated polyurethane panels with EPDM seals to help limit heat transfer and reduce the entry of dust and outside air.",
+          description: "The RSD02 combines 40 mm insulated polyurethane panels with EPDM seals to help limit heat transfer and reduce the entry of dust and outside air.",
         },
         {
           image: "/assets/images/placeholder.png",
           imageAlt: "",
           title: "Built-In Safety",
-          description:
-            "Pinch-resistant panel joints help reduce the risk of finger entrapment. Door safety features and applicable standards depend on the selected model.",
+          description: "Pinch-resistant panel joints help reduce the risk of finger entrapment. Door safety features and applicable standards depend on the selected model.",
         },
         {
           image: "/assets/images/placeholder.png",
           imageAlt: "",
           title: "Coastal-Ready Finish",
-          description:
-            "Multi-stage anti-corrosion treatment and polyester powder coating help protect door components in coastal and high-humidity environments.",
+          description: "Multi-stage anti-corrosion treatment and polyester powder coating help protect door components in coastal and high-humidity environments.",
         },
         {
           image: "/assets/images/placeholder.png",
           imageAlt: "",
           title: "Smart Automation",
-          description:
-            "Compatible DoorHan ceiling openers provide automated operation, with encrypted rolling-code technology and smartphone control where supported by the selected configuration.",
+          description: "Compatible DoorHan ceiling openers provide automated operation, with encrypted rolling-code technology and smartphone control where supported by the selected configuration.",
         },
       ],
     },
@@ -906,28 +843,25 @@ export const doorHanDetailsData = {
       items: [
         {
           title: "Supply and Specification",
-          description:
-            "We match each garage door to the opening dimensions, available headroom, preferred colour and finish.",
+          description: "We match each garage door to the opening dimensions, available headroom, preferred colour and finish.",
         },
         {
           title: "Installation and Automation",
-          description:
-            "We install the selected door, configure its opener and complete operational checks before showing you how to use it.",
+          description: "We install the selected door, configure its opener and complete operational checks before showing you how to use it.",
         },
         {
           title: "Maintenance and Technical Support",
-          description:
-            "We carry out scheduled servicing and inspect springs, seals and safety components to help maintain reliable operation.",
+          description: "We carry out scheduled servicing and inspect springs, seals and safety components to help maintain reliable operation.",
         },
       ],
     },
     relatedSection: {
       title: "Explore Related DoorHan Solutions",
       systems: [
-        { id: 1, title: "Door Automation", image: "/assets/images/placeholder.png", imageAlt: "Door automation", description: "", slug: "/doorhan-by-dosteen/automation" },
-        { id: 2, title: "Roller Shutters", image: "/assets/images/placeholder.png", imageAlt: "Roller shutters", description: "", slug: "/doorhan-by-dosteen/roller-shutters" },
-        { id: 3, title: "Industrial Doors", image: "/assets/images/placeholder.png", imageAlt: "Industrial doors", description: "", slug: "/doorhan-by-dosteen/industrial-doors" },
-        { id: 4, title: "Docking Systems", image: "/assets/images/placeholder.png", imageAlt: "Docking systems", description: "", slug: "/doorhan-by-dosteen/docking-systems" },
+        { id: 1, title: "Door Automation", image: relatedSolutionImages["automation"], imageAlt: "Door automation", description: "", slug: "/doorhan-by-dosteen/automation" },
+        { id: 2, title: "Roller Shutters", image: relatedSolutionImages["roller-shutters"], imageAlt: "Roller shutters", description: "", slug: "/doorhan-by-dosteen/roller-shutters" },
+        { id: 3, title: "Industrial Doors", image: relatedSolutionImages["industrial-doors"], imageAlt: "Industrial doors", description: "", slug: "/doorhan-by-dosteen/industrial-doors" },
+        { id: 4, title: "Docking Systems", image: relatedSolutionImages["docking-systems"], imageAlt: "Docking systems", description: "", slug: "/doorhan-by-dosteen/docking-systems" },
       ],
     },
     ctaSection: {

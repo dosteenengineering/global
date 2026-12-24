@@ -46,7 +46,10 @@ export default function LocationsSection({ data }: { data: ContactData['secondSe
       <ContainerAnchor ref={containerRef} />
       <div className="flex flex-col lg:flex-row lg:min-h-screen">
         {/* Left — hero image */}
-        <div ref={ref} className="relative shrink-0 h-[199px] min-h-max md:h-[450px] lg:h-auto w-full lg:w-[35.94%] overflow-hidden" >
+        <div
+          ref={ref}
+          className="relative h-[199px] w-full shrink-0 overflow-hidden md:h-[450px] lg:sticky lg:top-0 lg:h-screen lg:w-[35.94%] lg:self-start"
+        >
           <Image src={image} alt={imageAlt?.trim() || "Locations"} fill className="object-cover h-full scale-[1.35] md:scale-[1.05] lg:scale-110 xl:scale-120" priority
             style={{ transform: ` translateY(${parallaxY}vh) scale(1.1)`, }} />
         </div>
@@ -84,9 +87,9 @@ export default function LocationsSection({ data }: { data: ContactData['secondSe
           </div>
 
           {/* ── Desktop: Original Design (all cards with country heading) ── */}
-          <div className="relative hidden md:inline-grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-[auto_auto] xl:gap-y-100 gap-x-5 xl:gap-x-120 3xl:gap-x-[131px] w-full">
+          <div className="relative hidden md:inline-grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-[auto_auto] lg:gap-y-10 xl:gap-y-100 gap-x-5 xl:gap-x-120 3xl:gap-x-[131px] w-full">
             {locations.map((loc, idx) => (
-              <Reveal key={idx} variants={moveUpV2} delayRange={idx * 0.2}>
+              <Reveal key={idx} variants={moveUpV2} delayRange={(idx % 2) * 0.2}>
                 <LocationCard {...loc} showCountry={true} />
               </Reveal>
             ))}
