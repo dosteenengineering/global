@@ -754,7 +754,11 @@ input:-webkit-autofill:active {
 }
 
 .blog-content-wrapper ul {
-    @apply text-description text-paragraph list-disc pl-[1em] py-30 ml-[10px];
+    @apply text-description text-paragraph list-disc pl-[1em] py-[1em] ml-[10px];
+}
+.blog-content-wrapper h2+ul,
+.blog-content-wrapper h3+ul {
+    @apply pt-0;
 }
 
 .blog-content-wrapper ol {
