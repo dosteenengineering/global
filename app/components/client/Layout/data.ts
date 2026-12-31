@@ -77,10 +77,9 @@ export const footerData = {
   ],
   solutionTypes: ["Garage Solutions", "Architectural Shades", "Shutters", "Flood Barriers", "Docking Solutions", "Entrance Systems", "Fire Protection", "Gate Systems", "AMC", "Other"],
   certifications: [
-    { src: "/assets/icons/footer/iso/f1.svg", alt: "TÜV NORD ISO 9001" },
-    { src: "/assets/icons/footer/iso/f2.svg", alt: "TÜV NORD ISO 14001" },
-    { src: "/assets/icons/footer/iso/f3.svg", alt: "TÜV NORD ISO 45001" },
-    { src: "/assets/icons/footer/iso/f4.svg", alt: "Intertek 318" },
+    { name: "ISO 9001", description: "Quality Management" },
+    { name: "ISO 14001", description: "Environmental Management" },
+    { name: "ISO 45001", description: "Health & Safety" },
   ],
   bottomLinks: [
     { label: "Privacy Policy", href: "/privacy-policy" },

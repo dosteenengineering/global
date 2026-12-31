@@ -56,9 +56,9 @@ const STEPS: { id: StepId; summary: string; title: string; options: Option[] }[]
     summary: "Exposure",
     title: "What is the flood exposure?",
     options: [
-      { value: "low", label: "Under 30 cm", hint: "Urban flash flood, street runoff" },
-      { value: "mid", label: "30-60 cm", hint: "Wadi or drainage overflow" },
-      { value: "high", label: "60 cm - 1 m+", hint: "Wadi, coastal surge" },
+      { value: "low", label: "Below 1m", hint: "Urban flash flood, street runoff" },
+      { value: "mid", label: "1m - 3m", hint: "Wadi or drainage overflow" },
+      { value: "high", label: "Above 3m", hint: "Wadi, coastal surge" },
       { value: "unknown", label: "Not sure", hint: "An engineer will confirm depth" },
     ],
   },
@@ -481,4 +481,4 @@ export default function FloodBarrierSelectorModal({ onClose }: { onClose: () => 
       </motion.div>
     </motion.div>
   );
-}
+} 

@@ -839,3 +839,8 @@ input:-webkit-autofill:active {
         animation: none !important;
     }
 }
+/* for enabling vertical trim */
+.text-trim {
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+}
