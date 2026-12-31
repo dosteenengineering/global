@@ -23,4 +23,4 @@ const DoorHanDetailsIndex = ({ data }: { data: DoorHanDetailsData }) => {
   );
 };
 
-export default DoorHanDetailsIndex;
+export default DoorHanDetailsIndex; 
