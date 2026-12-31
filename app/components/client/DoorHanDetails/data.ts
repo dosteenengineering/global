@@ -770,7 +770,7 @@ export const doorHanDetailsData = {
       title: "DoorHan Garage Doors Designed for Security and Comfort",
       description:
         "DoorHan sectional garage doors are designed for residential openings, with options to suit different insulation and operating requirements. The RSD02 uses 40 mm polyurethane sandwich panels, EPDM perimeter seals and a torsion spring mechanism for balanced operation. Its safety features include pinch-resistant panel joints, while the RSD02-SLP provides a single-layer panel option for garages where insulation is not required. Doors can be manufactured to the opening dimensions and finished in a choice of RAL colours and surface textures. DoorHan ceiling openers are available for automated operation. Dosteen manages product selection, installation and ongoing maintenance.",
-      image: "/assets/images/doorhan/garage-doors/about-img.jpg",
+      image: "/assets/images/doorhan/garage-doors/about.jpg",
       imageAlt: "White sectional garage door partly open above a paved driveway",
     },
     systemsSection: {
