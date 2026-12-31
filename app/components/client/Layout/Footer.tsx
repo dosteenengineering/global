@@ -24,6 +24,33 @@ const ReCAPTCHAComponent = dynamic(() => import("react-google-recaptcha"), {
   ssr: false,
 }) as ComponentType<ReCAPTCHAProps & { ref?: React.Ref<ReCAPTCHA> }>;
 
+function FooterCertifications() {
+  return (
+    <ul className="flex max-w-[700px] flex-col justify-between gap-[24px] font-poppins font-light text-[#606060] md:flex-row min-[1110px]:max-w-none min-[1110px]:justify-start min-[1110px]:gap-x-[100px]">
+      {footerData.certifications.map(({ name, description }, index) => (
+        <motion.li
+          key={name}
+          variants={moveUp(index * 0.1)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ amount: 0.1, once: true }}
+          className="flex items-center md:flex-col md:items-start md:gap-20"
+        >
+          <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19.25 0C29.8653 0 38.4999 8.63462 38.5 19.252V19.2539C38.4877 29.8554 29.8556 38.4877 19.252 38.5H19.25C8.63485 38.4999 0 29.8652 0 19.25C0 8.63477 8.63485 0.000146872 19.25 0ZM2.5 19.25C2.5 28.4841 10.015 35.9983 19.249 35.999C28.4741 35.9883 35.9888 28.4745 36 19.252L35.9941 18.8203C35.7642 9.78211 28.3401 2.5 19.25 2.5C10.0155 2.50015 2.5 10.0155 2.5 19.25Z" fill="#294596" />
+            <path d="M24.2771 15.3282C24.786 14.862 25.5764 14.8967 26.0428 15.4053C26.5092 15.9143 26.4746 16.7055 25.9656 17.1719L18.992 23.5616L18.9929 23.5625C18.7092 23.8229 18.3399 23.9639 17.9597 23.9639H17.9099L17.8758 23.9619C17.4586 23.9388 17.0743 23.7465 16.8064 23.4395L16.8054 23.4375L13.3064 19.4092C12.8537 18.888 12.9093 18.0983 13.4304 17.6455C13.9516 17.1931 14.7405 17.2486 15.1931 17.7696L18.0388 21.045L24.2771 15.3282ZM17.8953 23.9629C17.8969 23.963 17.9009 23.9627 17.906 23.9629L17.8924 23.9619C17.8932 23.962 17.8941 23.9629 17.8953 23.9629Z" fill="#294596" />
+          </svg>
+
+          <div>
+            <span className="block text-[19px] leading-[1] tracking-[-0.02em] text-trim">{name}</span>
+            <span className="mt-[5px] block text-15 leading-[1.666666666666667] tracking-[-0.02em]">{description}</span>
+          </div>
+        </motion.li>
+      ))}
+    </ul>
+  );
+}
+
 type FooterProps = {
   solutionsRaw: any;
 };
@@ -223,7 +250,7 @@ const CallbackPopup = ({
 
 const Footer = ({ solutionsRaw }: FooterProps) => {
   
-  const { contact, socials, certifications, bottomLinks } = footerData;
+  const { contact, socials, bottomLinks } = footerData;
   const containerRef = useRef<HTMLDivElement>(null);
   const leftPadding = useGetContainerSpacing(containerRef);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -733,56 +760,13 @@ const handleNewsletterSubmit = async () => {
                       </ul>
                     </motion.div>
                   ))}
-                {/* <div className="hidden 3xl:block absolute bottom-50 3xl:bottom-70 pb-[10px] left-0">
-                  <div className="flex items-center justify-center xl:justify-start gap-20">
-                    {certifications.map((cert, index) => (
-                      <motion.div
-                        variants={moveUp(index * 0.1)}
-                        initial="hidden"
-                        whileInView="show"
-                        viewport={{ amount: 0.1, once: true }}
-                        key={cert.alt}
-                        className={`relative h-[50px] 3xl:h-[73px] shrink-0 ${
-                          index === certifications.length - 1
-                            ? "w-[70px] 2xl:w-[112px]"
-                            : "w-[50px] 2xl:w-[73px]"
-                        }`}
-                      >
-                        <Image
-                          src={cert.src}
-                          alt={cert.alt}
-                          fill
-                          className="object-contain object-center pointer-events-none"
-                        />
-                      </motion.div>
-                    ))}
-                  </div>
-                </div> */}
               </div>
             </div>
-            <div className="3xl:mt-40 mb-10  3xl:mb-[78.31px]">
-              <div className="flex items-center justify-start gap-20">
-                {certifications.map((cert, index) => (
-                  <motion.div
-                    variants={moveUp(index * 0.1)}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ amount: 0.1, once: true }}
-                    key={cert.alt}
-                    className={`relative h-[50px] 2xl:h-[68px] shrink-0 ${index === certifications.length - 1
-                      ? "w-[70px] 2xl:w-[104px]"
-                      : "w-[50px] 2xl:w-[68px]"
-                      }`}
-                  >
-                    <Image
-                      src={cert.src}
-                      alt={cert.alt}
-                      fill
-                      className="object-contain object-center pointer-events-none"
-                    />
-                  </motion.div>
-                ))}
-              </div>
+            <div
+              style={{ marginLeft: -leftPadding, paddingLeft: leftPadding }}
+              className="border-t border-[#C2C2C2] pt-40 mb-40"
+            >
+              <FooterCertifications />
             </div>
           </motion.div>
 
@@ -826,7 +810,7 @@ const handleNewsletterSubmit = async () => {
           </div>
           <div
             style={{ paddingRight: leftPadding }}
-            className="pt-8 pb-8 3xl:pt-40 3xl:pb-[42px] border-t border-[#D0CFC9] pl-40 3xl:pl-90"
+            className="pt-8 pb-8 3xl:pt-40 3xl:pb-200 border-t border-[#D0CFC9] pl-40 3xl:pl-90"
           >
             <div className="">
 
@@ -1119,24 +1103,8 @@ const handleNewsletterSubmit = async () => {
             viewport={{ amount: 0.1, once: true }}
             className="  border-t border-[#D0CFC9] pt-[30px] pb-20"
           >
-            <div className="flex items-center gap-[25px]  container">
-              {certifications.map((cert, index) => (
-                <motion.div
-                  key={cert.alt}
-                  variants={moveUp(index * 0.1)}
-                  initial="hidden"
-                  whileInView="show"
-                  viewport={{ amount: 0.1, once: true }}
-                  className={`relative h-[62px] pointer-events-none ${index === certifications.length - 1 ? "w-[96px]" : "w-[62px]"}`}
-                >
-                  <Image
-                    src={cert.src}
-                    alt={cert.alt}
-                    fill
-                    className="object-contain"
-                  />
-                </motion.div>
-              ))}
+            <div className="container">
+              <FooterCertifications />
             </div>
           </motion.div>
         </div>

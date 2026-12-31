@@ -82,6 +82,21 @@ export default function Hero({data, isMobile}:{data:Home['bannerSection'], isMob
             </motion.div>
           )}
         </div>
+        <div className="relative ml-auto">
+          <Image src="/assets/images/home/hero/hero-icon.svg" alt="" width={141.29} height={127} />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden"
+            style={{ mask: "url('/assets/images/home/hero/hero-icon.svg') center / contain no-repeat" }}
+          >
+            <motion.span
+              className="absolute inset-0 bg-[linear-gradient(110deg,transparent_34%,white_50%,transparent_66%)]"
+              initial={{ x: "-100%" }}
+              animate={{ x: "100%" }}
+              transition={{ duration: 1.4, ease: "easeInOut", repeat: Infinity, repeatDelay: 3 }}
+            />
+          </span>
+        </div>
       </div>
     </section>
   );
